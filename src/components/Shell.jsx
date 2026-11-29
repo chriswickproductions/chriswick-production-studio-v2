@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { profile, services } from '../data/site.js'
 import TransitionOverlay from './TransitionOverlay.jsx'
-import { useMechanicalSound } from '../hooks/useMechanicalSound.js'
 
 const sections = [
   { label: 'Home', detail: 'Start here', path: '/home', keywords: 'main landing' },
@@ -21,7 +20,6 @@ const sections = [
 export default function Shell() {
   const navigate = useNavigate()
   const location = useLocation()
-  const playMechanical = useMechanicalSound()
   const [transitioning, setTransitioning] = useState(false)
   const [label, setLabel] = useState('ACCESSING')
   const [menuOpen, setMenuOpen] = useState(false)
@@ -64,7 +62,6 @@ export default function Shell() {
       return
     }
     if (transitioning) return
-    playMechanical()
     setLabel(nextLabel)
     setTransitioning(true)
     window.setTimeout(() => {
