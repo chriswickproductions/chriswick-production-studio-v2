@@ -143,3 +143,11 @@ img{max-width:100%}
   .brand-lockup .brand-name{display:inline}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ChrisWick reticle cursor: mouse devices only */
+@media (any-pointer: fine) {
+  html, body, body * { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%224%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210%22%2F%3E%3Cpath%20d%3D%22M16%201v9m0%2012v9M1%2016h9m12%200h9%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d43150%22%20stroke-width%3D%222%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210%22%2F%3E%3Cpath%20d%3D%22M16%201v9m0%2012v9M1%2016h9m12%200h9%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E") 16 16, crosshair !important; }
+  input:not([type]), input[type="text"], input[type="search"], input[type="email"], textarea, [contenteditable="true"] { cursor: text !important; }
+  input[type="range"] { cursor: grab !important; }
+  input[type="range"]:active { cursor: grabbing !important; }
+}
