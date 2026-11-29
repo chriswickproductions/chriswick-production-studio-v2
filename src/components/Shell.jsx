@@ -7,6 +7,7 @@ import { useMechanicalSound } from '../hooks/useMechanicalSound.js'
 const sections = [
   { label: 'Home', detail: 'Start here', path: '/home', keywords: 'main landing' },
   { label: 'Services', detail: 'Browse all services', path: '/home#services', keywords: 'disciplines armory' },
+  { label: 'Photography Gallery | Destiny XVI', detail: 'Explore the photography collection', path: '/destiny-xvi/index.html', keywords: 'photography photos portraits gallery images destiny xvi' },
   { label: 'Selected Work', detail: 'View the portfolio', path: '/home#work', keywords: 'portfolio photos videos campaigns projects' },
   { label: 'About Christopher', detail: 'Background and experience', path: '/about', keywords: 'about profile biography' },
   ...services.map(service => ({
@@ -76,6 +77,10 @@ export default function Shell() {
   const goTo = (path) => {
     setMenuOpen(false)
     setSearch('')
+    if (path === '/destiny-xvi/index.html') {
+      window.location.assign(path)
+      return
+    }
     if (path.includes('#')) {
       const [pathname, hash] = path.split('#')
       if (location.pathname === pathname) {
