@@ -1,0 +1,1 @@
+Upload ZIP archives containing original JPEG, PNG or WebP photographs here. The website build extracts files without re-encoding, deduplicates by SHA-256 and updates the Destiny XVI gallery. Keep archives here for subsequent builds. Do not upload private images unless the gallery is access-controlled. Requires unzip on the build machine.
