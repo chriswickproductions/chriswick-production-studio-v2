@@ -6,6 +6,9 @@ const root='public/destiny-xvi', inbox='photo-uploads/destiny-xvi', out=join(roo
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const archives=(await readdir(inbox).catch(e=>{if(e.code==='ENOENT')return [];throw e})).filter(n=>n.toLowerCase().endsWith('.zip')).sort();
 if(archives.length){
+ throw new Error('Destiny XVI privacy safeguard: ZIP archives must be imported into private storage before deployment. Public static extraction is disabled.');
+}
+if(false){
  await mkdir(out,{recursive:true});
  const photos=[], seen=new Set();
  for(const archive of archives){
