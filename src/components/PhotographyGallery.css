@@ -40,3 +40,28 @@
 .cw-pan .cw-print img {height:clamp(260px,54svh,660px);object-fit:contain}
 @media(max-width:960px){.cw-contact-sheet.cw-pan{grid-auto-columns:50vw}}
 @media(max-width:640px){.cw-contact-sheet.cw-pan{grid-auto-columns:74vw}}
+
+.cw-related {padding:0;background:transparent}
+.cw-pan-help {margin:0 0 .8rem;color:#c8c3b6;font-size:.875rem}
+.cw-related .cw-contact-sheet.cw-pan {
+  grid-auto-flow:row;
+  grid-template-columns:repeat(3,clamp(240px,37vw,480px));
+  grid-auto-rows:max-content;
+  height:min(72svh,680px);
+  align-content:start;
+  overflow:auto;
+  gap:clamp(14px,2vw,32px);
+  padding:16px;
+  background:#20201e;
+  border:1px solid #605641;
+}
+.cw-related .cw-pan .cw-print img {
+  height:clamp(220px,43svh,390px);
+  background:#141513;
+}
+.cw-related .cw-print:focus-visible {outline-offset:-2px}
+.cw-related .cw-contact-sheet {margin-bottom:1.5rem}
+@media(max-width:700px){
+  .cw-related .cw-contact-sheet.cw-pan {grid-template-columns:repeat(3,66vw);height:64svh;padding:10px}
+}
+#related-work {scroll-margin-top:5rem}

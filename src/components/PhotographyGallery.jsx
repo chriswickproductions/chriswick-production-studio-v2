@@ -10,7 +10,7 @@ function Photo({ photo, sizes, ...props }) {
     sizes={sizes} width={full.w} height={full.h} alt={photo.alt} {...props} />
 }
 
-export default function PhotographyGallery({ booking }) {
+export default function PhotographyGallery({ booking, related = false }) {
   const dialog = useRef(null)
   const track = useRef(null)
   const drag = useRef(null)
@@ -22,40 +22,48 @@ export default function PhotographyGallery({ booking }) {
   function move(delta) {
     setSelected(index => (index + delta + visible.length) % visible.length)
   }
-  return <section className="cw-index" aria-label="CW-01 Photography">
-    <header className="cw-index-head">
+  return <section className={related ? 'cw-index cw-related' : 'cw-index'} aria-label={related ? 'Related photography gallery' : 'CW-01 Photography'}>
+    {!related && <header className="cw-index-head">
       <div><span className="cw-code">CW-01</span><h1>Photography</h1></div>
       <a href={booking} target="_blank" rel="noreferrer">Book a session ↗</a>
-    </header>
+    </header>}
     <div className="cw-filter" aria-label="Filter photography" role="group">
       {categories.map(item => <button key={item} aria-pressed={category === item}
-        onClick={() => { setSelected(0); setCategory(item) }}>{item}</button>)}
+        onClick={() => { setSelected(0); setCategory(item); track.current.scrollTo(0, 0) }}>{item}</button>)}
       <button className="cw-pan-toggle" aria-pressed={pan} onClick={() => setPan(value => !value)}>Pan view</button>
     </div>
+    {related && pan && <p className="cw-pan-help">Drag or swipe in any direction. Select a photo to enlarge it.</p>}
     <div ref={track} className={pan ? 'cw-contact-sheet cw-pan' : 'cw-contact-sheet'}
-      tabIndex={pan ? 0 : undefined} aria-label={pan ? 'Drag or scroll to browse photographs' : undefined}
+      tabIndex={pan ? 0 : undefined} aria-label={pan ? (related ? 'Pan photographs in four directions' : 'Drag or scroll to browse photographs') : undefined}
       role={pan ? 'region' : undefined}
       onPointerDown={event => {
         drag.current = null
         if (pan && event.pointerType === 'mouse' && event.button === 0) {
-          drag.current = { x: event.clientX, offset: track.current.scrollLeft, moved: false }
+          drag.current = { x: event.clientX, y: event.clientY, offset: track.current.scrollLeft, top: track.current.scrollTop, moved: false }
         }
       }}
       onPointerMove={event => {
         const start = drag.current
         if (!start || !(event.buttons & 1)) return
         const distance = event.clientX - start.x
-        if (!start.moved && Math.abs(distance) < 6) return
+        const vertical = related ? event.clientY - start.y : 0
+        if (!start.moved && Math.hypot(distance, vertical) < 6) return
         start.moved = true
         event.currentTarget.setPointerCapture(event.pointerId)
         track.current.scrollLeft = start.offset - distance
+        if (related) track.current.scrollTop = start.top - vertical
       }}
       onPointerCancel={() => { drag.current = null }}
       onKeyDown={event => {
-        if (!pan || event.target !== event.currentTarget || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return
+        if (!pan || event.target !== event.currentTarget) return
+        const directions = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
+        const direction = directions[event.key]
+        if (!direction || (!related && direction[1])) return
         event.preventDefault()
-        const direction = event.key === 'ArrowLeft' ? -1 : 1
-        track.current.scrollBy({ left: direction * track.current.clientWidth * 0.65 })
+        track.current.scrollBy({
+          left: direction[0] * track.current.clientWidth * 0.65,
+          top: direction[1] * track.current.clientHeight * 0.65
+        })
       }}
       onDragStart={event => { if (pan) event.preventDefault() }}
       onClickCapture={event => {
