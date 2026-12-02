@@ -47,7 +47,7 @@
 .cw-related {padding:0;background:transparent}
 .cw-related .cw-contact-sheet.cw-pan {
   grid-auto-flow:row;
-  grid-template-columns:repeat(3,minmax(260px,38vw));
+  grid-template-columns:repeat(3,max(260px,38vw));
   grid-auto-rows:max-content;
   gap:3px;
   padding:0 0 .5rem;
