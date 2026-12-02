@@ -12,4 +12,4 @@ Applies to all new or replaced website photographs, including public portfolios 
 - Cache public versioned image assets appropriately; never apply public caching to private client assets.
 - Before publishing, check image quality, dimensions, file sizes, mobile layout, all image URLs, gallery access controls and run npm run build. Verify the Cloudflare deployment afterward.
 
-These requirements apply to future uploads. This document is a policy, not an automated build validator.
+These requirements apply to future uploads. All new public photography assets must be placed under `public/assets/photography/`. The prebuild validator enforces format, filename, 1 MB ceiling, 2400 px maximum and removal of EXIF/XMP metadata in this directory. Other locations and private storage require separate validation. Responsive variants, visual quality, sRGB, lazy loading, caching and privacy remain mandatory review requirements; the validator does not prove them. Do not move private images into this public directory.
