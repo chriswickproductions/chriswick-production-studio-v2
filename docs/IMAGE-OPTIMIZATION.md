@@ -1,0 +1,15 @@
+# Mandatory image optimization
+
+Applies to all new or replaced website photographs, including public portfolios and private client galleries. Preserve existing gallery access controls. Never publish private originals.
+
+- Export WebP (preferred) or JPEG, sRGB, maximum 2400 pixels on the longest edge, original aspect ratio, no upscaling.
+- JPEG quality: 85%. For WebP, tune quality visually to meet the size target.
+- Full portfolio images: 300 KB–1 MB target; never exceed 1 MB for a new web photograph. Smaller files are acceptable when quality is preserved.
+- Lowercase filenames without spaces; retain original camera files separately.
+- Strip GPS and unnecessary EXIF metadata after applying orientation and converting color to sRGB.
+- Generate 600–800 px thumbnails (50–150 KB target) and 1200–1600 px previews where appropriate; full images preferably 300–800 KB.
+- Use responsive srcset/sizes, intrinsic dimensions and lazy loading below the fold; prioritize the main above-fold image.
+- Cache public versioned image assets appropriately; never apply public caching to private client assets.
+- Before publishing, check image quality, dimensions, file sizes, mobile layout, all image URLs, gallery access controls and run npm run build. Verify the Cloudflare deployment afterward.
+
+These requirements apply to future uploads. This document is a policy, not an automated build validator.
