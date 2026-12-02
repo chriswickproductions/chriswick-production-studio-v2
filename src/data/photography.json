@@ -17,7 +17,9 @@
         "w": 1600,
         "h": 2400
       }
-    ]
+    ],
+    "title": "Garden in blue",
+    "category": "Portraits"
   },
   {
     "alt": "Seated portrait in a black suit and blue tie",
@@ -37,7 +39,9 @@
         "w": 1600,
         "h": 2400
       }
-    ]
+    ],
+    "title": "The blue tie",
+    "category": "Portraits"
   },
   {
     "alt": "Football player in red studio light",
@@ -57,7 +61,9 @@
         "w": 1600,
         "h": 2400
       }
-    ]
+    ],
+    "title": "Under red light",
+    "category": "Sports"
   },
   {
     "alt": "Portrait in a striped blazer among flowers",
@@ -77,7 +83,9 @@
         "w": 1600,
         "h": 2400
       }
-    ]
+    ],
+    "title": "Among the flowers",
+    "category": "Portraits"
   },
   {
     "alt": "Low-angle portrait beneath a glass canopy",
@@ -92,7 +100,9 @@
         "w": 900,
         "h": 1350
       }
-    ]
+    ],
+    "title": "Glass canopy",
+    "category": "Portraits"
   },
   {
     "alt": "Portrait in sunlight outside a stone building",
@@ -112,7 +122,9 @@
         "w": 1600,
         "h": 2400
       }
-    ]
+    ],
+    "title": "In the sunlight",
+    "category": "Portraits"
   },
   {
     "alt": "Full-length portrait beside a stone column",
@@ -132,7 +144,9 @@
         "w": 1600,
         "h": 2400
       }
-    ]
+    ],
+    "title": "Stone column",
+    "category": "Portraits"
   },
   {
     "alt": "Formal portrait on an outdoor staircase",
@@ -152,7 +166,9 @@
         "w": 1600,
         "h": 2400
       }
-    ]
+    ],
+    "title": "On the staircase",
+    "category": "Portraits"
   },
   {
     "alt": "Tie product design",
@@ -167,6 +183,8 @@
         "w": 1080,
         "h": 1080
       }
-    ]
+    ],
+    "title": "Tie study",
+    "category": "Product"
   }
 ]

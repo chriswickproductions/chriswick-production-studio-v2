@@ -13,7 +13,7 @@ export default function ServicePage() {
 
   return (
     <main className="service-page" style={{ '--page-accent': service.accent }}>
-      <section className="service-hero">
+      {service.slug === 'photography' ? <PhotographyGallery booking={profile.booking} /> : <section className="service-hero">
         <div className="service-image"><img src={service.hero} alt={`${service.title} work`} /></div>
         <div className="service-copy">
           <span>{service.code} // SERVICE DOSSIER</span>
@@ -21,8 +21,7 @@ export default function ServicePage() {
           <p>{service.copy}</p>
           <div className="service-hero-actions"><a href={profile.booking} target="_blank" rel="noreferrer" className="primary-button">Book {service.title}</a><button className="secondary-button button-reset" onClick={() => transitionTo('/home', 'RETURNING TO ARMORY')}>Back to armory</button></div>
         </div>
-      </section>
-      {service.slug === 'photography' && <PhotographyGallery />}
+      </section>}
       <section className="deliverables"><div className="section-heading"><span>SCOPE</span><h2>What this contract can include.</h2></div><div className="deliverable-grid">{service.deliverables.map((item, i) => <div key={item}><small>0{i + 1}</small><strong>{item}</strong></div>)}</div></section>
       <section className="work-section"><div className="section-heading"><span>RELATED WORK</span><h2>{service.title} portfolio.</h2></div><PortfolioGrid filter={service.slug} /></section>
       <section className="service-switcher"><span>SWITCH CONTRACT</span><div>{services.filter((item) => item.slug !== service.slug).map((item) => <button key={item.slug} onClick={() => transitionTo(`/service/${item.slug}`, `OPENING ${item.title.toUpperCase()}`)}>{item.title}<span>↗</span></button>)}</div></section>
