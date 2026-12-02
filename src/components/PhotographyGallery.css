@@ -22,3 +22,21 @@
 .cw-viewer-head,.cw-viewer-nav {align-items:center}
 @media(max-width:960px){.cw-contact-sheet{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.cw-contact-sheet{grid-template-columns:1fr}.cw-index-head{align-items:start;flex-wrap:wrap}.cw-filter{gap:.85rem}.cw-index{padding:24px 18px}}
+
+.cw-filter .cw-pan-toggle {margin-inline-start:auto}
+.cw-contact-sheet.cw-pan {
+  display:grid;
+  grid-template-columns:none;
+  grid-auto-flow:column;
+  grid-auto-columns:clamp(230px,32vw,440px);
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  padding:4px 4px 1rem;
+  scrollbar-color:#d7b36a #33312b;
+  cursor:grab;
+  user-select:none;
+}
+.cw-pan:active,.cw-pan .cw-print:active {cursor:grabbing}
+.cw-pan .cw-print img {height:clamp(260px,54svh,660px);object-fit:contain}
+@media(max-width:960px){.cw-contact-sheet.cw-pan{grid-auto-columns:50vw}}
+@media(max-width:640px){.cw-contact-sheet.cw-pan{grid-auto-columns:74vw}}

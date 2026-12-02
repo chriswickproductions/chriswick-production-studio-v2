@@ -12,6 +12,9 @@ function Photo({ photo, sizes, ...props }) {
 
 export default function PhotographyGallery({ booking }) {
   const dialog = useRef(null)
+  const track = useRef(null)
+  const drag = useRef(null)
+  const [pan, setPan] = useState(true)
   const [category, setCategory] = useState('All')
   const [selected, setSelected] = useState(0)
   const visible = category === 'All' ? photos : photos.filter(photo => photo.category === category)
@@ -27,11 +30,44 @@ export default function PhotographyGallery({ booking }) {
     <div className="cw-filter" aria-label="Filter photography" role="group">
       {categories.map(item => <button key={item} aria-pressed={category === item}
         onClick={() => { setSelected(0); setCategory(item) }}>{item}</button>)}
+      <button className="cw-pan-toggle" aria-pressed={pan} onClick={() => setPan(value => !value)}>Pan view</button>
     </div>
-    <div className="cw-contact-sheet">
+    <div ref={track} className={pan ? 'cw-contact-sheet cw-pan' : 'cw-contact-sheet'}
+      tabIndex={pan ? 0 : undefined} aria-label={pan ? 'Drag or scroll to browse photographs' : undefined}
+      role={pan ? 'region' : undefined}
+      onPointerDown={event => {
+        drag.current = null
+        if (pan && event.pointerType === 'mouse' && event.button === 0) {
+          drag.current = { x: event.clientX, offset: track.current.scrollLeft, moved: false }
+        }
+      }}
+      onPointerMove={event => {
+        const start = drag.current
+        if (!start || !(event.buttons & 1)) return
+        const distance = event.clientX - start.x
+        if (!start.moved && Math.abs(distance) < 6) return
+        start.moved = true
+        event.currentTarget.setPointerCapture(event.pointerId)
+        track.current.scrollLeft = start.offset - distance
+      }}
+      onPointerCancel={() => { drag.current = null }}
+      onKeyDown={event => {
+        if (!pan || event.target !== event.currentTarget || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return
+        event.preventDefault()
+        const direction = event.key === 'ArrowLeft' ? -1 : 1
+        track.current.scrollBy({ left: direction * track.current.clientWidth * 0.65 })
+      }}
+      onDragStart={event => { if (pan) event.preventDefault() }}
+      onClickCapture={event => {
+        if (event.detail > 0 && drag.current?.moved) {
+          drag.current = null
+          event.stopPropagation()
+        }
+      }}>
+
       {visible.map((photo, i) => <button className="cw-print" key={photo.title}
         onClick={() => { setSelected(i); dialog.current.showModal() }}>
-        <Photo photo={photo} sizes="(max-width: 640px) 90vw, (max-width: 960px) 46vw, 30vw"
+        <Photo photo={photo} sizes={pan ? "(max-width: 640px) 74vw, (max-width: 960px) 50vw, 32vw" : "(max-width: 640px) 90vw, (max-width: 960px) 46vw, 30vw"}
           loading={i < 3 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : 'auto'} />
         <span className="cw-caption"><strong>{photo.title}</strong><small>{photo.category}</small></span>
       </button>)}
