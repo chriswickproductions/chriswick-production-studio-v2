@@ -41,27 +41,21 @@
 @media(max-width:960px){.cw-contact-sheet.cw-pan{grid-auto-columns:50vw}}
 @media(max-width:640px){.cw-contact-sheet.cw-pan{grid-auto-columns:74vw}}
 
+#related-work {scroll-margin-top:5rem}
+.cw-work-wide#related-work {width:100%}
+.cw-work-wide > :is(.section-heading,.portfolio-grid),.cw-related > .cw-filter {width:min(calc(100% - 32px),var(--max));margin-inline:auto}
 .cw-related {padding:0;background:transparent}
-.cw-pan-help {margin:0 0 .8rem;color:#c8c3b6;font-size:.875rem}
 .cw-related .cw-contact-sheet.cw-pan {
   grid-auto-flow:row;
-  grid-template-columns:repeat(3,clamp(240px,37vw,480px));
+  grid-template-columns:repeat(3,minmax(260px,38vw));
   grid-auto-rows:max-content;
-  height:min(72svh,680px);
-  align-content:start;
-  overflow:auto;
-  gap:clamp(14px,2vw,32px);
-  padding:16px;
-  background:#20201e;
-  border:1px solid #605641;
+  gap:3px;
+  padding:0 0 .5rem;
 }
-.cw-related .cw-pan .cw-print img {
-  height:clamp(220px,43svh,390px);
-  background:#141513;
-}
-.cw-related .cw-print:focus-visible {outline-offset:-2px}
+.cw-related .cw-pan .cw-print img {height:clamp(250px,57svh,620px);object-fit:cover}
+.cw-related .cw-pan .cw-caption {padding:.5rem .75rem}
+.cw-related .cw-print:focus-visible {outline-offset:-3px}
 .cw-related .cw-contact-sheet {margin-bottom:1.5rem}
 @media(max-width:700px){
-  .cw-related .cw-contact-sheet.cw-pan {grid-template-columns:repeat(3,66vw);height:64svh;padding:10px}
+  .cw-related .cw-contact-sheet.cw-pan {grid-template-columns:repeat(3,62vw)}
 }
-#related-work {scroll-margin-top:5rem}

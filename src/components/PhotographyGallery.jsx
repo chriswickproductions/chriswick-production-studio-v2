@@ -32,14 +32,13 @@ export default function PhotographyGallery({ booking, related = false }) {
         onClick={() => { setSelected(0); setCategory(item); track.current.scrollTo(0, 0) }}>{item}</button>)}
       <button className="cw-pan-toggle" aria-pressed={pan} onClick={() => setPan(value => !value)}>Pan view</button>
     </div>
-    {related && pan && <p className="cw-pan-help">Drag or swipe in any direction. Select a photo to enlarge it.</p>}
     <div ref={track} className={pan ? 'cw-contact-sheet cw-pan' : 'cw-contact-sheet'}
       tabIndex={pan ? 0 : undefined} aria-label={pan ? (related ? 'Pan photographs in four directions' : 'Drag or scroll to browse photographs') : undefined}
       role={pan ? 'region' : undefined}
       onPointerDown={event => {
         drag.current = null
         if (pan && event.pointerType === 'mouse' && event.button === 0) {
-          drag.current = { x: event.clientX, y: event.clientY, offset: track.current.scrollLeft, top: track.current.scrollTop, moved: false }
+          drag.current = { x: event.clientX, y: event.clientY, offset: track.current.scrollLeft, top: window.scrollY, moved: false }
         }
       }}
       onPointerMove={event => {
@@ -51,7 +50,7 @@ export default function PhotographyGallery({ booking, related = false }) {
         start.moved = true
         event.currentTarget.setPointerCapture(event.pointerId)
         track.current.scrollLeft = start.offset - distance
-        if (related) track.current.scrollTop = start.top - vertical
+        if (related) window.scrollTo({ top: start.top - vertical, behavior: 'instant' })
       }}
       onPointerCancel={() => { drag.current = null }}
       onKeyDown={event => {
@@ -60,10 +59,8 @@ export default function PhotographyGallery({ booking, related = false }) {
         const direction = directions[event.key]
         if (!direction || (!related && direction[1])) return
         event.preventDefault()
-        track.current.scrollBy({
-          left: direction[0] * track.current.clientWidth * 0.65,
-          top: direction[1] * track.current.clientHeight * 0.65
-        })
+        track.current.scrollBy({ left: direction[0] * track.current.clientWidth * 0.65 })
+        if (direction[1]) window.scrollBy({ top: direction[1] * window.innerHeight * 0.65 })
       }}
       onDragStart={event => { if (pan) event.preventDefault() }}
       onClickCapture={event => {
@@ -75,7 +72,7 @@ export default function PhotographyGallery({ booking, related = false }) {
 
       {visible.map((photo, i) => <button className="cw-print" key={photo.title}
         onClick={() => { setSelected(i); dialog.current.showModal() }}>
-        <Photo photo={photo} sizes={pan ? "(max-width: 640px) 74vw, (max-width: 960px) 50vw, 32vw" : "(max-width: 640px) 90vw, (max-width: 960px) 46vw, 30vw"}
+        <Photo photo={photo} sizes={related && pan ? "(max-width: 700px) 62vw, 38vw" : pan ? "(max-width: 640px) 74vw, (max-width: 960px) 50vw, 32vw" : "(max-width: 640px) 90vw, (max-width: 960px) 46vw, 30vw"}
           loading={i < 3 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : 'auto'} />
         <span className="cw-caption"><strong>{photo.title}</strong><small>{photo.category}</small></span>
       </button>)}
