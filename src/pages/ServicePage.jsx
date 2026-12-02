@@ -3,6 +3,8 @@ import { Navigate, useOutletContext, useParams } from 'react-router-dom'
 import { services, profile } from '../data/site.js'
 import PortfolioGrid from '../components/PortfolioGrid.jsx'
 
+import PhotographyGallery from '../components/PhotographyGallery.jsx'
+
 export default function ServicePage() {
   const { slug } = useParams()
   const service = useMemo(() => services.find((item) => item.slug === slug), [slug])
@@ -20,6 +22,7 @@ export default function ServicePage() {
           <div className="service-hero-actions"><a href={profile.booking} target="_blank" rel="noreferrer" className="primary-button">Book {service.title}</a><button className="secondary-button button-reset" onClick={() => transitionTo('/home', 'RETURNING TO ARMORY')}>Back to armory</button></div>
         </div>
       </section>
+      {service.slug === 'photography' && <PhotographyGallery />}
       <section className="deliverables"><div className="section-heading"><span>SCOPE</span><h2>What this contract can include.</h2></div><div className="deliverable-grid">{service.deliverables.map((item, i) => <div key={item}><small>0{i + 1}</small><strong>{item}</strong></div>)}</div></section>
       <section className="work-section"><div className="section-heading"><span>RELATED WORK</span><h2>{service.title} portfolio.</h2></div><PortfolioGrid filter={service.slug} /></section>
       <section className="service-switcher"><span>SWITCH CONTRACT</span><div>{services.filter((item) => item.slug !== service.slug).map((item) => <button key={item.slug} onClick={() => transitionTo(`/service/${item.slug}`, `OPENING ${item.title.toUpperCase()}`)}>{item.title}<span>↗</span></button>)}</div></section>

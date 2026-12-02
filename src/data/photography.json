@@ -1,0 +1,172 @@
+[
+  {
+    "alt": "Portrait in a blue suit in a garden",
+    "variants": [
+      {
+        "src": "/assets/photography/dsc4482-533-2572fb686e.webp",
+        "w": 533,
+        "h": 800
+      },
+      {
+        "src": "/assets/photography/dsc4482-1067-4eaae5c191.webp",
+        "w": 1067,
+        "h": 1600
+      },
+      {
+        "src": "/assets/photography/dsc4482-1600-33d848bb48.webp",
+        "w": 1600,
+        "h": 2400
+      }
+    ]
+  },
+  {
+    "alt": "Seated portrait in a black suit and blue tie",
+    "variants": [
+      {
+        "src": "/assets/photography/dsc3565-533-84e0886f43.webp",
+        "w": 533,
+        "h": 800
+      },
+      {
+        "src": "/assets/photography/dsc3565-1067-81f0ae6daf.webp",
+        "w": 1067,
+        "h": 1600
+      },
+      {
+        "src": "/assets/photography/dsc3565-1600-34205c7d78.webp",
+        "w": 1600,
+        "h": 2400
+      }
+    ]
+  },
+  {
+    "alt": "Football player in red studio light",
+    "variants": [
+      {
+        "src": "/assets/photography/dsc7946-533-762ebe7fd0.webp",
+        "w": 533,
+        "h": 800
+      },
+      {
+        "src": "/assets/photography/dsc7946-1067-78d2bb1868.webp",
+        "w": 1067,
+        "h": 1600
+      },
+      {
+        "src": "/assets/photography/dsc7946-1600-94dab644a2.webp",
+        "w": 1600,
+        "h": 2400
+      }
+    ]
+  },
+  {
+    "alt": "Portrait in a striped blazer among flowers",
+    "variants": [
+      {
+        "src": "/assets/photography/dsc4119-533-4420ccbc7b.webp",
+        "w": 533,
+        "h": 800
+      },
+      {
+        "src": "/assets/photography/dsc4119-1067-fe41b13a4a.webp",
+        "w": 1067,
+        "h": 1600
+      },
+      {
+        "src": "/assets/photography/dsc4119-1600-1ca7b432fb.webp",
+        "w": 1600,
+        "h": 2400
+      }
+    ]
+  },
+  {
+    "alt": "Low-angle portrait beneath a glass canopy",
+    "variants": [
+      {
+        "src": "/assets/photography/dsc3655-533-102a566ffa.webp",
+        "w": 533,
+        "h": 800
+      },
+      {
+        "src": "/assets/photography/dsc3655-900-1ba7a120d3.webp",
+        "w": 900,
+        "h": 1350
+      }
+    ]
+  },
+  {
+    "alt": "Portrait in sunlight outside a stone building",
+    "variants": [
+      {
+        "src": "/assets/photography/dsc3823-533-efb6ab9280.webp",
+        "w": 533,
+        "h": 800
+      },
+      {
+        "src": "/assets/photography/dsc3823-1067-cee2ea612b.webp",
+        "w": 1067,
+        "h": 1600
+      },
+      {
+        "src": "/assets/photography/dsc3823-1600-c1ff6d771b.webp",
+        "w": 1600,
+        "h": 2400
+      }
+    ]
+  },
+  {
+    "alt": "Full-length portrait beside a stone column",
+    "variants": [
+      {
+        "src": "/assets/photography/dsc3861-533-14d016dd3e.webp",
+        "w": 533,
+        "h": 800
+      },
+      {
+        "src": "/assets/photography/dsc3861-1067-1edffb9c3d.webp",
+        "w": 1067,
+        "h": 1600
+      },
+      {
+        "src": "/assets/photography/dsc3861-1600-227d34f36e.webp",
+        "w": 1600,
+        "h": 2400
+      }
+    ]
+  },
+  {
+    "alt": "Formal portrait on an outdoor staircase",
+    "variants": [
+      {
+        "src": "/assets/photography/dsc3881-533-d8446bf076.webp",
+        "w": 533,
+        "h": 800
+      },
+      {
+        "src": "/assets/photography/dsc3881-1067-165007627e.webp",
+        "w": 1067,
+        "h": 1600
+      },
+      {
+        "src": "/assets/photography/dsc3881-1600-706f80c9b4.webp",
+        "w": 1600,
+        "h": 2400
+      }
+    ]
+  },
+  {
+    "alt": "Tie product design",
+    "variants": [
+      {
+        "src": "/assets/photography/tie-product-design-800-4c44627abf.webp",
+        "w": 800,
+        "h": 800
+      },
+      {
+        "src": "/assets/photography/tie-product-design-1080-e3e194598f.webp",
+        "w": 1080,
+        "h": 1080
+      }
+    ]
+  }
+]
