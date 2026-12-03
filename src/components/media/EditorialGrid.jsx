@@ -1,27 +1,20 @@
 import './EditorialGrid.css'
-const rows = [[6,6], [4,4,4], [7,5], [6,6]]
-// Complete each row, including the last partial row; never reorder the DOM.
+
+// Compact editorial rhythm, preserving source order as the collection grows.
+const patterns = [[3,3,3,3],[4,2,3,3],[3,3,2,4]]
 export function editorialSpans(count) {
-  const spans = []
-  let left = count, row = 0
-  while (left > 0) {
-    const pattern = rows[row++ % rows.length]
-    const n = Math.min(left, pattern.length)
-    spans.push(...(n === pattern.length ? pattern : n === 2 ? [6,6] : [8]))
-    left -= n
-  }
-  return spans
+  return Array.from({ length: count }, (_, index) =>
+    patterns[Math.floor(index / 4) % patterns.length][index % 4])
 }
-export function editorialSizes(span, index, count) {
-  const mobile = index === count - 1 && count % 2 ? '100vw' : '50vw'
-  return `(max-width: 420px) ${mobile}, (max-width: 767px) ${mobile}, ${Math.ceil(span / 12 * 100)}vw`
+export function editorialSizes(span) {
+  return `(max-width: 599px) 50vw, (max-width: 1023px) 33vw, min(${Math.ceil(span / 12 * 100)}vw, 360px)`
 }
 export default function EditorialGrid({ items, getKey, renderItem }) {
   const spans = editorialSpans(items.length)
   return <ul className="editorial-grid">
     {items.map((item,index) => <li key={getKey(item)} className="editorial-grid-item"
       style={{ '--editorial-span': spans[index] }} data-scroll-reveal>
-      {renderItem(item, index, editorialSizes(spans[index], index, items.length))}
+      {renderItem(item, index, editorialSizes(spans[index]))}
     </li>)}
   </ul>
 }

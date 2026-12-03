@@ -17,3 +17,6 @@ MDN: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_lay
 
 ## CW-01
 EditorialGrid owns layout; ResponsiveImage owns responsive image delivery; PhotoViewer owns dialog behavior; usePageMotion/useScrollReveal own motion and cleanup. Preserve photo variants, dimensions, alternative text and existing privacy boundaries. The client gallery is outside this change.
+
+## Compact gallery sizing standard
+Use four editorial positions per desktop row, three on tablet, two on mobile. Keep ordinary photographs below 360 CSS px wide and 420 CSS px tall on desktop, with lower height limits on smaller screens. Preserve native aspect ratios without cropping; full-size viewing belongs in the optional viewer. Never stretch a final image to fill an incomplete row. Append approved optimized assets to the public photography manifest; the grid automatically accommodates new entries. These are ChrisWick design targets, not measured dimensions from the reference website. Validate visually before merging.
