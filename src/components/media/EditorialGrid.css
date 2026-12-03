@@ -1,0 +1,23 @@
+/* Shared document-flow layout. No scrolling container or fixed image heights. */
+.editorial-grid {
+  --editorial-gutter: clamp(4px, .7vw, 12px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--editorial-gutter);
+  list-style: none;
+  padding: 0 var(--editorial-gutter);
+  margin: 0;
+  width: 100%;
+  overflow: visible;
+}
+.editorial-grid-item { grid-column: span var(--editorial-span, 6); min-width: 0; }
+.editorial-grid-item:last-child[style*="--editorial-span: 8"] { grid-column: 3 / span 8; }
+@media (max-width: 767px) {
+  .editorial-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .editorial-grid .editorial-grid-item { grid-column: span 1; }
+  .editorial-grid .editorial-grid-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-grid-item { transform: none !important; opacity: 1 !important; }
+}

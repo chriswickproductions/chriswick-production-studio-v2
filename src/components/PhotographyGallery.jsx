@@ -1,103 +1,37 @@
-import { useEffect, useRef, useState } from 'react'
-import Lenis from 'lenis'
-import 'lenis/dist/lenis.css'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useRef, useState } from 'react'
 import photos from '../data/photography.json'
+import EditorialGrid from './media/EditorialGrid.jsx'
+import ResponsiveImage from './media/ResponsiveImage.jsx'
+import PhotoViewer from './media/PhotoViewer.jsx'
+import { usePageMotion, useScrollReveal } from '../hooks/usePageMotion.js'
 import './PhotographyGallery.css'
-
-gsap.registerPlugin(ScrollTrigger)
 const categories = ['All', ...new Set(photos.map(photo => photo.category))]
-
-function Photo({ photo, sizes, ...props }) {
-  const full = photo.variants.at(-1)
-  return <img src={full.src} srcSet={photo.variants.map(v => `${v.src} ${v.w}w`).join(', ')}
-    sizes={sizes} width={full.w} height={full.h} alt={photo.alt} decoding="async" {...props} />
-}
-
 export default function PhotographyGallery({ booking }) {
-  const dialog = useRef(null)
   const gallery = useRef(null)
+  const opener = useRef(null)
   const [category, setCategory] = useState('All')
-  const [selected, setSelected] = useState(0)
+  const [selected, setSelected] = useState(null)
   const visible = category === 'All' ? photos : photos.filter(photo => photo.category === category)
-  const active = visible[selected] || visible[0]
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let cleanup = () => {}
-    const setup = () => {
-      cleanup()
-      if (media.matches) { cleanup = () => {}; return }
-      const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, syncTouch: false, prevent: node => node instanceof Element && !!node.closest('.cw-viewer, .nav-menu-results') })
-      const tick = time => lenis.raf(time * 1000)
-      lenis.on('scroll', ScrollTrigger.update)
-      gsap.ticker.add(tick)
-      document.documentElement.classList.add('cw-smooth-scroll')
-      const onDialogClose = () => lenis.start()
-      const viewer = dialog.current
-      const onDialogOpen = () => { if (viewer?.open) lenis.stop() }
-      const observer = new MutationObserver(onDialogOpen)
-      if (viewer) { observer.observe(viewer, { attributes: true, attributeFilter: ['open'] }); viewer.addEventListener('close', onDialogClose) }
-      cleanup = () => {
-        observer.disconnect()
-        viewer?.removeEventListener('close', onDialogClose)
-        gsap.ticker.remove(tick)
-        lenis.destroy()
-        document.documentElement.classList.remove('cw-smooth-scroll')
-      }
-    }
-    setup()
-    media.addEventListener('change', setup)
-    return () => { media.removeEventListener('change', setup); cleanup() }
-  }, [])
-
-  useEffect(() => {
-    if (!gallery.current) return
-    const mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const prints = gallery.current.querySelectorAll('.cw-print')
-      prints.forEach(print => {
-        if (print.getBoundingClientRect().top < window.innerHeight) return
-        gsap.from(print, { y: 18, opacity: 0.88, duration: 0.65, ease: 'power2.out',
-          scrollTrigger: { trigger: print, start: 'top 98%', once: true } })
-      })
-    })
-    ScrollTrigger.refresh()
-    return () => mm.revert()
-  }, [category])
-
-  function move(delta) {
-    setSelected(index => (index + delta + visible.length) % visible.length)
-  }
-
-  return <section className="cw-index" aria-label="CW-01 Photography">
+  usePageMotion()
+  useScrollReveal(gallery, category)
+  return <section ref={gallery} className="cw-index" aria-labelledby="cw-gallery-title">
     <header className="cw-index-head">
-      <div><span className="cw-code">CW-01</span><h1>Photography</h1></div>
+      <div><span className="cw-code">CW-01</span><h1 id="cw-gallery-title">Photography</h1></div>
       <a href={booking} target="_blank" rel="noreferrer">Book a session ↗</a>
     </header>
-    <div className="cw-filter" aria-label="Filter photography" role="group">
-      {categories.map(item => <button key={item} aria-pressed={category === item}
-        onClick={() => { setSelected(0); setCategory(item) }}>{item}</button>)}
+    <div className="cw-filter" role="group" aria-label="Filter photography">
+      {categories.map(item => <button type="button" key={item} aria-pressed={category === item}
+        onClick={() => { setSelected(null); setCategory(item) }}>{item}</button>)}
     </div>
-    <div ref={gallery} className="cw-contact-sheet">
-      {visible.map((photo, i) => <button className="cw-print" key={photo.title}
-        onClick={() => { setSelected(i); dialog.current.showModal() }}
-        aria-label={`View ${photo.title}`}>
-        <Photo photo={photo} sizes="(max-width: 767px) 50vw, (max-width: 1100px) 50vw, 42vw"
-          loading={i < 3 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : 'auto'} />
+    <p className="cw-sr-only" role="status">{visible.length} photographs</p>
+    <EditorialGrid items={visible} getKey={photo => photo.variants[0].src}
+      renderItem={(photo, index, sizes) => <button type="button" className="cw-print"
+        aria-label={`View ${photo.title}: ${photo.alt}`} onClick={event => { opener.current = event.currentTarget; setSelected(index) }}>
+        <ResponsiveImage photo={photo} sizes={sizes} loading={index < 2 ? 'eager' : 'lazy'}
+          fetchPriority={index === 0 ? 'high' : 'auto'} />
         <span className="cw-caption"><strong>{photo.title}</strong><small>{photo.category}</small></span>
-      </button>)}
-    </div>
-    {active && <dialog ref={dialog} className="cw-viewer" aria-label="Photography viewer"
-      onKeyDown={event => {
-        if (event.key === 'ArrowLeft') move(-1)
-        if (event.key === 'ArrowRight') move(1)
-      }}>
-      <div className="cw-viewer-head"><span aria-live="polite">{active.title} · {selected + 1} / {visible.length}</span>
-        <button onClick={() => dialog.current.close()} autoFocus>Close ×</button></div>
-      <Photo photo={active} sizes="90vw" loading="lazy" />
-      {visible.length > 1 && <div className="cw-viewer-nav"><button onClick={() => move(-1)}>← Previous</button><button onClick={() => move(1)}>Next →</button></div>}
-    </dialog>}
+      </button>} />
+    <PhotoViewer photos={visible} selected={selected} onSelect={setSelected}
+      onClose={() => setSelected(null)} opener={opener} />
   </section>
 }
