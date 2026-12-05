@@ -19,6 +19,367 @@
   input[type="range"] { cursor: grab !important; }
   input[type="range"]:active { cursor: grabbing !important; }
 }
-</style></head><body><header><a class="logo" href="#home" aria-label="Destiny home">D XVI.</a><nav aria-label="Main navigation"><a href="/">ChrisWick Studio</a><a href="#home">Home</a><a href="#story">Her story</a><a href="#gallery">Gallery</a><a href="#film">Film</a></nav></header><main><section id="home" class="hero"><div class="eyebrow">The Sweet Sixteen Collection</div><h1>Destiny</h1><p class="label">Chapter XVI · Sixteen &amp; Blooming</p><div id="imageFlow"><div class="stage" id="stage" tabindex="0" aria-label="Featured photography. Use left and right arrow keys to browse."></div><div class="flow-title" id="flowTitle"></div><div class="flow-controls"><button class="flow-arrow" id="prev" aria-label="Previous photograph">‹</button><input class="flow-range" id="flowRange" type="range" min="0" value="0" step="1" aria-label="Choose photograph"><button class="flow-arrow" id="next" aria-label="Next photograph">›</button></div><div class="flow-meta"><span class="counter" id="counter" aria-live="polite"></span><button class="pill" id="play" aria-pressed="false">Play</button></div></div><a class="cta" href="#story">Discover her story ↓</a></section><section class="section story" id="story"><img src="assets/portrait-01.svg" alt="Placeholder for Destiny's portrait" id="storyPhoto" loading="lazy"><div class="reveal"><div class="eyebrow">01 / A new chapter</div><h2>Sixteen &amp;<br><em>blooming.</em></h2><p>Sixteen years of becoming. A lifetime of blooming. This collection celebrates a beautiful milestone, the joy of the present and all the possibilities of the next chapter.</p><a class="cta" style="color:#526b4e" href="#gallery">Explore the photographs</a></div></section><section class="section" id="gallery"><div class="section-head reveal"><div class="eyebrow">02 / The collection</div><h2>Moments in green.</h2><p>Every frame, a little piece of a memory.</p></div><div class="filters" id="filters" aria-label="Filter photographs"></div><div class="gallery" id="grid"></div></section><section class="section film" id="film"><div class="section-head reveal"><div class="eyebrow">03 / In motion</div><h2>The birthday film.</h2></div><div id="filmSlot" class="film-placeholder"><p>CHAPTER XVI<br>Birthday film placeholder</p></div></section></main><footer><div class="eyebrow">A moment. A milestone. A memory.</div><h2>Destiny XVI.</h2><p>Sixteen &amp; Blooming</p><a class="cta" href="#home">Back to the beginning ↑</a></footer><dialog class="lightbox" id="lightbox" aria-label="Full screen photograph"><button class="close" id="close" aria-label="Close photograph">×</button><img id="large" alt=""><div class="controls"><button class="round" id="lprev" aria-label="Previous photograph">‹</button><span id="lcaption" class="counter" aria-live="polite"></span><button class="round" id="lnext" aria-label="Next photograph">›</button></div></dialog><script>window.DESTINY_PHOTOS = [{"src":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23537b5e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23102b20%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22600%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%2230%22%20width%3D%22540%22%20height%3D%22740%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22%23c7ac77%22%20opacity%3D%22.55%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22400%22%20font-family%3D%22Georgia%22%20font-style%3D%22italic%22%20font-size%3D%2295%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f5f2e8%22%3EXVI%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22648%22%20font-family%3D%22Arial%22%20font-size%3D%2218%22%20letter-spacing%3D%224%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f5f2e8%22%3EPORTRAITS%2001%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22688%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22%23c7ac77%22%3EPHOTO%20PLACEHOLDER%3C%2Ftext%3E%3C%2Fsvg%3E","alt":"Portraits 01","category":"Portraits","featured":true},{"src":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23537b5e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23102b20%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22600%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%2230%22%20width%3D%22540%22%20height%3D%22740%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22%23c7ac77%22%20opacity%3D%22.55%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22400%22%20font-family%3D%22Georgia%22%20font-style%3D%22italic%22%20font-size%3D%2295%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f5f2e8%22%3EXVI%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22648%22%20font-family%3D%22Arial%22%20font-size%3D%2218%22%20letter-spacing%3D%224%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f5f2e8%22%3EPORTRAITS%2002%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22688%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22%23c7ac77%22%3EPHOTO%20PLACEHOLDER%3C%2Ftext%3E%3C%2Fsvg%3E","alt":"Portraits 02","category":"Portraits","featured":true},{"src":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23537b5e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23102b20%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22600%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%2230%22%20width%3D%22540%22%20height%3D%22740%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22%23c7ac77%22%20opacity%3D%22.55%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22400%22%20font-family%3D%22Georgia%22%20font-style%3D%22italic%22%20font-size%3D%2295%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f5f2e8%22%3EXVI%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22648%22%20font-family%3D%22Arial%22%20font-size%3D%2218%22%20letter-spacing%3D%224%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f5f2e8%22%3EPORTRAITS%2003%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22688%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22%23c7ac77%22%3EPHOTO%20PLACEHOLDER%3C%2Ftext%3E%3C%2Fsvg%3E","alt":"Portraits 03","category":"Portraits","featured":true},{"src":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20600%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23537b5e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23102b20%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22900%22%20height%3D%22600%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%2230%22%20width%3D%22840%22%20height%3D%22540%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22%23c7ac77%22%20opacity%3D%22.55%22%2F%3E%3Ctext%20x%3D%22450%22%20y%3D%22300%22%20font-family%3D%22Georgia%22%20font-style%3D%22italic%22%20font-size%3D%2295%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f5f2e8%22%3EXVI%3C%2Ftext%3E%3Ctext%20x%3D%22450%22%20y%3D%22486.00000000000006%22%20font-family%3D%22Arial%22%20font-size%3D%2218%22%20letter-spacing%3D%224%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f5f2e8%22%3ECELEBRATION%2001%3C%2Ftext%3E%3Ctext%20x%3D%22450%22%20y%3D%22516%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22%23c7ac77%22%3EPHOTO%20PLACEHOLDER%3C%2Ftext%3E%3C%2Fsvg%3E","alt":"Celebration 01","category":"Celebration","featured":true},{"src":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20600%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23537b5e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23102b20%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22900%22%20height%3D%22600%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%2230%22%20width%3D%22840%22%20height%3D%22540%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22%23c7ac77%22%20opacity%3D%22.55%22%2F%3E%3Ctext%20x%3D%22450%22%20y%3D%22300%22%20font-family%3D%22Georgia%22%20font-style%3D%22italic%22%20font-size%3D%2295%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f5f2e8%22%3EXVI%3C%2Ftext%3E%3Ctext%20x%3D%22450%22%20y%3D%22486.00000000000006%22%20font-family%3D%22Arial%22%20font-size%3D%2218%22%20letter-spacing%3D%224%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f5f2e8%22%3ECELEBRATION%2002%3C%2Ftext%3E%3Ctext%20x%3D%22450%22%20y%3D%22516%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22%23c7ac77%22%3EPHOTO%20PLACEHOLDER%3C%2Ftext%3E%3C%2Fsvg%3E","alt":"Celebration 02","category":"Celebration","featured":true},{"src":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20600%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23537b5e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23102b20%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22900%22%20height%3D%22600%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%2230%22%20width%3D%22840%22%20height%3D%22540%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22%23c7ac77%22%20opacity%3D%22.55%22%2F%3E%3Ctext%20x%3D%22450%22%20y%3D%22300%22%20font-family%3D%22Georgia%22%20font-style%3D%22italic%22%20font-size%3D%2295%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f5f2e8%22%3EXVI%3C%2Ftext%3E%3Ctext%20x%3D%22450%22%20y%3D%22486.00000000000006%22%20font-family%3D%22Arial%22%20font-size%3D%2218%22%20letter-spacing%3D%224%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f5f2e8%22%3ECELEBRATION%2003%3C%2Ftext%3E%3Ctext%20x%3D%22450%22%20y%3D%22516%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22%23c7ac77%22%3EPHOTO%20PLACEHOLDER%3C%2Ftext%3E%3C%2Fsvg%3E","alt":"Celebration 03","category":"Celebration","featured":false},{"src":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23537b5e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23102b20%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22600%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%2230%22%20width%3D%22540%22%20height%3D%22740%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22%23c7ac77%22%20opacity%3D%22.55%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22400%22%20font-family%3D%22Georgia%22%20font-style%3D%22italic%22%20font-size%3D%2295%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f5f2e8%22%3EXVI%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22648%22%20font-family%3D%22Arial%22%20font-size%3D%2218%22%20letter-spacing%3D%224%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f5f2e8%22%3EDETAILS%2001%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22688%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22%23c7ac77%22%3EPHOTO%20PLACEHOLDER%3C%2Ftext%3E%3C%2Fsvg%3E","alt":"Details 01","category":"Details","featured":false},{"src":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23537b5e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23102b20%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22600%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%2230%22%20width%3D%22540%22%20height%3D%22740%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22%23c7ac77%22%20opacity%3D%22.55%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22400%22%20font-family%3D%22Georgia%22%20font-style%3D%22italic%22%20font-size%3D%2295%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f5f2e8%22%3EXVI%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22648%22%20font-family%3D%22Arial%22%20font-size%3D%2218%22%20letter-spacing%3D%224%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f5f2e8%22%3EDETAILS%2002%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22688%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22%23c7ac77%22%3EPHOTO%20PLACEHOLDER%3C%2Ftext%3E%3C%2Fsvg%3E","alt":"Details 02","category":"Details","featured":false},{"src":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23537b5e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23102b20%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22600%22%20height%3D%22800%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%2230%22%20width%3D%22540%22%20height%3D%22740%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22%23c7ac77%22%20opacity%3D%22.55%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22400%22%20font-family%3D%22Georgia%22%20font-style%3D%22italic%22%20font-size%3D%2295%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f5f2e8%22%3EXVI%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22648%22%20font-family%3D%22Arial%22%20font-size%3D%2218%22%20letter-spacing%3D%224%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f5f2e8%22%3EDETAILS%2003%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22688%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22%23c7ac77%22%3EPHOTO%20PLACEHOLDER%3C%2Ftext%3E%3C%2Fsvg%3E","alt":"Details 03","category":"Details","featured":false}]; window.DESTINY_FILM = "";</script><script>
-const $=id=>document.getElementById(id);const photos=window.DESTINY_PHOTOS;let active=0,filter='All',view=0,timer=null;const featured=photos.filter(p=>p.featured);const makeImage=p=>{const img=new Image();img.src=p.src;img.alt=p.alt;return img};const stage=$('stage');const cards=featured.map((p,i)=>{const b=document.createElement('button');b.className='slide';const img=makeImage(p);const reflection=makeImage(p);reflection.className='reflection';reflection.alt='';reflection.setAttribute('aria-hidden','true');b.append(img,reflection);b.setAttribute('aria-label',p.alt);b.onclick=()=>{if(i===active)openPhoto(photos.indexOf(p));else{active=i;renderStage()}};stage.append(b);img.addEventListener('load',renderStage);return {b,img}});$('flowRange').max=Math.max(0,featured.length-1);$('flowRange').oninput=e=>{active=Number(e.target.value);renderStage()};function renderStage(){const W=stage.clientWidth,H=stage.clientHeight;const mobile=W<650;const centerH=H*.69;const sideH=centerH*2/3;const gap=mobile?7:10;const width=(i,h)=>{const im=cards[i].img;const ratio=im.naturalWidth&&im.naturalHeight?im.naturalWidth/im.naturalHeight:0.75;return Math.min(h*ratio,W*(mobile?.76:.65))};const centerW=width(active,centerH);cards.forEach(({b,img},i)=>{const d=i-active;const h=d===0?centerH:sideH;const w=width(i,h);let x=W/2;if(d!==0){x+=Math.sign(d)*(centerW/2+gap+w/2);for(let j=active+Math.sign(d);j!==i;j+=Math.sign(d))x+=Math.sign(d)*(width(j,sideH)+gap)}b.style.left=x+'px';b.style.top=(H*.43-h/2)+'px';b.style.width=w+'px';b.style.height=h+'px';b.style.zIndex=d===0?5:2;b.style.opacity=Math.abs(d)>3?'0':'1';b.style.pointerEvents=Math.abs(d)>3?'none':'auto';b.tabIndex=Math.abs(d)>3?-1:0;b.setAttribute('aria-current',String(d===0))});$('flowRange').value=active;$('flowTitle').textContent=featured[active].alt;$('counter').textContent=`${String(active+1).padStart(2,'0')} / ${String(featured.length).padStart(2,'0')}`};window.addEventListener('resize',renderStage);function move(n){active=(active+n+featured.length)%featured.length;renderStage()}$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null}else timer=setInterval(()=>move(1),3500);$('play').textContent=timer?'Pause':'Play';$('play').setAttribute('aria-pressed',String(!!timer))};let touchX=0;$('stage').addEventListener('touchstart',e=>touchX=e.changedTouches[0].clientX,{passive:true});$('stage').addEventListener('touchend',e=>{let delta=e.changedTouches[0].clientX-touchX;if(Math.abs(delta)>35)move(delta<0?1:-1)},{passive:true});function renderGrid(){ $('grid').replaceChildren();photos.forEach((p,i)=>{if(filter!=='All'&&p.category!==filter)return;const b=document.createElement('button');b.className='photo';const img=makeImage(p);img.loading='lazy';const s=document.createElement('span');s.textContent=p.alt;b.append(img,s);b.onclick=()=>openPhoto(i);$('grid').append(b)})}for(const category of ['All',...new Set(photos.map(p=>p.category))]){const b=document.createElement('button');b.className='pill';b.textContent=category;b.setAttribute('aria-pressed',String(category===filter));b.onclick=()=>{filter=category;for(const el of $('filters').children)el.setAttribute('aria-pressed',String(el===b));renderGrid()};$('filters').append(b)}function showPhoto(){const p=photos[view];$('large').src=p.src;$('large').alt=p.alt;$('lcaption').textContent=`${view+1} / ${photos.length} · ${p.alt}`}function openPhoto(i){view=i;showPhoto();$('lightbox').showModal();if(timer)$('play').click()}function lmove(n){view=(view+n+photos.length)%photos.length;showPhoto()}$('lprev').onclick=()=>lmove(-1);$('lnext').onclick=()=>lmove(1);$('close').onclick=()=>$('lightbox').close();document.addEventListener('keydown',e=>{if($('lightbox').open){if(e.key==='ArrowLeft')lmove(-1);if(e.key==='ArrowRight')lmove(1)}else if(!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}});if(window.DESTINY_FILM){const v=document.createElement('video');v.controls=true;v.preload='metadata';v.src=window.DESTINY_FILM;$('filmSlot').replaceWith(v)}$('storyPhoto').src=photos[0].src;$('storyPhoto').alt=photos[0].alt;renderStage();renderGrid();if('IntersectionObserver'in window){document.documentElement.classList.add('js');const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}));document.querySelectorAll('.reveal').forEach(e=>io.observe(e))}
+</style></head><body><header><a class="logo" href="#home" aria-label="Destiny home">D XVI.</a><nav aria-label="Main navigation"><a href="/">ChrisWick Studio</a><a href="#home">Home</a><a href="#story">Her story</a><a href="#gallery">Gallery</a><a href="#film">Film</a></nav></header><main><section id="home" class="hero"><div class="eyebrow">The Sweet Sixteen Collection</div><h1>Destiny</h1><p class="label">Chapter XVI · Sixteen &amp; Blooming</p><div id="imageFlow"><div class="stage" id="stage" tabindex="0" aria-label="Featured photography. Use left and right arrow keys to browse."></div><div class="flow-title" id="flowTitle"></div><div class="flow-controls"><button class="flow-arrow" id="prev" aria-label="Previous photograph">‹</button><input class="flow-range" id="flowRange" type="range" min="0" value="0" step="1" aria-label="Choose photograph"><button class="flow-arrow" id="next" aria-label="Next photograph">›</button></div><div class="flow-meta"><span class="counter" id="counter" aria-live="polite"></span><button class="pill" id="play" aria-pressed="false">Play</button></div></div><a class="cta" href="#story">Discover her story ↓</a></section><section class="section story" id="story"><img src="/assets/photography/destiny-xvi/dsc08132-sm.webp" alt="Destiny’s Sweet Sixteen · 01" id="storyPhoto" loading="lazy"><div class="reveal"><div class="eyebrow">01 / A new chapter</div><h2>Sixteen &amp;<br><em>blooming.</em></h2><p>Sixteen years of becoming. A lifetime of blooming. This collection celebrates a beautiful milestone, the joy of the present and all the possibilities of the next chapter.</p><a class="cta" style="color:#526b4e" href="#gallery">Explore the photographs</a></div></section><section class="section" id="gallery"><div class="section-head reveal"><div class="eyebrow">02 / The collection</div><h2>Moments in green.</h2><p>Every frame, a little piece of a memory.</p></div><div class="filters" id="filters" aria-label="Filter photographs"></div><div class="gallery" id="grid"></div></section><section class="section film" id="film"><div class="section-head reveal"><div class="eyebrow">03 / In motion</div><h2>The birthday film.</h2></div><div id="filmSlot" class="film-placeholder"><p>CHAPTER XVI<br>Birthday film placeholder</p></div></section></main><footer><div class="eyebrow">A moment. A milestone. A memory.</div><h2>Destiny XVI.</h2><p>Sixteen &amp; Blooming</p><a class="cta" href="#home">Back to the beginning ↑</a></footer><dialog class="lightbox" id="lightbox" aria-label="Full screen photograph"><button class="close" id="close" aria-label="Close photograph">×</button><img id="large" alt=""><div class="controls"><button class="round" id="lprev" aria-label="Previous photograph">‹</button><span id="lcaption" class="counter" aria-live="polite"></span><button class="round" id="lnext" aria-label="Next photograph">›</button></div></dialog><script>window.DESTINY_PHOTOS = [
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08132.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08132-sm.webp",
+    "width": 2048,
+    "height": 1365,
+    "alt": "Destiny’s Sweet Sixteen · 01",
+    "category": "Collection",
+    "featured": true
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08136.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08136-sm.webp",
+    "width": 2048,
+    "height": 1365,
+    "alt": "Destiny’s Sweet Sixteen · 02",
+    "category": "Collection",
+    "featured": true
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08142.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08142-sm.webp",
+    "width": 2048,
+    "height": 1365,
+    "alt": "Destiny’s Sweet Sixteen · 03",
+    "category": "Collection",
+    "featured": true
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08154.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08154-sm.webp",
+    "width": 2048,
+    "height": 1365,
+    "alt": "Destiny’s Sweet Sixteen · 04",
+    "category": "Collection",
+    "featured": true
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08156.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08156-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 05",
+    "category": "Collection",
+    "featured": true
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08162.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08162-sm.webp",
+    "width": 2048,
+    "height": 1365,
+    "alt": "Destiny’s Sweet Sixteen · 06",
+    "category": "Collection",
+    "featured": true
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08168.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08168-sm.webp",
+    "width": 2048,
+    "height": 1365,
+    "alt": "Destiny’s Sweet Sixteen · 07",
+    "category": "Collection",
+    "featured": true
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08171.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08171-sm.webp",
+    "width": 2048,
+    "height": 1365,
+    "alt": "Destiny’s Sweet Sixteen · 08",
+    "category": "Collection",
+    "featured": true
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08182.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08182-sm.webp",
+    "width": 2048,
+    "height": 1365,
+    "alt": "Destiny’s Sweet Sixteen · 09",
+    "category": "Collection",
+    "featured": true
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08183.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08183-sm.webp",
+    "width": 2048,
+    "height": 1365,
+    "alt": "Destiny’s Sweet Sixteen · 10",
+    "category": "Collection",
+    "featured": true
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08188.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08188-sm.webp",
+    "width": 2048,
+    "height": 1365,
+    "alt": "Destiny’s Sweet Sixteen · 11",
+    "category": "Collection",
+    "featured": true
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08191.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08191-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 12",
+    "category": "Collection",
+    "featured": true
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08205.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08205-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 13",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08217.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08217-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 14",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08229.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08229-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 15",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08243.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08243-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 16",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08300.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08300-sm.webp",
+    "width": 2048,
+    "height": 1365,
+    "alt": "Destiny’s Sweet Sixteen · 17",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08306.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08306-sm.webp",
+    "width": 2048,
+    "height": 1365,
+    "alt": "Destiny’s Sweet Sixteen · 18",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08323.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08323-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 19",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08332.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08332-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 20",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08345.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08345-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 21",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08348-2.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08348-2-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 22",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08355.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08355-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 23",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08358-3.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08358-3-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 24",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08361-2.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08361-2-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 25",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08366.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08366-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 26",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08375.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08375-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 27",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08382.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08382-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 28",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08395.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08395-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 29",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08421.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08421-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 30",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08429.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08429-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 31",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08436.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08436-sm.webp",
+    "width": 2048,
+    "height": 1365,
+    "alt": "Destiny’s Sweet Sixteen · 32",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08443.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08443-sm.webp",
+    "width": 2048,
+    "height": 1365,
+    "alt": "Destiny’s Sweet Sixteen · 33",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08450.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08450-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 34",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08456.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08456-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 35",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08465.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08465-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 36",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08469.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08469-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 37",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08474.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08474-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 38",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08482.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08482-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 39",
+    "category": "Collection",
+    "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/dsc08486.webp",
+    "thumbnail": "/assets/photography/destiny-xvi/dsc08486-sm.webp",
+    "width": 1365,
+    "height": 2048,
+    "alt": "Destiny’s Sweet Sixteen · 40",
+    "category": "Collection",
+    "featured": false
+  }
+]; window.DESTINY_FILM = "";</script><script>
+const $=id=>document.getElementById(id);const photos=window.DESTINY_PHOTOS;let active=0,filter='All',view=0,timer=null;const featured=photos.filter(p=>p.featured);const makeImage=(p,sizes)=>{const img=new Image();img.width=p.width;img.height=p.height;img.sizes=sizes;img.srcset=`${p.thumbnail} ${Math.min(800,Math.round(p.width*800/Math.max(p.width,p.height)))}w, ${p.src} ${p.width}w`;img.src=p.thumbnail;img.alt=p.alt;return img};const stage=$('stage');const cards=featured.map((p,i)=>{const b=document.createElement('button');b.className='slide';const img=makeImage(p,'65vw');const reflection=makeImage(p,'65vw');reflection.className='reflection';reflection.alt='';reflection.setAttribute('aria-hidden','true');b.append(img,reflection);b.setAttribute('aria-label',p.alt);b.onclick=()=>{if(i===active)openPhoto(photos.indexOf(p));else{active=i;renderStage()}};stage.append(b);img.addEventListener('load',renderStage);return {b,img}});$('flowRange').max=Math.max(0,featured.length-1);$('flowRange').oninput=e=>{active=Number(e.target.value);renderStage()};function renderStage(){const W=stage.clientWidth,H=stage.clientHeight;const mobile=W<650;const centerH=H*.69;const sideH=centerH*2/3;const gap=mobile?7:10;const width=(i,h)=>{const im=cards[i].img;const ratio=im.naturalWidth&&im.naturalHeight?im.naturalWidth/im.naturalHeight:0.75;return Math.min(h*ratio,W*(mobile?.76:.65))};const centerW=width(active,centerH);cards.forEach(({b,img},i)=>{const d=i-active;const h=d===0?centerH:sideH;const w=width(i,h);let x=W/2;if(d!==0){x+=Math.sign(d)*(centerW/2+gap+w/2);for(let j=active+Math.sign(d);j!==i;j+=Math.sign(d))x+=Math.sign(d)*(width(j,sideH)+gap)}b.style.left=x+'px';b.style.top=(H*.43-h/2)+'px';b.style.width=w+'px';b.style.height=h+'px';b.style.zIndex=d===0?5:2;b.style.opacity=Math.abs(d)>3?'0':'1';b.style.pointerEvents=Math.abs(d)>3?'none':'auto';b.tabIndex=Math.abs(d)>3?-1:0;b.setAttribute('aria-current',String(d===0))});$('flowRange').value=active;$('flowTitle').textContent=featured[active].alt;$('counter').textContent=`${String(active+1).padStart(2,'0')} / ${String(featured.length).padStart(2,'0')}`};window.addEventListener('resize',renderStage);function move(n){active=(active+n+featured.length)%featured.length;renderStage()}$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null}else timer=setInterval(()=>move(1),3500);$('play').textContent=timer?'Pause':'Play';$('play').setAttribute('aria-pressed',String(!!timer))};let touchX=0;$('stage').addEventListener('touchstart',e=>touchX=e.changedTouches[0].clientX,{passive:true});$('stage').addEventListener('touchend',e=>{let delta=e.changedTouches[0].clientX-touchX;if(Math.abs(delta)>35)move(delta<0?1:-1)},{passive:true});function renderGrid(){ $('grid').replaceChildren();photos.forEach((p,i)=>{if(filter!=='All'&&p.category!==filter)return;const b=document.createElement('button');b.className='photo';const img=makeImage(p,'(max-width: 650px) 50vw, 30vw');img.loading='lazy';const s=document.createElement('span');s.textContent=p.alt;b.append(img,s);b.onclick=()=>openPhoto(i);$('grid').append(b)})}for(const category of ['All',...new Set(photos.map(p=>p.category))]){const b=document.createElement('button');b.className='pill';b.textContent=category;b.setAttribute('aria-pressed',String(category===filter));b.onclick=()=>{filter=category;for(const el of $('filters').children)el.setAttribute('aria-pressed',String(el===b));renderGrid()};$('filters').append(b)}function showPhoto(){const p=photos[view];$('large').src=p.src;$('large').alt=p.alt;$('lcaption').textContent=`${view+1} / ${photos.length} · ${p.alt}`}function openPhoto(i){view=i;showPhoto();$('lightbox').showModal();if(timer)$('play').click()}function lmove(n){view=(view+n+photos.length)%photos.length;showPhoto()}$('lprev').onclick=()=>lmove(-1);$('lnext').onclick=()=>lmove(1);$('close').onclick=()=>$('lightbox').close();document.addEventListener('keydown',e=>{if($('lightbox').open){if(e.key==='ArrowLeft')lmove(-1);if(e.key==='ArrowRight')lmove(1)}else if(!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}});if(window.DESTINY_FILM){const v=document.createElement('video');v.controls=true;v.preload='metadata';v.src=window.DESTINY_FILM;$('filmSlot').replaceWith(v)}$('storyPhoto').src=photos[0].src;$('storyPhoto').alt=photos[0].alt;renderStage();renderGrid();if('IntersectionObserver'in window){document.documentElement.classList.add('js');const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}));document.querySelectorAll('.reveal').forEach(e=>io.observe(e))}
 </script></body></html>
