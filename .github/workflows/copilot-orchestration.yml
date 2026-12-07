@@ -1,0 +1,51 @@
+name: ChrisWick Copilot orchestration
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 14 * * 1-5'
+permissions:
+  contents: read
+concurrency:
+  group: chriswick-copilot-orchestration
+  cancel-in-progress: false
+jobs:
+  coordinate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify authorization and assign one specialist
+        env:
+          GH_TOKEN: ${{ secrets.COPILOT_AGENT_TOKEN }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN" || { echo "::error::COPILOT_AGENT_TOKEN missing"; exit 1; }
+          test "$REPO" = "chriswickproductions/chriswick-production-studio-v2"
+          gh api "repos/$REPO" --jq '.full_name' >/dev/null
+          day=$(TZ=America/New_York date +%u)
+          week=$(TZ=America/New_York date +%V)
+          case "$day" in
+            1) agent=chief-strategy; task="Review sitewide priorities, existing issues, research evidence and strategic roadmap. Produce a prioritized executive brief." ;;
+            2) agent=business-development; task="Evaluate service positioning, revenue opportunities and partnership strategy. Produce evidence-backed recommendations." ;;
+            3) if ((10#$week % 2)); then agent=communications-brand; task="Audit brand messaging and propose a communications plan."; else agent=performance-seo; task="Audit growth marketing, SEO and performance evidence; propose measurable improvements."; fi ;;
+            4) case $((10#$week % 3)) in
+                 0) agent=deployment; task="Audit technical reliability and propose tested improvements." ;;
+                 1) agent=photography-management; task="Audit sitewide media experience and asset workflows; propose improvements." ;;
+                 2) agent=ux-ui; task="Audit sitewide accessibility, UX and conversion; propose improvements." ;;
+               esac ;;
+            5) agent=cybersecurity; task="Review security and operational evidence, prioritize risks and recommend remediation." ;;
+            *) agent=chief-strategy; task="Review strategic priorities and operational evidence." ;;
+          esac
+          marker="ChrisWick cadence $(TZ=America/New_York date +%F) [$agent]"
+          # Skip duplicate daily assignments and unresolved work for this specialist.
+          existing=$(gh api --paginate "repos/$REPO/issues?state=all&per_page=100" --jq ".[] | select(.title == \"$marker\") | .number")
+          if [[ -n "$existing" ]]; then echo "Already assigned: $existing" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          pending=$(gh api --paginate "repos/$REPO/issues?state=open&per_page=100" --jq ".[] | select(.title | startswith(\"ChrisWick cadence \")) | select(.title | endswith(\"[$agent]\")) | .number")
+          if [[ -n "$pending" ]]; then echo "Pending specialist work: $pending" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          body="$task Read your repository agent charter and existing operations issues. Work across the entire site. Cite verifiable evidence and disclose unavailable data. For this recurring assignment, produce a reviewable report under docs/operations/reports/ only; do not modify production code, workflows, permissions, or secrets. Include KPIs, dependencies, owner, acceptance criteria and next actions. Do not merge or deploy."
+          jq -n --arg title "$marker" --arg body "$body" --arg repo "$REPO" --arg agent "$agent" '{title:$title,body:$body,assignees:["copilot-swe-agent[bot]"],agent_assignment:{target_repo:$repo,base_branch:"main",custom_agent:$agent,custom_instructions:"Follow the executive charter and report-only scope."}}' | gh api --method POST -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" "repos/$REPO/issues" --input - --jq '{number,html_url,assignees:[.assignees[].login]}' > assignment.json
+          jq -e '.assignees | any(startswith("copilot-swe-agent"))' assignment.json >/dev/null || { echo "::error::Copilot assignment not confirmed"; exit 1; }
+          echo "## Copilot assignment accepted" >> "$GITHUB_STEP_SUMMARY"
+          jq -r '"Issue: " + .html_url' assignment.json >> "$GITHUB_STEP_SUMMARY"
+          echo "Specialist: $agent. Session completion is not yet verified." >> "$GITHUB_STEP_SUMMARY"
