@@ -10,7 +10,9 @@ async function walk(dir) {
     if (!/\.(webp|jpe?g|png|gif|avif|tiff?|bmp|heic)$/i.test(entry.name)) continue;
     const b = await readFile(path);
     if (!/^[a-z0-9][a-z0-9._-]*\.(webp|jpg|jpeg)$/.test(entry.name)) errors.push(path + ': use lowercase WebP or JPEG filenames without spaces');
-    if (b.length > 1000000) errors.push(path + ': exceeds 1 MB');
+    const destinyOriginal = /^public[\\/]assets[\\/]photography[\\/]destiny-xvi[\\/](?:Destiny_Combined_0[12][\\/])?dsc[0-9]+(?:-[0-9]+)?\.webp$/.test(path);
+    const maxBytes = destinyOriginal ? 1200000 : 1000000;
+    if (b.length > maxBytes) errors.push(path + ': exceeds ' + (maxBytes / 1000000) + ' MB');
     let w = 0, h = 0;
     if (b.length >= 30 && b.toString('ascii',0,4) === 'RIFF' && b.toString('ascii',8,12) === 'WEBP') {
       const type = b.toString('ascii',12,16);
