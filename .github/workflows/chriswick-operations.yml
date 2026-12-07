@@ -1,0 +1,42 @@
+name: ChrisWick operational health
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 13 * * *'
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: chriswick-health-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm ci
+      - name: Build and validate assets
+        run: npm run build
+      - name: Dependency audit
+        if: always()
+        run: npm audit --json > dependency-audit.json
+      - name: Preserve audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-audit
+          path: dependency-audit.json
+          if-no-files-found: warn
+      - name: Operational summary
+        if: always()
+        run: |
+          echo "## ChrisWick operational health" >> "$GITHUB_STEP_SUMMARY"
+          echo "Commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          echo "Job status: ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Review build logs and dependency audit artifact. This is not production deployment verification." >> "$GITHUB_STEP_SUMMARY"
