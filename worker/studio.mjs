@@ -58,7 +58,20 @@ export async function studio(request, env) {
   if (method !== "GET" && method !== "HEAD" && request.headers.get("Origin") !== url.origin) return json("Origin rejected", 403);
   const route = path.slice(root.length);
   if ((!route || route === "/") && method === "GET") {
-    return new Response(portal, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY" } });
+    let page = portal;
+    if (env.STUDIO_LOCAL_UPLOAD_URL) {
+      try {
+        const upload = new URL(env.STUDIO_LOCAL_UPLOAD_URL);
+        if (upload.protocol === "https:" && !upload.username && !upload.password) {
+          const href = upload.href.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+          page = portal.replace("<!-- private-drive-upload -->", () =>
+            '<p><a href="' + href + '" rel="noreferrer">Upload to your own drive</a></p>');
+        }
+      } catch {
+        // A missing or invalid uploader URL leaves the studio page usable.
+      }
+    }
+    return new Response(page, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY" } });
   }
   if (route === "/files" && method === "GET") {
     const page = await bucket.list({ prefix: "studio/originals/", cursor: url.searchParams.get("cursor") || undefined, limit: 40, include: ["customMetadata", "httpMetadata"] });
