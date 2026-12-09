@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { profile } from '../data/site.js'
 
-const campaignPosters = ['/assets/images/chris-wick-poster-2.webp', '/assets/images/chriswick-about-poster.webp']
+const campaignPosters = ['/assets/images/chriswick-about-poster-2.webp', '/assets/images/chriswick-about-poster.webp']
 
 export default function About() {
   const [posterIndex, setPosterIndex] = useState(0)
