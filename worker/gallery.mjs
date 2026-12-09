@@ -1,8 +1,26 @@
 const filmPath = "/media/destiny.mp4";
 
+const maintenancePage = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Destiny XVI | Gallery under construction</title>
+<style>html{color-scheme:dark}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#17251e;color:#faf6ea;font:1.1rem/1.55 system-ui}main{max-width:36rem;padding:2rem}h1{font:normal clamp(2.7rem,8vw,5rem)/1.05 Georgia,serif;margin:.4em 0}a{color:#dfebca;text-underline-offset:.25em}</style>
+</head><body><main><p>ChrisWick Productions · Destiny XVI</p><h1>Gallery under construction</h1><p>We’re updating Destiny’s Sweet Sixteen collection. Please check back soon.</p><a href="/">Return to ChrisWick Studio</a></main></body></html>`;
+
 export default {
   async fetch(request, env) {
-    if (new URL(request.url).pathname !== filmPath) {
+    const pathname = new URL(request.url).pathname;
+    if (env.DESTINY_GALLERY_ON_HOLD === "true") {
+      const headers = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" };
+      if (["/destiny-xvi", "/destiny-xvi/", "/destiny-xvi/index", "/destiny-xvi/index.html"].includes(pathname)) {
+        return new Response(request.method === "HEAD" ? null : maintenancePage, {
+          headers: { ...headers, "Content-Type": "text/html; charset=utf-8" },
+        });
+      }
+      if (pathname.startsWith("/assets/photography/destiny-xvi/") || pathname.startsWith("/destiny-xvi/") || pathname === filmPath) {
+        return new Response(null, { status: 404, headers });
+      }
+    }
+    if (pathname !== filmPath) {
       return env.ASSETS.fetch(request);
     }
     if (!["GET", "HEAD"].includes(request.method)) {
