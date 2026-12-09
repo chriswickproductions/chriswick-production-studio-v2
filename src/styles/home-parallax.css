@@ -49,7 +49,7 @@
 .cw-service-copy h3 {font-size:clamp(2.2rem,4.7vw,4.5rem);line-height:1;letter-spacing:-.055em;margin:12px 0 16px;overflow-wrap:anywhere}
 .cw-service-copy>p:not(.cw-kicker) {color:var(--cw-muted);line-height:1.65;margin:0 0 15px;max-width:45ch}
 .cw-service-copy .cw-service-subtitle {font-size:.77rem;font-weight:650;color:#ecf0f1;letter-spacing:.05em}
-.cw-editorial-link {display:inline-flex;align-items:center;justify-content:space-between;gap:22px;min-height:44px;padding:10px 0;border:0;border-bottom:1px solid var(--cw-service-accent,var(--cw-cyan));background:none;color:var(--cw-paper);font:700 .95rem/1.4 inherit;text-align:left;cursor:pointer}
+.cw-editorial-link {display:inline-flex;align-items:center;justify-content:space-between;gap:22px;min-height:44px;padding:10px 0;border:0;border-bottom:1px solid var(--cw-service-accent,var(--cw-cyan));background:none;color:var(--cw-paper);font-family:inherit;font-size:.95rem;font-weight:700;line-height:1.4;text-align:left;cursor:pointer}
 .cw-editorial-link span {color:var(--cw-service-accent,var(--cw-cyan))}
 .cw-editorial-link:hover {color:var(--cw-cyan)}
 .cw-editorial-home :focus-visible {outline:2px solid var(--cw-cyan);outline-offset:5px}

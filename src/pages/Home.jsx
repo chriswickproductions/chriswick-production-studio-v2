@@ -35,8 +35,8 @@ export default function Home() {
               <div><p>PHOTO · VIDEO · SOCIAL · DESIGN · CONSULT</p><p className="cw-availability"><i aria-hidden="true" />{profile.availability}</p></div>
             </div>
             {posterAvailable && (
-              <figure className="cw-scene-poster">
-                <img data-cw-depth="foreground" src="/assets/images/chriswick-disciplines-poster.webp" alt="ChrisWick Productions — Creative Target Locked cinematic portrait" width={1024} height={1536} decoding="async" fetchPriority="high" onError={() => setPosterAvailable(false)} />
+              <figure className="cw-scene-poster" data-cw-depth="foreground">
+                <img src="/assets/images/chriswick-disciplines-poster.webp" alt="ChrisWick Productions — Creative Target Locked cinematic portrait" width={1024} height={1536} decoding="async" fetchPriority="high" onError={() => setPosterAvailable(false)} />
               </figure>
             )}
           </aside>
