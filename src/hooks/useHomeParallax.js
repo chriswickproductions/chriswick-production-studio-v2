@@ -5,7 +5,7 @@ import { usePerformanceTier } from './usePerformanceTier.js'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// Scoped to the post-entry home route. Never intercept scroll or hide content.
+// Native scrolling remains in control; only decorative layers move independently.
 export function useHomeParallax(rootRef) {
   const tier = usePerformanceTier()
 
@@ -13,32 +13,42 @@ export function useHomeParallax(rootRef) {
     const root = rootRef.current
     if (!root || tier === 'reduced') return
     const media = gsap.matchMedia()
-    media.add('(min-width: 821px) and (prefers-reduced-motion: no-preference)', () => {
+    media.add({
+      desktop: '(min-width: 821px)',
+      mobile: '(max-width: 820px)',
+      motion: '(prefers-reduced-motion: no-preference)',
+    }, context => {
+      const { desktop, motion } = context.conditions
+      if (!motion) return
       const scene = root.querySelector('.cw-scene')
       if (!scene) return
-      const amount = tier === 'high' ? 1 : 0.55
+      const amount = desktop ? (tier === 'high' ? 1 : 0.8) : 0.38
       const layers = [
-        ['background', 9],
-        ['middle', -6],
-        ['foreground', -4],
+        ['background', 20],
+        ['middle', -14],
+        ['foreground', 17],
+        ['copy', -6],
       ]
       layers.forEach(([name, distance]) => {
         const target = scene.querySelector(`[data-cw-depth="${name}"]`)
-        if (!target) return
+        if (!target || (!desktop && name === 'copy')) return
         gsap.to(target, {
           yPercent: distance * amount,
+          ...(name === 'foreground' ? { scale: 1 + 0.045 * amount } : {}),
           ease: 'none',
-          scrollTrigger: { trigger: scene, start: 'top top', end: 'bottom top', scrub: 0.65 },
+          scrollTrigger: { trigger: scene, start: 'top top', end: 'bottom top', scrub: 0.45, invalidateOnRefresh: true },
         })
       })
-      root.querySelectorAll('.cw-service-visual').forEach(frame => {
-        const img = frame.querySelector('[data-cw-parallax-image]')
-        if (!img) return
-        gsap.fromTo(img, { yPercent: -4 * amount }, {
-          yPercent: 4 * amount, ease: 'none',
-          scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
+      if (desktop) {
+        root.querySelectorAll('.cw-service-visual').forEach(frame => {
+          const img = frame.querySelector('[data-cw-parallax-image]')
+          if (!img) return
+          gsap.fromTo(img, { yPercent: -4 * amount }, {
+            yPercent: 4 * amount, ease: 'none',
+            scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
+          })
         })
-      })
+      }
     }, root)
     return () => media.revert()
   }, [rootRef, tier])

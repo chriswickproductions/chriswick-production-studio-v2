@@ -20,7 +20,7 @@ export default function Home() {
           <div className="cw-depth-grain" />
         </div>
         <div className="cw-scene-inner">
-          <div className="cw-scene-copy">
+          <div className="cw-scene-copy" data-cw-depth="copy">
             <p className="cw-kicker">CHRISWICK PRODUCTIONS / CREATIVE STRATEGY</p>
             <h1 id="cw-hero-title">Make the audience <em>feel</em> the point.</h1>
             <p className="cw-intro">ChrisWick combines production craft with strategy so the finished work does more than look expensive. It moves attention, understanding, and action.</p>
