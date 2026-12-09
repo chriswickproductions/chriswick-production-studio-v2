@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 import ServiceWall from '../components/ServiceWall.jsx'
 import PortfolioGrid from '../components/PortfolioGrid.jsx'
@@ -5,6 +6,7 @@ import { profile } from '../data/site.js'
 
 export default function Home() {
   const { transitionTo } = useOutletContext()
+  const [posterStatus, setPosterStatus] = useState('loading')
   return (
     <main>
       <section className="home-hero">
@@ -19,6 +21,11 @@ export default function Home() {
         <aside className="home-hero-panel" aria-label="Availability summary">
           <span>ACTIVE DISCIPLINES</span><strong>05</strong><small>PHOTO · VIDEO · SOCIAL · DESIGN · CONSULT</small>
           <div className="panel-divider" /><span>STATUS</span><b>{profile.availability}</b>
+          {posterStatus !== 'unavailable' && (
+            <figure className="home-disciplines-poster" hidden={posterStatus !== 'ready'}>
+              <img src="/assets/images/chriswick-disciplines-poster.webp" alt="ChrisWick Productions — Creative Target Locked cinematic portrait" width={1024} height={1536} decoding="async" onLoad={() => setPosterStatus('ready')} onError={() => setPosterStatus('unavailable')} />
+            </figure>
+          )}
         </aside>
       </section>
       <ServiceWall onSelect={(slug, title) => transitionTo(`/service/${slug}`, `OPENING ${title.toUpperCase()}`)} />

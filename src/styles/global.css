@@ -189,3 +189,13 @@ img{max-width:100%}
 .about-portrait.is-campaign-poster{align-self:center;background:#061724}
 .about-portrait.is-campaign-poster::after{display:none}
 .about-portrait.is-campaign-poster img{width:100%;height:auto;min-height:0;aspect-ratio:2/3;object-fit:contain}
+
+
+/* Active Disciplines campaign portrait — full artwork, no cropping. */
+.home-disciplines-poster { margin: 22px 0 0; width: 100%; background: #000; overflow: hidden; border: 1px solid var(--line); }
+.home-disciplines-poster[hidden] { display: none; }
+.home-disciplines-poster img { display: block; width: 100%; height: auto; object-fit: contain; }
+.home-hero:has(.home-disciplines-poster:not([hidden])) .home-hero-copy { align-self: center; }
+@media (max-width: 820px) {
+  .home-hero-panel:has(.home-disciplines-poster:not([hidden])) { display: block; width: min(100%, 440px); justify-self: center; }
+}
