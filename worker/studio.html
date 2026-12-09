@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Upload | ChrisWick</title><style>
+:root{color-scheme:dark;font:16px/1.5 system-ui;background:#141716;color:#f6f5ed}*{box-sizing:border-box}body{margin:auto;max-width:66rem;padding:2rem 1.2rem 5rem}header{display:flex;justify-content:space-between;border-bottom:1px solid #525951;padding-bottom:1rem}a{color:#d0ecc6}h1{font:normal clamp(2.8rem,7vw,5rem)/1 Georgia,serif;margin:2.5rem 0 1rem}section{padding:1.4rem 0}button,input{font:inherit}button{background:#d0ecc6;color:#18251a;border:0;border-radius:.3rem;padding:.55rem .9rem;cursor:pointer}button:disabled{opacity:.5}input{max-width:100%;margin:1rem 0}progress{width:min(100%,30rem)}.row{border-top:1px solid #525951;padding:1rem 0;display:flex;gap:1rem;flex-wrap:wrap;align-items:center}.name{overflow-wrap:anywhere;flex:1 1 16rem}.small{color:#c0c6bf}#status{min-height:1.5em}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffe69a;outline-offset:3px}
+</style></head><body><header><strong>ChrisWick Productions</strong><a href="/">Studio home</a></header>
+<main><h1>Studio Upload</h1><p>Upload your original exports at full resolution. New files are private until you share them.</p>
+<section aria-label="Upload files"><label for="files">Choose originals</label><br><input id="files" type="file" multiple><br><button id="upload">Upload originals</button> <progress id="progress" value="0" max="1" aria-label="File upload progress"></progress><p id="status" role="status"></p></section>
+<section><h2>Your originals</h2><p class="small">A public link serves the original file, including any embedded metadata.</p><div id="list"></div><button id="more" hidden>Load more</button></section></main>
+<script type="module">
+const root = "/studio-upload";
+const el = id => document.getElementById(id);
+const status = message => { el("status").textContent = message; };
+let cursor;
+async function api(path, options = {}) {
+  const response = await fetch(root + path, { ...options, redirect: "error" });
+  if (!response.ok) throw new Error("Request failed (" + response.status + ").");
+  return response.json();
+}
+function jsonPost(data) { return { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }; }
+async function retry(work) {
+  for (let attempt = 0; ; attempt++) {
+    try { return await work(); }
+    catch (error) {
+      if (attempt >= 3) throw error;
+      await new Promise(resolve => setTimeout(resolve, 1000 * 2 ** attempt));
+    }
+  }
+}
+async function upload(file) {
+  if (!file.size) throw new Error("The file is empty.");
+  const MiB = 1024 * 1024;
+  const partSize = Math.max(8 * MiB, Math.ceil(file.size / 10000 / MiB) * MiB);
+  if (partSize > 95 * MiB) throw new Error("This file exceeds the multipart capacity of this Worker upload route.");
+  const session = await api("/uploads", jsonPost({ name: file.name }));
+  const base = "/uploads/" + session.id;
+  const query = "?upload=" + encodeURIComponent(session.uploadId);
+  const parts = [];
+  try {
+    for (let start = 0; start < file.size; start += partSize) {
+      const part = file.slice(start, start + partSize);
+      const path = base + "/" + (parts.length + 1) + query;
+      parts.push(await retry(() => api(path, { method: "PUT", body: part })));
+      el("progress").value = (start + part.size) / file.size;
+    }
+    const saved = await retry(() => api(base + "/finish" + query, jsonPost({ parts })));
+    if (saved.size !== file.size) throw new Error("Stored byte count differs from the selected file.");
+  } catch (error) {
+    await api(base + query, { method: "DELETE" }).catch(() => {});
+    throw error;
+  }
+}
+function link(label, href) {
+  const a = document.createElement("a"); a.textContent = label; a.href = href;
+  a.target = "_blank"; a.rel = "noopener"; return a;
+}
+function row(file) {
+  const item = document.createElement("div"); item.className = "row";
+  const name = document.createElement("span"); name.className = "name";
+  name.textContent = file.name + " · " + Intl.NumberFormat().format(file.size) + " bytes";
+  item.append(name, link(file.viewable ? "View original" : "Download original", root + "/original/" + file.id));
+  if (file.published) item.append(link("Public image link", "/studio-images/" + file.id));
+  if (file.viewable) {
+    const button = document.createElement("button");
+    button.textContent = file.published ? "Unpublish" : "Create public link";
+    button.onclick = async () => {
+      button.disabled = true;
+      try {
+        await api("/publish/" + file.id, { method: file.published ? "DELETE" : "PUT" });
+        file.published = !file.published; item.replaceWith(row(file));
+        status(file.published ? "Public link created." : "Public link disabled.");
+      } catch (error) { status(error.message); button.disabled = false; }
+    };
+    item.append(button);
+  }
+  return item;
+}
+async function list(reset) {
+  const page = await api("/files" + (!reset && cursor ? "?cursor=" + encodeURIComponent(cursor) : ""));
+  if (reset) el("list").replaceChildren();
+  el("list").append(...page.files.map(row)); cursor = page.cursor; el("more").hidden = !cursor;
+  if (!el("list").childNodes.length) el("list").textContent = "No originals uploaded yet.";
+}
+el("more").onclick = async () => {
+  el("more").disabled = true;
+  try { await list(false); } catch (e) { status(e.message); } finally { el("more").disabled = false; }
+};
+el("upload").onclick = async () => {
+  const files = [...el("files").files];
+  if (!files.length) return status("Choose at least one file.");
+  el("upload").disabled = true; el("files").disabled = true;
+  let completed = 0; let active;
+  try {
+    for (const file of files) {
+      active = file; el("progress").value = 0;
+      status("Uploading " + (completed + 1) + " of " + files.length + " · " + file.name);
+      await upload(file); completed++;
+    }
+    el("files").value = ""; status(completed + " original(s) saved privately.");
+  } catch (error) { status(completed + " saved. " + active.name + ": " + error.message); }
+  finally {
+    el("upload").disabled = false; el("files").disabled = false;
+    try { await list(true); } catch (error) { status("Refresh to view saved originals. " + error.message); }
+  }
+};
+list(true).catch(error => status(error.message));
+</script></body></html>

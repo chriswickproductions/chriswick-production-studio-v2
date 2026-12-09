@@ -1,6 +1,8 @@
-# Mandatory image optimization
+# Website image delivery
 
-Applies to all new or replaced website photographs, including public portfolios and private client galleries. Preserve existing gallery access controls. Never publish private originals.
+Studio Upload (`/studio-upload`) stores originals byte for byte in private R2 storage. Upload from the production Worker domain using the studio owner account. Use Create public link to share a supported image at full resolution, and Unpublish to disable that link. Originals can include location and camera metadata. Uploading and publishing individual links do not update curated gallery pages.
+
+The following limits apply to optimized static assets committed to GitHub. They do not apply to Studio Upload.
 
 - Export WebP (preferred) or JPEG, sRGB, maximum 2400 pixels on the longest edge, original aspect ratio, no upscaling.
 - JPEG quality: 85%. For WebP, tune quality visually to meet the size target.

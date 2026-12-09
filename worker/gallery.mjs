@@ -1,3 +1,5 @@
+import { studio } from "./studio.mjs";
+
 const filmPath = "/media/destiny.mp4";
 
 const maintenancePage = `<!doctype html>
@@ -9,6 +11,9 @@ const maintenancePage = `<!doctype html>
 export default {
   async fetch(request, env) {
     const pathname = new URL(request.url).pathname;
+    if (pathname === "/studio-upload" || pathname.startsWith("/studio-upload/") || pathname.startsWith("/studio-images/")) {
+      return studio(request, env);
+    }
     if (env.DESTINY_GALLERY_ON_HOLD === "true") {
       const headers = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" };
       if (["/destiny-xvi", "/destiny-xvi/", "/destiny-xvi/index", "/destiny-xvi/index.html"].includes(pathname)) {

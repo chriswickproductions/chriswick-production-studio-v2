@@ -10,7 +10,10 @@
       "/media/destiny.mp4",
       "/destiny-xvi",
       "/destiny-xvi/*",
-      "/assets/photography/destiny-xvi/*"
+      "/assets/photography/destiny-xvi/*",
+      "/studio-upload",
+      "/studio-upload/*",
+      "/studio-images/*"
     ]
   },
   "r2_buckets": [
@@ -20,6 +23,9 @@
     }
   ],
   "vars": {
-    "DESTINY_GALLERY_ON_HOLD": "true"
+    "DESTINY_GALLERY_ON_HOLD": "true",
+    "STUDIO_OWNER": "chriswickproductions@gmail.com",
+    "STUDIO_ISSUER": "https://wandering-unit-3677.cloudflareaccess.com",
+    "STUDIO_AUDIENCE": "394f6277701bb5225dc8600e19dcff38b6ce3343a6f47c7be782cbdd5f188724"
   }
 }
