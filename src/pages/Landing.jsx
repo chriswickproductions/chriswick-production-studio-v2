@@ -15,6 +15,10 @@ const enter = () => {
   if (transitioning) return;
 
   playMechanical();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    navigate('/home');
+    return;
+  }
   setTransitioning(true);
 
   window.setTimeout(() => {

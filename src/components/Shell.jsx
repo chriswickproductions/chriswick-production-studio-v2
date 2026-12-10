@@ -57,11 +57,17 @@ export default function Shell() {
 
   const transitionTo = (path, nextLabel = 'ACCESSING') => {
     setMenuOpen(false)
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (location.pathname === path) {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })
       return
     }
     if (transitioning) return
+    if (reducedMotion) {
+      navigate(path)
+      window.scrollTo({ top: 0, behavior: 'auto' })
+      return
+    }
     setLabel(nextLabel)
     setTransitioning(true)
     window.setTimeout(() => {
@@ -82,7 +88,10 @@ export default function Shell() {
       const [pathname, hash] = path.split('#')
       if (location.pathname === pathname) {
         navigate(path)
-        document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        document.getElementById(hash)?.scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          block: 'start'
+        })
       } else {
         navigate(path)
       }
