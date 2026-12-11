@@ -15,3 +15,5 @@ The following limits apply to optimized static assets committed to GitHub. They 
 - Before publishing, check image quality, dimensions, file sizes, mobile layout, all image URLs, gallery access controls and run npm run build. Verify the Cloudflare deployment afterward.
 
 These requirements apply to future uploads. All new public photography assets must be placed under `public/assets/photography/`. The prebuild validator enforces format, filename, 1 MB ceiling, 2400 px maximum and removal of EXIF/XMP metadata in this directory. Other locations and private storage require separate validation. Responsive variants, visual quality, sRGB, lazy loading, caching and privacy remain mandatory review requirements; the validator does not prove them. Do not move private images into this public directory.
+
+The Destiny XVI Sweet Sixteen gallery serves the JPEG exports from `Destiny_Sweet_16_4096px.zip` at their original file size and resolution. These exports still pass the filename, format, and metadata checks.

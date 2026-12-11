@@ -11,8 +11,9 @@ async function walk(dir) {
     const b = await readFile(path);
     if (!/^[a-z0-9][a-z0-9._-]*\.(webp|jpg|jpeg)$/.test(entry.name)) errors.push(path + ': use lowercase WebP or JPEG filenames without spaces');
     const destinyOriginal = /^public[\\/]assets[\\/]photography[\\/]destiny-xvi[\\/](?:Destiny_Combined_0[12][\\/])?dsc[0-9]+(?:-[0-9]+)?\.webp$/.test(path);
+    const destinyFullResolutionExport = dir === join(root, 'destiny-xvi', 'sweet-16') && /^dsc[0-9]+(?:-[0-9]+)?(?:-sm)?_4096\.jpg$/.test(entry.name);
     const maxBytes = destinyOriginal ? 1200000 : 1000000;
-    if (b.length > maxBytes) errors.push(path + ': exceeds ' + (maxBytes / 1000000) + ' MB');
+    if (!destinyFullResolutionExport && b.length > maxBytes) errors.push(path + ': exceeds ' + (maxBytes / 1000000) + ' MB');
     let w = 0, h = 0;
     if (b.length >= 30 && b.toString('ascii',0,4) === 'RIFF' && b.toString('ascii',8,12) === 'WEBP') {
       const type = b.toString('ascii',12,16);
@@ -35,7 +36,7 @@ async function walk(dir) {
       }
     }
     if (!w || !h) errors.push(path + ': unsupported or unreadable image');
-    else if (Math.max(w,h)>2400) errors.push(path + ': exceeds 2400 pixels');
+    else if (!destinyFullResolutionExport && Math.max(w,h)>2400) errors.push(path + ': exceeds 2400 pixels');
   }
 }
 await walk(root);
