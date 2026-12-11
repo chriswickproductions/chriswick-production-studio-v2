@@ -63,8 +63,8 @@
     "featured": true
   },
   {
-    "src": "/assets/photography/destiny-xvi/sweet-16/dsc08343-2-sm_4096.jpg",
-    "width": 2733,
+    "src": "/assets/photography/destiny-xvi/as-supplied/dsc08343-2_enhanced.jpg",
+    "width": 2730,
     "height": 4096,
     "alt": "Destiny’s Sweet Sixteen · 06",
     "category": "Collection",
@@ -141,6 +141,54 @@
     "alt": "Destiny’s Sweet Sixteen · 15",
     "category": "Collection",
     "featured": false
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/as-supplied/dsc08216_enhanced.jpg",
+    "width": 2730,
+    "height": 4096,
+    "category": "Collection",
+    "featured": false,
+    "alt": "Destiny’s Sweet Sixteen · 16"
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/as-supplied/dsc08323_enhanced.jpg",
+    "width": 2730,
+    "height": 4096,
+    "category": "Collection",
+    "featured": false,
+    "alt": "Destiny’s Sweet Sixteen · 17"
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/as-supplied/dsc08332_enhanced.jpg",
+    "width": 2730,
+    "height": 4096,
+    "category": "Collection",
+    "featured": false,
+    "alt": "Destiny’s Sweet Sixteen · 18"
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/as-supplied/dsc08339_enhanced.jpg",
+    "width": 2730,
+    "height": 4096,
+    "category": "Collection",
+    "featured": false,
+    "alt": "Destiny’s Sweet Sixteen · 19"
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/as-supplied/dsc08345_enhanced.jpg",
+    "width": 2730,
+    "height": 4096,
+    "category": "Collection",
+    "featured": false,
+    "alt": "Destiny’s Sweet Sixteen · 20"
+  },
+  {
+    "src": "/assets/photography/destiny-xvi/as-supplied/dsc08421_enhanced.jpg",
+    "width": 2730,
+    "height": 4096,
+    "category": "Collection",
+    "featured": false,
+    "alt": "Destiny’s Sweet Sixteen · 21"
   }
 ]; window.DESTINY_FILM = "/media/destiny.mp4";</script><script>
 const $=id=>document.getElementById(id);const photos=window.DESTINY_PHOTOS;function setDownload(a,p){a.href=p.src;a.download=p.src.split('/').pop();a.setAttribute('aria-label','Download '+p.alt);return a}let active=0,filter='All',view=0,timer=null;const featured=photos.filter(p=>p.featured);const makeImage=(p,sizes)=>{const img=new Image();if(p.width&&p.height){img.width=p.width;img.height=p.height;}img.sizes=sizes;if(p.thumbnail&&p.width&&p.height)img.srcset=`${p.thumbnail} ${Math.min(800,Math.round(p.width*800/Math.max(p.width,p.height)))}w, ${p.src} ${p.width}w`;img.src=p.thumbnail||p.src;img.alt=p.alt;return img};const stage=$('stage');const cards=featured.map((p,i)=>{const b=document.createElement('button');b.className='slide';const img=makeImage(p,'65vw');const reflection=makeImage(p,'65vw');reflection.className='reflection';reflection.alt='';reflection.setAttribute('aria-hidden','true');b.append(img,reflection);b.setAttribute('aria-label',p.alt);b.onclick=()=>{if(i===active)openPhoto(photos.indexOf(p));else{active=i;renderStage()}};stage.append(b);img.addEventListener('load',renderStage);return {b,img}});$('flowRange').max=Math.max(0,featured.length-1);$('flowRange').oninput=e=>{active=Number(e.target.value);renderStage()};function renderStage(){const W=stage.clientWidth,H=stage.clientHeight;const mobile=W<650;const centerH=H*.69;const sideH=centerH*2/3;const gap=mobile?7:10;const width=(i,h)=>{const im=cards[i].img;const ratio=im.naturalWidth&&im.naturalHeight?im.naturalWidth/im.naturalHeight:0.75;return Math.min(h*ratio,W*(mobile?.76:.65))};const centerW=width(active,centerH);cards.forEach(({b,img},i)=>{const d=i-active;const h=d===0?centerH:sideH;const w=width(i,h);let x=W/2;if(d!==0){x+=Math.sign(d)*(centerW/2+gap+w/2);for(let j=active+Math.sign(d);j!==i;j+=Math.sign(d))x+=Math.sign(d)*(width(j,sideH)+gap)}b.style.left=x+'px';b.style.top=(H*.43-h/2)+'px';b.style.width=w+'px';b.style.height=h+'px';b.style.zIndex=d===0?5:2;b.style.opacity=Math.abs(d)>3?'0':'1';b.style.pointerEvents=Math.abs(d)>3?'none':'auto';b.tabIndex=Math.abs(d)>3?-1:0;b.setAttribute('aria-current',String(d===0))});$('flowRange').value=active;$('flowTitle').textContent=featured[active].alt;setDownload($('flowDownload'),featured[active]);$('counter').textContent=`${String(active+1).padStart(2,'0')} / ${String(featured.length).padStart(2,'0')}`};window.addEventListener('resize',renderStage);function move(n){active=(active+n+featured.length)%featured.length;renderStage()}$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null}else timer=setInterval(()=>move(1),3500);$('play').textContent=timer?'Pause':'Play';$('play').setAttribute('aria-pressed',String(!!timer))};let touchX=0;$('stage').addEventListener('touchstart',e=>touchX=e.changedTouches[0].clientX,{passive:true});$('stage').addEventListener('touchend',e=>{let delta=e.changedTouches[0].clientX-touchX;if(Math.abs(delta)>35)move(delta<0?1:-1)},{passive:true});function renderGrid(){ $('grid').replaceChildren();photos.forEach((p,i)=>{if(filter!=='All'&&p.category!==filter)return;const b=document.createElement('button');b.className='photo';const img=makeImage(p,'(max-width: 650px) 50vw, 30vw');img.loading='lazy';const s=document.createElement('span');s.textContent=p.alt;b.append(img,s);b.onclick=()=>openPhoto(i);const item=document.createElement('div');item.className='photo-item';const a=document.createElement('a');a.className='photo-download';a.textContent='↓ Download';setDownload(a,p);item.append(b,a);$('grid').append(item)})}for(const category of ['All',...new Set(photos.map(p=>p.category))]){const b=document.createElement('button');b.className='pill';b.textContent=category;b.setAttribute('aria-pressed',String(category===filter));b.onclick=()=>{filter=category;for(const el of $('filters').children)el.setAttribute('aria-pressed',String(el===b));renderGrid()};$('filters').append(b)}function showPhoto(){const p=photos[view];$('large').src=p.src;$('large').alt=p.alt;setDownload($('lightboxDownload'),p);$('lcaption').textContent=`${view+1} / ${photos.length} · ${p.alt}`}function openPhoto(i){view=i;showPhoto();$('lightbox').showModal();if(timer)$('play').click()}function lmove(n){view=(view+n+photos.length)%photos.length;showPhoto()}$('lprev').onclick=()=>lmove(-1);$('lnext').onclick=()=>lmove(1);$('close').onclick=()=>$('lightbox').close();document.addEventListener('keydown',e=>{if($('lightbox').open){if(e.key==='ArrowLeft')lmove(-1);if(e.key==='ArrowRight')lmove(1)}else if(!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}});if(window.DESTINY_FILM){const v=document.createElement('video');v.controls=true;v.preload='metadata';v.src=window.DESTINY_FILM;$('filmSlot').replaceWith(v)}$('storyPhoto').src=photos[0].src;$('storyPhoto').alt=photos[0].alt;renderStage();renderGrid();if('IntersectionObserver'in window){document.documentElement.classList.add('js');const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}));document.querySelectorAll('.reveal').forEach(e=>io.observe(e))}
