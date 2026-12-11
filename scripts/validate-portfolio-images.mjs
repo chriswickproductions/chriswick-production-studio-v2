@@ -12,8 +12,10 @@ async function walk(dir) {
     if (!/^[a-z0-9][a-z0-9._-]*\.(webp|jpg|jpeg)$/.test(entry.name)) errors.push(path + ': use lowercase WebP or JPEG filenames without spaces');
     const destinyOriginal = /^public[\\/]assets[\\/]photography[\\/]destiny-xvi[\\/](?:Destiny_Combined_0[12][\\/])?dsc[0-9]+(?:-[0-9]+)?\.webp$/.test(path);
     const destinyFullResolutionExport = dir === join(root, 'destiny-xvi', 'sweet-16') && /^dsc[0-9]+(?:-[0-9]+)?(?:-sm)?_4096\.jpg$/.test(entry.name);
+    const destinyGalleryUpload = dir === join(root, 'destiny-xvi', 'as-supplied') && /\.jpe?g$/.test(entry.name);
+    const enforceOptimizedLimits = !destinyFullResolutionExport && !destinyGalleryUpload;
     const maxBytes = destinyOriginal ? 1200000 : 1000000;
-    if (!destinyFullResolutionExport && b.length > maxBytes) errors.push(path + ': exceeds ' + (maxBytes / 1000000) + ' MB');
+    if (enforceOptimizedLimits && b.length > maxBytes) errors.push(path + ': exceeds ' + (maxBytes / 1000000) + ' MB');
     let w = 0, h = 0;
     if (b.length >= 30 && b.toString('ascii',0,4) === 'RIFF' && b.toString('ascii',8,12) === 'WEBP') {
       const type = b.toString('ascii',12,16);
@@ -30,13 +32,13 @@ async function walk(dir) {
         const m=b[i++]; if(m===218||m===217)break;
         if(i+2>b.length)break;
         const n=b.readUInt16BE(i); if(n<2||i+n>b.length)break;
-        if(m===225)errors.push(path+': remove EXIF/XMP metadata');
+        if(m===225 && !destinyGalleryUpload)errors.push(path+': remove EXIF/XMP metadata');
         if([192,193,194,195,197,198,199,201,202,203,205,206,207].includes(m)&&n>=8){h=b.readUInt16BE(i+3);w=b.readUInt16BE(i+5);}
         i+=n;
       }
     }
     if (!w || !h) errors.push(path + ': unsupported or unreadable image');
-    else if (!destinyFullResolutionExport && Math.max(w,h)>2400) errors.push(path + ': exceeds 2400 pixels');
+    else if (enforceOptimizedLimits && Math.max(w,h)>2400) errors.push(path + ': exceeds 2400 pixels');
   }
 }
 await walk(root);
