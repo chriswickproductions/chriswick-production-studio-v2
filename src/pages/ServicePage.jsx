@@ -7,6 +7,158 @@ import PortfolioGrid from '../components/PortfolioGrid.jsx'
 
 import PhotographyGallery from '../components/PhotographyGallery.jsx'
 
+
+const socialStyles = `
+.cw-social-editorial{background:#07080b;color:#f4f0e9;font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+.cw-social-editorial *{box-sizing:border-box}
+.cw-social-wrap{max-width:1260px;margin:auto;padding:0 52px}
+.cw-social-hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center;padding:68px 0 56px}
+.cw-social-visual{margin:0;min-width:0;position:relative;isolation:isolate}
+.cw-social-visual:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse,rgba(13,122,139,.22),transparent 70%);z-index:-1}
+.cw-social-visual img{display:block;width:100%;max-height:570px;object-fit:contain;mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+.cw-social-visual figcaption{font:11px/1.5 ui-monospace,monospace;color:#a9b6bf;letter-spacing:1px;margin-top:12px}
+.cw-social-kicker{font:700 11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:2px;color:#8bdee4;margin:0 0 18px;text-transform:uppercase}
+.cw-social-editorial h1{font-size:clamp(38px,4.1vw,65px);line-height:1.03;letter-spacing:-.055em;margin:0 0 24px;font-weight:800;overflow-wrap:break-word}
+.cw-social-editorial h1 em{font-style:normal;color:#84dce5}
+.cw-social-editorial h2{font-size:clamp(29px,3.4vw,48px);line-height:1.12;letter-spacing:-.045em;margin:0 0 18px}
+.cw-social-editorial h3{font-size:clamp(20px,2.4vw,29px);line-height:1.2;margin:0 0 12px}
+.cw-social-lead{font-size:18px;color:#e4e9eb;line-height:1.5;margin:0 0 18px}
+.cw-social-body{font-size:15px;color:#b1bbc4;line-height:1.65;margin:0 0 16px}
+.cw-social-actions{display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.cw-social-button,.cw-social-link{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:48px;font-weight:700;font-size:13px;text-decoration:none}
+.cw-social-button{background:#83e0e6;color:#071317;padding:12px 20px}
+.cw-social-button:hover{background:#b4f3f5}
+.cw-social-link{color:#e1e7e9}
+.cw-social-link:hover{color:#84dce5}
+.cw-social-editorial a:focus-visible{outline:2px solid #83e0e6;outline-offset:5px}
+.cw-social-proof{padding:44px 0 60px;scroll-margin-top:96px}
+.cw-social-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin:28px 0 18px}
+.cw-social-stat strong{display:block;color:#86dfe7;font-size:clamp(29px,4.2vw,60px);line-height:1.1;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.cw-social-stat span{display:block;font-size:14px;line-height:1.4;color:#c1c9d1;margin-top:10px}
+.cw-social-note{font-size:12px;line-height:1.5;color:#a0aab3;margin:0}
+.cw-social-cases{padding:22px 0 55px}
+.cw-social-case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:34px 0}
+.cw-social-case+.cw-social-case{border-top:1px solid rgba(170,200,210,.14)}
+.cw-social-case:nth-of-type(2) .cw-social-case-copy{order:2}
+.cw-social-case:nth-of-type(2) .cw-social-data{order:1}
+.cw-social-case-image{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;margin-bottom:20px}
+.cw-social-case-copy dl{margin:18px 0 0}
+.cw-social-case-copy dt{font:700 11px/1.5 ui-monospace,monospace;color:#8bdee4;letter-spacing:1.3px;text-transform:uppercase;margin:12px 0 4px}
+.cw-social-case-copy dd{font-size:15px;color:#c1c9d1;margin:0}
+.cw-social-data{min-width:0;padding:24px 0}
+.cw-social-data .cw-social-result{display:block;color:#86dfe7;font-weight:800;font-size:clamp(40px,5vw,72px);letter-spacing:-.06em;line-height:1}
+.cw-social-bar{margin:20px 0}
+.cw-social-bar-label{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#d8e1e6;margin-bottom:8px}
+.cw-social-track{height:9px;background:#202a31;overflow:hidden;border-radius:8px}
+.cw-social-track span{display:block;height:100%;background:#83dbe4;border-radius:8px}
+.cw-social-track.is-baseline span{background:#8298a7}
+.cw-social-audience{display:flex;height:12px;overflow:hidden;border-radius:8px;margin:18px 0 10px;background:#8298a7}
+.cw-social-audience span{background:#83dbe4;width:49.9%}
+.cw-social-legend{display:flex;flex-wrap:wrap;gap:12px 24px;color:#c1c9d1;font-size:12px}
+.cw-social-legend i{display:inline-block;width:9px;height:9px;background:#83dbe4;margin-right:6px;border-radius:2px}
+.cw-social-legend i.is-follower{background:#8298a7}
+.cw-social-method{padding:36px 0 64px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px}
+.cw-social-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cw-social-steps h3{font-size:18px;margin:0 0 6px}
+.cw-social-steps .cw-social-kicker{margin:0 0 7px}
+.cw-social-steps .cw-social-body{margin:0}
+.cw-social-cta{text-align:center;padding:48px 24px 66px;background:radial-gradient(ellipse at center,rgba(10,98,113,.16),transparent 72%)}
+.cw-social-cta .cw-social-actions{justify-content:center}
+@media(max-width:850px){.cw-social-wrap{padding:0 24px}.cw-social-hero,.cw-social-case,.cw-social-method{grid-template-columns:1fr;gap:24px}.cw-social-hero{padding:36px 0 28px}.cw-social-visual{max-width:490px;margin:auto}.cw-social-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.cw-social-case:nth-of-type(2) .cw-social-case-copy,.cw-social-case:nth-of-type(2) .cw-social-data{order:0}.cw-social-data{padding:0}.cw-social-case{padding:26px 0}.cw-social-proof{padding:30px 0 40px}.cw-social-method{padding:24px 0 45px}}
+@media(max-width:460px){.cw-social-wrap{padding:0 18px}.cw-social-steps{grid-template-columns:1fr}.cw-social-stats{gap:18px}.cw-social-stat span{font-size:13px}.cw-social-actions{gap:12px}.cw-social-cta .cw-social-actions{flex-direction:column}}
+`
+
+const socialMetrics = [
+  ['800K+', 'Cumulative content views · NCCU Football'],
+  ['5,480%', 'Peak monthly video view growth · Durham Nativity School'],
+  ['134%', 'Instagram follower growth · NCCU Football'],
+  ['49.9%', 'Tracked views from nonfollowers · Durham Nativity School']
+]
+const socialMethod = [
+  ['01 / DEFINE', 'Strategy & objectives', 'Connect campaign goals to brand visibility, recruitment, engagement or business priorities.'],
+  ['02 / UNDERSTAND', 'Audience intelligence', 'Use audience behavior and platform data to shape messaging and channel selection.'],
+  ['03 / CREATE', 'Creative direction', 'Build compelling narratives, visual identity and platform-specific multimedia.'],
+  ['04 / OPTIMIZE', 'Performance & growth', 'Apply AIDA, clear calls to action and analytics to refine content and measure outcomes.']
+]
+
+function SocialBar({ label, value, width, baseline = false }) {
+  return <div className="cw-social-bar"><div className="cw-social-bar-label"><span>{label}</span><strong>{value}</strong></div><div className={'cw-social-track' + (baseline ? ' is-baseline' : '')} aria-hidden="true"><span style={{width: width + '%'}} /></div></div>
+}
+
+function SocialCampaigns({ service }) {
+  const contact = 'mailto:' + profile.email
+  return <div className="cw-social-editorial">
+    <style>{socialStyles}</style>
+    <div className="cw-social-wrap">
+      <section className="cw-social-hero" aria-labelledby="cw-social-title">
+        <figure className="cw-social-visual">
+          <img src={service.hero} alt="NCCU Football social media campaign creative" decoding="async" fetchPriority="high" />
+          <figcaption>SELECTED WORK / COLLEGIATE ATHLETICS</figcaption>
+        </figure>
+        <div>
+          <p className="cw-social-kicker">CW-03 / SOCIAL MEDIA CAMPAIGNS</p>
+          <h1 id="cw-social-title">Attention is earned. <em>Impact is engineered.</em></h1>
+          <p className="cw-social-lead">Strategic communications, creative direction and digital audience growth.</p>
+          <p className="cw-social-body">I connect public relations, audience intelligence and multimedia storytelling to build campaigns that expand visibility, strengthen brands and support organizational goals.</p>
+          <div className="cw-social-actions"><a className="cw-social-button" href="#cw-social-results">Explore the results <span aria-hidden="true">↓</span></a><a className="cw-social-link" href={contact}>Discuss an opportunity <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </section>
+      <section id="cw-social-results" className="cw-social-proof" aria-labelledby="cw-social-results-title">
+        <p className="cw-social-kicker">01 / PERFORMANCE SNAPSHOT</p>
+        <h2 id="cw-social-results-title">Creative strategy. Measurable growth.</h2>
+        <div className="cw-social-stats">{socialMetrics.map(([value,label])=><div className="cw-social-stat" key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>
+        <p className="cw-social-note">Historical results reported in my résumé and campaign analytics; measurement periods differ by organization.</p>
+      </section>
+      <section className="cw-social-cases" aria-labelledby="cw-social-case-title">
+        <p className="cw-social-kicker">02 / SELECTED CASE STUDIES</p>
+        <h2 id="cw-social-case-title">From strategy to results.</h2>
+        <article className="cw-social-case">
+          <div className="cw-social-case-copy">
+            <p className="cw-social-kicker">EDUCATION & NONPROFIT / 2024–2026</p>
+            <h3>Durham Nativity School</h3>
+            <img className="cw-social-case-image" src="/assets/images/dns-parent-feature.png" alt="Durham Nativity School parent feature campaign artwork" loading="lazy" decoding="async" />
+            <dl><dt>Objective</dt><dd>Expand institutional visibility and reach prospective families, donors and community partners.</dd><dt>Strategy</dt><dd>Audience-focused messaging, student and community storytelling, visual campaigns and performance-led content refinement.</dd></dl>
+          </div>
+          <div className="cw-social-data">
+            <strong className="cw-social-result">55.8×</strong><p className="cw-social-body">Peak monthly video views relative to the 2024 baseline</p>
+            <SocialBar label="2024 baseline" value="~500" width={500/27900*100} baseline />
+            <SocialBar label="November 2026 peak" value="27,900" width={100} />
+            <p className="cw-social-kicker">AUDIENCE DISCOVERY / 54,525 TRACKED VIEWS</p>
+            <div className="cw-social-audience" aria-hidden="true"><span /></div>
+            <div className="cw-social-legend"><span><i />49.9% nonfollowers</span><span><i className="is-follower" />50.1% followers</span></div>
+            <p className="cw-social-note">27,175 nonfollower views and 27,350 follower views; distinct from the monthly comparison above.</p>
+          </div>
+        </article>
+        <article className="cw-social-case">
+          <div className="cw-social-case-copy">
+            <p className="cw-social-kicker">COLLEGIATE ATHLETICS / 2019–2023</p>
+            <h3>North Carolina Central University Football</h3>
+            <img className="cw-social-case-image" src="/assets/images/athlete-social.png" alt="NCCU athlete social media campaign creative" loading="lazy" decoding="async" />
+            <dl><dt>Objective</dt><dd>Build a distinctive digital identity and grow the football program’s audience.</dd><dt>Strategy</dt><dd>Consistent brand storytelling, athletic multimedia production and content tailored to fan engagement.</dd></dl>
+          </div>
+          <div className="cw-social-data">
+            <strong className="cw-social-result">800K+</strong><p className="cw-social-body">Cumulative content views over three years</p>
+            <SocialBar label="Instagram follower baseline" value="2,776" width={2776/6500*100} baseline />
+            <SocialBar label="After two seasons" value="6,500" width={100} />
+            <p className="cw-social-kicker">134% FOLLOWER GROWTH</p>
+            <p className="cw-social-note">Audience growth demonstrates expanded digital reach, not a guarantee of future performance.</p>
+          </div>
+        </article>
+      </section>
+      <section className="cw-social-method" aria-labelledby="cw-social-method-title">
+        <div><p className="cw-social-kicker">03 / HOW I WORK</p><h2 id="cw-social-method-title">Think strategically. Execute creatively.</h2><p className="cw-social-body">A repeatable approach informed by public relations, educational technology and audience behavior.</p></div>
+        <div className="cw-social-steps">{socialMethod.map(([label,title,copy])=><div key={label}><p className="cw-social-kicker">{label}</p><h3>{title}</h3><p className="cw-social-body">{copy}</p></div>)}</div>
+      </section>
+    </div>
+    <section className="cw-social-cta" aria-labelledby="cw-social-cta-title">
+      <p className="cw-social-kicker">04 / LET'S CONNECT</p>
+      <h2 id="cw-social-cta-title">Build the next chapter of your brand.</h2>
+      <p className="cw-social-body">Available for campaign strategy, creative partnerships and communications leadership opportunities.</p>
+      <div className="cw-social-actions"><a className="cw-social-button" href={profile.booking} target="_blank" rel="noreferrer">Book a consultation <span aria-hidden="true">↗</span></a><a className="cw-social-link" href={contact + '?subject=Communications%20leadership%20opportunity'}>Discuss a leadership role <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </div>
+}
+
 export default function ServicePage() {
   const { slug } = useParams()
   const service = useMemo(() => services.find((item) => item.slug === slug), [slug])
@@ -15,7 +167,7 @@ export default function ServicePage() {
 
   return (
     <main className="service-page" style={{ '--page-accent': service.accent }}>
-      {service.slug === 'photography' ? <PhotographyGallery booking={profile.booking} /> : service.slug === 'graphic-design' ? <GraphicDesignWork booking={profile.booking} /> : <section className="service-hero">
+      {service.slug === 'photography' ? <PhotographyGallery booking={profile.booking} /> : service.slug === 'graphic-design' ? <GraphicDesignWork booking={profile.booking} /> : service.slug === 'social-media-campaigns' ? <SocialCampaigns service={service} /> : <section className="service-hero">
         <div className="service-image"><img src={service.hero} alt={`${service.title} work`} /></div>
         <div className="service-copy">
           <span>{service.code} // SERVICE DOSSIER</span>
