@@ -1,3 +1,4 @@
+import GraphicDesignHero from './GraphicDesignHero.jsx'
 import { EditorialGallery } from './PhotographyGallery.jsx'
 import { portfolio } from '../data/site.js'
 
@@ -32,6 +33,9 @@ const categoryPreviews = {
 }
 
 export default function GraphicDesignWork({ booking }) {
-  return <EditorialGallery id="related-work" title="Graphic Design" code="CW-04" items={items}
-    categoryPreviews={categoryPreviews} booking={booking} bookingLabel="Book graphic design" />
+  return <>
+    <GraphicDesignHero booking={booking} items={artwork} />
+    <EditorialGallery id="related-work" title="Graphic Design" code="CW-04" items={items} headingLevel="h2"
+      categoryPreviews={categoryPreviews} booking={booking} bookingLabel="Book graphic design" />
+  </>
 }

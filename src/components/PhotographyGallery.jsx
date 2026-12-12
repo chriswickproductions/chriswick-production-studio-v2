@@ -19,7 +19,8 @@ export default function PhotographyGallery({ booking }) {
   return <EditorialGallery items={photos} title="Photography" code="CW-01" booking={booking} bookingLabel="Book a session" />
 }
 
-export function EditorialGallery({ items, title, code, booking, bookingLabel, id, categoryPreviews }) {
+export function EditorialGallery({ items, title, code, booking, bookingLabel, id, categoryPreviews, headingLevel = 'h1' }) {
+  const Heading = headingLevel
   const categories = ['All', ...new Set(items.map(item => item.category))]
   const dialog = useRef(null)
   const gallery = useRef(null)
@@ -79,7 +80,7 @@ export function EditorialGallery({ items, title, code, booking, bookingLabel, id
 
   return <section className="cw-index" id={id} aria-label={title}>
     <header className="cw-index-head">
-      <div><span className="cw-code">{code}</span><h1>{title}</h1></div>
+      <div><span className="cw-code">{code}</span><Heading>{title}</Heading></div>
       <a href={booking} target="_blank" rel="noreferrer">{bookingLabel} ↗</a>
     </header>
     <div className={categoryPreviews ? "cw-filter cw-design-choices" : "cw-filter"} aria-label={`Filter ${title}`} role="group">
