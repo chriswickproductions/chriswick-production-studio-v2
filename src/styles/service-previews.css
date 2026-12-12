@@ -1,0 +1,10 @@
+.service-switcher.cw-service-previews > div { gap: .75rem; margin-top: 1rem; border: 0; }
+.service-switcher.cw-service-previews button { position: relative; isolation: isolate; overflow: hidden; align-items: end; min-height: clamp(7rem, 15vw, 13rem); padding: 1rem; color: white; background: #151619; }
+.cw-service-previews button img, .cw-service-previews button::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; object-fit: cover; }
+.cw-service-previews button::after { content: ''; z-index: -1; background: linear-gradient(transparent, rgb(0 0 0 / .88)); }
+.cw-service-previews button strong { font-size: clamp(1rem, 1.5vw, 1.45rem); }
+.cw-service-previews button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .cw-service-previews img { transition: transform .35s ease; }
+  .cw-service-previews button:is(:hover,:focus-visible) img { transform: scale(1.045); }
+}
