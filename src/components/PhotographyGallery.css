@@ -29,3 +29,16 @@ html.cw-smooth-scroll {scroll-behavior:auto}
 @media(max-width:1100px){.cw-contact-sheet {grid-template-columns:repeat(6,minmax(0,1fr))}.cw-contact-sheet .cw-print {grid-column:span 3;max-width:none}.cw-contact-sheet .cw-print:nth-child(5n) {grid-column:span 6;max-width:75%}}
 @media(max-width:767px){.cw-contact-sheet {grid-template-columns:repeat(2,minmax(0,1fr))}.cw-contact-sheet .cw-print {grid-column:span 1}.cw-contact-sheet .cw-print:nth-child(5n) {grid-column:span 2;max-width:100%}.cw-index-head {align-items:start;flex-wrap:wrap}.cw-filter {gap:.85rem}.cw-caption {display:block}.cw-caption small {display:block;margin-top:.2rem}}
 @media(prefers-reduced-motion:reduce){.cw-print,.cw-print img {transform:none!important;opacity:1!important;transition:none!important}}
+
+.cw-design-choices { display: grid; gap: 0; }
+.cw-design-choices button { display: flex; align-items: center; gap: 1rem; text-align: left; border-bottom: 1px solid #514f47; padding: .25rem .5rem; font: 500 clamp(1.1rem, 2.6vw, 2.65rem)/1.1 Georgia, serif; }
+.cw-design-choices button:first-child { justify-self: start; font: inherit; }
+.cw-choice-preview { margin-left: auto; width: clamp(56px, 8vw, 110px); height: clamp(46px, 5vw, 70px); object-fit: contain; }
+.cw-choice-arrow { font-size: 1rem; }
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  .cw-choice-preview { opacity: 0; }
+  .cw-design-choices button:is(:hover, :focus-visible, [aria-pressed=true]) .cw-choice-preview { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cw-choice-preview { transition: opacity .2s ease; }
+}

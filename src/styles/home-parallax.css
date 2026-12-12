@@ -88,3 +88,9 @@
   .cw-editorial-home *, .cw-editorial-home *::before, .cw-editorial-home *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .cw-service-visual img {inset:0;height:100%}
 }
+
+.cw-art-reveal { overflow: hidden; display: grid; place-items: center; padding: clamp(1rem, 4vw, 4rem); }
+.cw-art-reveal span { display: block; font: 900 clamp(7rem, 24vw, 24rem)/.92 system-ui, sans-serif; letter-spacing: -.08em; padding-right: .08em; color: #dfbf7e; }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .cw-art-reveal span { background: #dfbf7e url('/assets/graphic-design/previews/circle-city-classic.webp') center 58% / cover; background-clip: text; -webkit-background-clip: text; color: transparent; }
+}

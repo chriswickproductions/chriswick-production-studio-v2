@@ -19,7 +19,7 @@ export default function PhotographyGallery({ booking }) {
   return <EditorialGallery items={photos} title="Photography" code="CW-01" booking={booking} bookingLabel="Book a session" />
 }
 
-export function EditorialGallery({ items, title, code, booking, bookingLabel, id }) {
+export function EditorialGallery({ items, title, code, booking, bookingLabel, id, categoryPreviews }) {
   const categories = ['All', ...new Set(items.map(item => item.category))]
   const dialog = useRef(null)
   const gallery = useRef(null)
@@ -82,9 +82,15 @@ export function EditorialGallery({ items, title, code, booking, bookingLabel, id
       <div><span className="cw-code">{code}</span><h1>{title}</h1></div>
       <a href={booking} target="_blank" rel="noreferrer">{bookingLabel} ↗</a>
     </header>
-    <div className="cw-filter" aria-label={`Filter ${title}`} role="group">
+    <div className={categoryPreviews ? "cw-filter cw-design-choices" : "cw-filter"} aria-label={`Filter ${title}`} role="group">
       {categories.map(item => <button key={item} aria-pressed={category === item}
-        onClick={() => { setSelected(0); setCategory(item) }}>{item}</button>)}
+        onClick={() => { setSelected(0); setCategory(item) }}>
+          <span>{item}</span>
+          {categoryPreviews?.[item] && <>
+            <img className="cw-choice-preview" src={categoryPreviews[item]} alt="" />
+            <span aria-hidden="true" className="cw-choice-arrow">↘</span>
+          </>}
+        </button>)}
     </div>
     <div ref={gallery} className="cw-contact-sheet">
       {visible.map((photo, i) => <button className="cw-print" key={photo.title}

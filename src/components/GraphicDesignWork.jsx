@@ -25,7 +25,13 @@ const schoolCampaigns = portfolio.filter(item => item.category === 'graphic-desi
 
 const items = [...artwork, ...schoolCampaigns]
 
+const categoryPreviews = {
+  Athletics: root + 'previews/circle-city-classic.webp',
+  'School & community': root + 'previews/dns-fall-fair.webp',
+  'Brand & editorial': root + 'previews/jadas-black-friday.webp',
+}
+
 export default function GraphicDesignWork({ booking }) {
   return <EditorialGallery id="related-work" title="Graphic Design" code="CW-04" items={items}
-    booking={booking} bookingLabel="Book graphic design" />
+    categoryPreviews={categoryPreviews} booking={booking} bookingLabel="Book graphic design" />
 }

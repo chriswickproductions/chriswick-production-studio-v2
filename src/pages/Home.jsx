@@ -44,6 +44,7 @@ export default function Home() {
         <a href="#services" className="cw-scroll-cue"><span aria-hidden="true">↓</span> EXPLORE THE DISCIPLINES</a>
         <span className="cw-scene-index" aria-hidden="true">01 / THE VISION</span>
       </section>
+      <div className="cw-art-reveal" aria-hidden="true"><span>CW</span></div>
       <section className="cw-chapter cw-services" id="services" aria-labelledby="cw-services-title">
         <header className="cw-chapter-heading">
           <div><p className="cw-kicker">02 / SELECT CONTRACT TYPE</p><h2 id="cw-services-title">The service armory.</h2></div>

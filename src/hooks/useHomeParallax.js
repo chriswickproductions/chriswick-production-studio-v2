@@ -39,6 +39,13 @@ export function useHomeParallax(rootRef) {
           scrollTrigger: { trigger: scene, start: 'top top', end: 'bottom top', scrub: 0.45, invalidateOnRefresh: true },
         })
       })
+      const reveal = root.querySelector('.cw-art-reveal')
+      if (reveal) {
+        gsap.fromTo(reveal.firstElementChild, { scale: 1.22, backgroundPosition: '50% 35%' }, {
+          scale: 1, backgroundPosition: '50% 58%', ease: 'none',
+          scrollTrigger: { trigger: reveal, start: 'top bottom', end: 'center center', scrub: 0.35 },
+        })
+      }
       if (desktop) {
         root.querySelectorAll('.cw-service-visual').forEach(frame => {
           const img = frame.querySelector('[data-cw-parallax-image]')
