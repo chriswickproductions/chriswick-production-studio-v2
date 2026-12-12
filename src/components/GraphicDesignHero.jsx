@@ -12,8 +12,8 @@ export default function GraphicDesignHero({ booking, items }) {
 
   const wing=(side,cards)=><div className={'cw-gd-wing cw-gd-'+side} aria-hidden="true">
     {cards.map((item,index)=><div className="cw-gd-panel" key={item.title} style={{'--panel-index':index}}>
-      <div className="cw-gd-panel-face"><img src={item.variants[0].src} alt="" decoding="async"/></div>
-      <img className="cw-gd-panel-reflection" src={item.variants[0].src} alt="" decoding="async"/>
+      <div className="cw-gd-panel-face" style={{ backgroundImage: `url("${item.original}")` }}><img src={item.original} alt="" decoding="async"/></div>
+      <img className="cw-gd-panel-reflection" src={item.original} alt="" decoding="async"/>
     </div>)}
   </div>
 
@@ -21,7 +21,7 @@ export default function GraphicDesignHero({ booking, items }) {
     <div className="cw-gd-atmosphere" aria-hidden="true"/>
     <div className="cw-gd-copy">
       <p className="cw-gd-kicker"><span>CW-04</span> / GRAPHIC DESIGN</p>
-      <h1 id="cw-gd-title"><span>Visual design that</span><em>moves people.</em></h1>
+      <h1 id="cw-gd-title"><span>Visual design that</span><em>moves people</em></h1>
       <p className="cw-gd-description">BRAND <i>/</i> POSTER <i>/</i> CAMPAIGN <i>/</i> DIGITAL <i>/</i> PRINT</p>
     </div>
     <div className="cw-gd-stage">
