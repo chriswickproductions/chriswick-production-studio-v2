@@ -70,7 +70,7 @@ const socialStyles = `
 
 const socialMetrics = [
   ['800K+', 'Cumulative content views · NCCU Football'],
-  ['5,480%', 'Peak monthly video view growth · Durham Nativity School'],
+  ['5,480%', 'Monthly Instagram view growth · Durham Nativity School'],
   ['134%', 'Instagram follower growth · NCCU Football'],
   ['49.9%', 'Tracked views from nonfollowers · Durham Nativity School']
 ]
@@ -120,9 +120,9 @@ function SocialCampaigns({ service }) {
             <dl><dt>Objective</dt><dd>Expand institutional visibility and reach prospective families, donors and community partners.</dd><dt>Strategy</dt><dd>Audience-focused messaging, student and community storytelling, visual campaigns and performance-led content refinement.</dd></dl>
           </div>
           <div className="cw-social-data">
-            <strong className="cw-social-result">55.8×</strong><p className="cw-social-body">Peak monthly video views relative to the 2024 baseline</p>
+            <strong className="cw-social-result">55.8×</strong><p className="cw-social-body">Monthly Instagram views relative to the 2024 baseline</p>
             <SocialBar label="2024 baseline" value="~500" width={500/27900*100} baseline />
-            <SocialBar label="November 2026 peak" value="27,900" width={100} />
+            <SocialBar label="November 2026 Instagram views" value="27,900" width={100} />
             <p className="cw-social-kicker">AUDIENCE DISCOVERY / 54,525 TRACKED VIEWS</p>
             <div className="cw-social-audience" aria-hidden="true"><span /></div>
             <div className="cw-social-legend"><span><i />49.9% nonfollowers</span><span><i className="is-follower" />50.1% followers</span></div>
