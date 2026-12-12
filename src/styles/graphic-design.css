@@ -1,0 +1,6 @@
+
+.graphic-design-grid { margin-bottom: 1.5rem; align-items: start; }
+.graphic-design-grid .project-card a { display: block; }
+.graphic-design-grid .project-card a:focus-visible { outline: 3px solid var(--page-accent); outline-offset: -3px; }
+.graphic-design-grid .project-card img { height: auto; filter: none; transform: none; }
+
