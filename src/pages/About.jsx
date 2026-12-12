@@ -4,7 +4,7 @@ import { profile } from '../data/site.js'
 const campaignPosters = ['/assets/images/chriswick-about-poster-2.webp', '/assets/images/chriswick-about-poster.webp']
 const metrics = [
   ['800K+', 'Cumulative video views in collegiate athletics'],
-  ['5,480%', 'Growth in peak monthly video views in nonprofit education'],
+  ['5,480%', 'Growth in monthly Instagram views in nonprofit education'],
   ['134%', 'Instagram follower growth across two seasons'],
   ['13', 'Active strategic partner relationships cultivated']
 ]
