@@ -1,42 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { usePerformanceTier } from '../hooks/usePerformanceTier.js'
+import { useState } from 'react'
 import './GraphicDesignHero.css'
 
-gsap.registerPlugin(ScrollTrigger)
 const original = '/assets/images/20261205_161911.jpg'
 const fallback = '/assets/images/chriswick-about-poster.webp'
 
 export default function GraphicDesignHero({ booking, items }) {
-  const root = useRef(null)
-  const tier = usePerformanceTier()
   const [source, setSource] = useState(original)
   const [failed, setFailed] = useState(false)
   const left = [items[6], items[2], items[1]].filter(Boolean)
   const right = [items[4], items[3], items[8]].filter(Boolean)
-
-  useEffect(() => {
-    if (!root.current || tier === 'reduced') return
-    const element = root.current
-    const mm = gsap.matchMedia()
-    mm.add({motion:'(prefers-reduced-motion: no-preference)', desktop:'(min-width: 821px)', compact:'(max-width: 820px)'}, ctx => {
-      if (!ctx.conditions.motion) return
-      const s = ctx.conditions.desktop ? (tier === 'high' ? 1 : .72) : .28
-      const trigger = {trigger:element,start:'top top',end:'bottom top',scrub:.55,invalidateOnRefresh:true}
-      const move = (selector, vars) => {
-        const target = element.querySelector(selector)
-        if (target) gsap.to(target,{...vars,ease:'none',scrollTrigger:{...trigger}})
-      }
-      move('.cw-gd-atmosphere',{yPercent:15*s})
-      move('.cw-gd-left',{x:-48*s,y:-84*s})
-      move('.cw-gd-right',{x:48*s,y:-84*s})
-      move('.cw-gd-center',{y:120*s,scale:1+.07*s})
-      if(ctx.conditions.desktop) move('.cw-gd-copy',{y:-34*s})
-      move('.cw-gd-floor',{y:32*s})
-    },element)
-    return () => mm.revert()
-  },[tier,source,failed])
 
   const wing=(side,cards)=><div className={'cw-gd-wing cw-gd-'+side} aria-hidden="true">
     {cards.map((item,index)=><div className="cw-gd-panel" key={item.title} style={{'--panel-index':index}}>
@@ -45,7 +17,7 @@ export default function GraphicDesignHero({ booking, items }) {
     </div>)}
   </div>
 
-  return <section ref={root} className="cw-gd-hero" aria-labelledby="cw-gd-title">
+  return <section className="cw-gd-hero" aria-labelledby="cw-gd-title">
     <div className="cw-gd-atmosphere" aria-hidden="true"/>
     <div className="cw-gd-copy">
       <p className="cw-gd-kicker"><span>CW-04</span> / GRAPHIC DESIGN</p>
