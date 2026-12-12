@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 794" preserveAspectRatio="none">
+<defs>
+<linearGradient id="base" x2="0" y2="1"><stop stop-color="#030407"/><stop offset=".72" stop-color="#080c12"/><stop offset="1" stop-color="#020305"/></linearGradient>
+<radialGradient id="cyan"><stop stop-color="#0c9db8" stop-opacity=".8"/><stop offset=".42" stop-color="#00778b" stop-opacity=".5"/><stop offset="1" stop-color="#001920" stop-opacity="0"/></radialGradient>
+<radialGradient id="red"><stop stop-color="#e52136" stop-opacity=".8"/><stop offset=".42" stop-color="#9e0b22" stop-opacity=".52"/><stop offset="1" stop-color="#260008" stop-opacity="0"/></radialGradient>
+<radialGradient id="v"><stop offset=".48" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#12161c"/><stop offset=".22" stop-color="#10171d"/><stop offset="1" stop-color="#030508"/></linearGradient>
+<linearGradient id="floorFade" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+<mask id="floorMask"><rect x="0" y="590" width="1536" height="204" fill="url(#floorFade)"/></mask>
+<filter id="smoke" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".008 .014" numOctaves="5" seed="22" result="n"/>
+<feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 3 -1.24" result="cloud"/>
+<feComposite in="SourceGraphic" in2="cloud" operator="in"/>
+<feGaussianBlur stdDeviation="1.8"/>
+</filter>
+<filter id="wet" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".035 .32" numOctaves="3" seed="47" result="n"/>
+<feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.7 -.93" result="grain"/>
+<feComposite in="SourceGraphic" in2="grain" operator="in"/>
+</filter>
+<filter id="blur"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<rect width="1536" height="794" fill="url(#base)"/>
+<ellipse cx="130" cy="235" rx="390" ry="290" fill="url(#cyan)" opacity=".64"/>
+<ellipse cx="1350" cy="255" rx="410" ry="320" fill="url(#red)" opacity=".6"/>
+<g filter="url(#smoke)">
+<ellipse cx="157" cy="255" rx="340" ry="285" fill="url(#cyan)"/>
+<ellipse cx="485" cy="325" rx="340" ry="255" fill="url(#cyan)" opacity=".85"/>
+<ellipse cx="1285" cy="237" rx="335" ry="285" fill="url(#red)"/>
+<ellipse cx="1040" cy="345" rx="305" ry="240" fill="url(#red)" opacity=".8"/>
+<ellipse cx="690" cy="370" rx="190" ry="160" fill="url(#cyan)" opacity=".35"/>
+</g>
+<rect y="595" width="1536" height="199" fill="url(#floor)"/>
+<g mask="url(#floorMask)">
+<g filter="url(#blur)" opacity=".8">
+<path d="M32 598H220L252 794H0Z" fill="#008ea8"/>
+<path d="M265 598H464L484 794H216Z" fill="#007990"/>
+<path d="M498 598H640L657 794H464Z" fill="#0c8ca4"/>
+<path d="M897 598H1151L1196 794H865Z" fill="#e41b31"/>
+<path d="M1172 598H1338L1386 794H1135Z" fill="#d5132a"/>
+<path d="M1350 598H1510L1536 794H1318Z" fill="#b71832"/>
+</g>
+<g filter="url(#wet)" opacity=".9">
+<path d="M0 595H744L830 794H0Z" fill="#0095ad"/>
+<path d="M792 595H1536V794H704Z" fill="#ed213a"/>
+</g>
+<g opacity=".14" stroke="#b5d8df">
+<path d="M0 616H1536M0 647H1536M0 694H1536M0 763H1536"/>
+<path d="M740 594L140 794M750 594L490 794M786 594L1046 794M796 594L1396 794"/>
+</g>
+</g>
+<rect width="1536" height="794" fill="url(#v)"/>
+</svg>
