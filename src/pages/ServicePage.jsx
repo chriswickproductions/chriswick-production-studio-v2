@@ -134,14 +134,14 @@ function SocialCampaigns({ service }) {
             <p className="cw-social-kicker">COLLEGIATE ATHLETICS / 2019–2023</p>
             <h3>North Carolina Central University Football</h3>
             <img className="cw-social-case-image" src="/assets/images/athlete-social.png" alt="NCCU athlete social media campaign creative" loading="lazy" decoding="async" />
-            <dl><dt>Objective</dt><dd>Build a distinctive digital identity and grow the football program’s audience.</dd><dt>Strategy</dt><dd>Consistent brand storytelling, athletic multimedia production and content tailored to fan engagement.</dd></dl>
+            <dl><dt>Objective</dt><dd>Build a distinctive digital identity and grow the football program’s audience.</dd><dt>Strategy</dt><dd>Led creative team execution, developed a consistent brand storytelling and content strategy, and established a repeatable approach designed to continue beyond my tenure.</dd></dl>
           </div>
           <div className="cw-social-data">
             <strong className="cw-social-result">800K+</strong><p className="cw-social-body">Cumulative content views over three years</p>
             <SocialBar label="Instagram follower baseline" value="2,776" width={2776/6500*100} baseline />
             <SocialBar label="After two seasons" value="6,500" width={100} />
             <p className="cw-social-kicker">134% FOLLOWER GROWTH</p>
-            <p className="cw-social-note">Audience growth demonstrates expanded digital reach, not a guarantee of future performance.</p>
+            <div style={{marginTop:28,paddingTop:22,borderTop:"1px solid rgba(170,200,210,.14)"}}><p className="cw-social-kicker">POST-TENURE / STRATEGIC CONTINUITY</p><strong className="cw-social-result">11.1K</strong><p className="cw-social-body">Reported current views as of December 2026.</p><p className="cw-social-body">The creative team continued executing the strategic framework established during my tenure, demonstrating the value of building a sustainable content operation rather than relying on one individual.</p><p className="cw-social-note">Post-tenure performance reported by Christopher; view measurement period unspecified. Subsequent results reflect the ongoing work of the team and are not directly comparable with historical follower counts.</p></div>
           </div>
         </article>
       </section>
