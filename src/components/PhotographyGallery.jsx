@@ -4,6 +4,7 @@ import 'lenis/dist/lenis.css'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import photos from '../data/photography.json'
+import PhotographyHero from './PhotographyHero.jsx'
 import './PhotographyGallery.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -16,7 +17,10 @@ function Photo({ photo, sizes, ...props }) {
 }
 
 export default function PhotographyGallery({ booking }) {
-  return <EditorialGallery items={photos} title="Photography" code="CW-01" booking={booking} bookingLabel="Book a session" />
+  return <>
+    <PhotographyHero items={photos} booking={booking} />
+    <EditorialGallery id="photography-portfolio" headingLevel="h2" items={photos} title="Photography" code="CW-01" booking={booking} bookingLabel="Book a session" />
+  </>
 }
 
 export function EditorialGallery({ items, title, code, booking, bookingLabel, id, categoryPreviews, headingLevel = 'h1' }) {
