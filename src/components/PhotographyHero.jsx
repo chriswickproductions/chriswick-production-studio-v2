@@ -22,7 +22,7 @@ export default function PhotographyHero({ items, booking }) {
     </div>
     <div className="cw-ph-panels" aria-hidden="true">
       {photos.map((photo,index) => {
-        const src = photo.original || photo.variants.at(-1).src
+        const src = photo.variants.at(-1).src
         return <div className={'cw-ph-panel cw-ph-panel-'+index} key={photo.title}>
           <div className="cw-ph-face" style={{backgroundImage:'url("'+src+'")'}}>
             <img src={src} alt="" decoding="async"/>

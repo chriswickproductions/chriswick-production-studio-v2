@@ -85,7 +85,8 @@
       }
     ],
     "title": "Among the flowers",
-    "category": "Portraits"
+    "category": "Portraits",
+    "original": "/studio-images/a9a2228a-b658-414a-b1b1-6c7c17a2b26e"
   },
   {
     "alt": "Low-angle portrait beneath a glass canopy",
@@ -146,7 +147,8 @@
       }
     ],
     "title": "Stone column",
-    "category": "Portraits"
+    "category": "Portraits",
+    "original": "/studio-images/821c568f-81df-44f6-b1e8-0300d79b3155"
   },
   {
     "alt": "Formal portrait on an outdoor staircase",
@@ -186,5 +188,51 @@
     ],
     "title": "Tie study",
     "category": "Product"
+  },
+  {
+    "alt": "Man in glasses looking upward in red and blue light",
+    "variants": [
+      {
+        "src": "/assets/photography/dsc9934-533.jpg",
+        "w": 533,
+        "h": 800
+      },
+      {
+        "src": "/assets/photography/dsc9934-1067.jpg",
+        "w": 1067,
+        "h": 1601
+      },
+      {
+        "src": "/assets/photography/dsc9934-1600.jpg",
+        "w": 1600,
+        "h": 2400
+      }
+    ],
+    "title": "Red and blue",
+    "category": "Portraits",
+    "original": "/studio-images/164708ab-9386-4680-94a5-8d9402750d37"
+  },
+  {
+    "alt": "Man in a dark suit beside a vintage Half Size sign",
+    "variants": [
+      {
+        "src": "/assets/photography/dsc3852-533.jpg",
+        "w": 533,
+        "h": 800
+      },
+      {
+        "src": "/assets/photography/dsc3852-1067.jpg",
+        "w": 1067,
+        "h": 1601
+      },
+      {
+        "src": "/assets/photography/dsc3852-1600.jpg",
+        "w": 1600,
+        "h": 2400
+      }
+    ],
+    "title": "Half size",
+    "category": "Portraits",
+    "original": "/studio-images/81fbeb65-665e-44cb-a17c-28a0ad1c45a8"
   }
 ]
