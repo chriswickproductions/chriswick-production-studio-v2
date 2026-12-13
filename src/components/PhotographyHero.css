@@ -58,3 +58,21 @@
  .cw-ph-disciplines svg{width:4cqw;height:4cqw}
  .cw-ph-signature{display:none}
 }
+
+/* Latest approved photography concept: the cutout uses its own embedded alpha, no CSS silhouette. */
+.cw-ph-copy h1 span{font-size:3.8cqw;letter-spacing:-.04em}
+.cw-ph-copy h1 em{font-size:7.4cqw;letter-spacing:-.045em}
+.cw-ph-copy{inset:.6% 0 auto}
+.cw-ph-face img{object-fit:contain}
+.cw-ph-portrait.is-transparent{top:19%;bottom:0;width:37%;height:81%;aspect-ratio:auto;overflow:visible;filter:drop-shadow(-.18cqw 0 .17cqw #14c3dc7a) drop-shadow(.18cqw 0 .16cqw #ff304b70)}
+.cw-ph-portrait.is-transparent img{width:100%;height:auto;max-width:100%;object-fit:contain;mask:none;-webkit-mask:none;clip-path:none}
+.cw-ph-footer{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.cw-ph-primary{padding:.85cqw 2.5cqw;font-size:1.25cqw}
+@media(max-width:600px){
+ .cw-ph-copy{inset:4% 0 auto}
+ .cw-ph-copy h1 span{font-size:5.2cqw}
+ .cw-ph-copy h1 em{font-size:9.4cqw}
+ .cw-ph-portrait.is-transparent{top:24%;bottom:0;width:77%;height:76%}
+ .cw-ph-footer{grid-template-columns:1fr}
+ .cw-ph-primary{font-size:3cqw;padding:2cqw 5cqw}
+}
