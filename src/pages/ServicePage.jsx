@@ -1,5 +1,5 @@
 import '../styles/service-previews.css'
-import { useMemo } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Navigate, useOutletContext, useParams } from 'react-router-dom'
 import { services, profile } from '../data/site.js'
 import GraphicDesignWork from '../components/GraphicDesignWork.jsx'
@@ -9,6 +9,26 @@ import PhotographyGallery from '../components/PhotographyGallery.jsx'
 
 
 const socialStyles = `
+.cw-insights{padding:30px 0 58px;scroll-margin-top:100px}
+.cw-insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start;margin-top:28px}
+.cw-insights button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;padding:0}
+.cw-insights button:focus-visible{outline:2px solid #83e0e6;outline-offset:3px}
+.cw-insights .cw-report{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border-top:1px solid #293239;padding:12px 8px;font-size:15px}
+.cw-report small{display:block;color:#b1bbc4;font-size:13px}
+.cw-report strong{font-size:20px;letter-spacing:-.04em;white-space:nowrap}
+.cw-insights .cw-report:is(:hover,[aria-pressed=true]){background:#102427;color:#86dfe7;box-shadow:inset 3px 0 #86dfe7}
+.cw-social-editorial .cw-insights .cw-social-kicker{font:700 11px/1.5 ui-monospace,monospace;margin:18px 0 8px}
+.cw-insights figure{margin:0;position:sticky;top:92px}
+.cw-insights .cw-expand{display:block;width:100%;background:#0c1014}
+.cw-expand img{display:block;width:100%;height:clamp(320px,54vh,550px);object-fit:contain}
+.cw-expand span{display:block;padding:10px 16px;background:#132126;color:#86dfe7;font-size:13px;text-align:right}
+.cw-insights figcaption{margin-top:14px}
+.cw-insights dialog{background:#0c1014;border:0;color:white;padding:0;max-width:96vw;max-height:96dvh;margin:auto}
+.cw-insights dialog::backdrop{background:#000e}
+.cw-insights dialog button{display:block;margin-left:auto;padding:12px 20px}
+.cw-insights dialog img{display:block;max-width:95vw;max-height:calc(95dvh - 64px);object-fit:contain}
+@media(max-width:760px){.cw-insight-grid{display:flex;flex-direction:column;gap:16px}.cw-insights figure{position:static;order:-1;width:100%}.cw-insight-list{width:100%}.cw-expand img{height:340px}.cw-insights .cw-report{font-size:14px}.cw-report strong{font-size:17px}}
+
 .cw-social-editorial{background:#07080b;color:#f4f0e9;font-family:Arial,Helvetica,sans-serif;line-height:1.6}
 .cw-social-editorial *{box-sizing:border-box}
 .cw-social-wrap{max-width:1260px;margin:auto;padding:0 52px}
@@ -85,6 +105,62 @@ function SocialBar({ label, value, width, baseline = false }) {
   return <div className="cw-social-bar"><div className="cw-social-bar-label"><span>{label}</span><strong>{value}</strong></div><div className={'cw-social-track' + (baseline ? ' is-baseline' : '')} aria-hidden="true"><span style={{width: width + '%'}} /></div></div>
 }
 
+const reports = [
+  ['Durham Nativity School', [
+    ['dns-303', '30.3K views', '814 followers', 'Instagram recorded 30.3K views over 30 days for @durhamnativity.'],
+    ['dns-234', '23.4K views', '789 followers', 'Another snapshot covering 30 days shows 23.4K views for @durhamnativity.']
+  ]],
+  ['NCCU Football', [
+    ['football-3097', '309.7K views', '10.7K followers', 'The @nccufb dashboard shows 309.7K views over 30 days.'],
+    ['football-3069', '306.9K views', '10.7K followers', 'Another snapshot covering 30 days shows 306.9K views for @nccufb.'],
+    ['blackout', 'Game day', 'South Carolina State', 'The Black Out game day post recorded 651 likes, 23 comments, 31 reposts and 130 shares.']
+  ]],
+  ['Instagram Insights', [
+    ['february', '493K views', 'February', 'Reels and post views rose 697% from January. People outside the follower base accounted for 68% of views.'],
+    ['march', '205K views', 'March', 'People outside the follower base accounted for 73% of Reels and post views. The account gained 58 followers from February.'],
+    ['summer', '20.9K views', 'July 13 to August 11', 'The dashboard recorded 430 interactions and 22 new followers across a period with 76 pieces of content.']
+  ]]
+]
+
+function InstagramReports() {
+  const [active, select] = useState(reports[0][1][0])
+  const dialog = useRef(null)
+  const preview = useRef(null)
+  const src = '/assets/social-insights/' + active[0] + '.png'
+  return (
+    <section className="cw-insights" id="instagram" aria-labelledby="instagram-title">
+      <p className="cw-social-kicker">Instagram / Campaign archive</p>
+      <h2 id="instagram-title">Inside the dashboards.</h2>
+      <p className="cw-social-body">Choose a report to see the original figures. Reporting periods may overlap.</p>
+      <div className="cw-insight-grid">
+        <div className="cw-insight-list">
+          {reports.map(([group, items]) => <div role="group" aria-label={group} key={group}>
+            <h3 className="cw-social-kicker">{group}</h3>
+            {items.map(item => <button key={item[0]} className="cw-report" aria-pressed={active === item}
+              onClick={() => {
+                select(item)
+                if (window.matchMedia('(max-width:760px)').matches) preview.current.scrollIntoView({block:'center'})
+              }}>
+              <strong>{item[1]}</strong><small>{item[2]}</small>
+            </button>)}
+          </div>)}
+        </div>
+        <figure ref={preview}>
+          <button className="cw-expand" onClick={() => dialog.current.showModal()} aria-haspopup="dialog">
+            <img src={src} alt={active[3]} loading="lazy" decoding="async" />
+            <span>Enlarge screenshot ↗</span>
+          </button>
+          <figcaption className="cw-social-body" aria-live="polite">{active[3]}</figcaption>
+        </figure>
+      </div>
+      <dialog ref={dialog} aria-label="Instagram screenshot" onClick={e => {if(e.target === e.currentTarget) dialog.current.close()}}>
+        <button onClick={() => dialog.current.close()}>Close ×</button>
+        <img src={src} alt={active[3]} loading="lazy" />
+      </dialog>
+    </section>
+  )
+}
+
 function SocialCampaigns({ service }) {
   const contact = 'mailto:' + profile.email
   return <div className="cw-social-editorial">
@@ -100,7 +176,7 @@ function SocialCampaigns({ service }) {
           <h1 id="cw-social-title">Attention is earned. <em>Impact is engineered.</em></h1>
           <p className="cw-social-lead">Strategic communications, creative direction and digital audience growth.</p>
           <p className="cw-social-body">I connect public relations, audience intelligence and multimedia storytelling to build campaigns that expand visibility, strengthen brands and support organizational goals.</p>
-          <div className="cw-social-actions"><a className="cw-social-button" href="#cw-social-results">Explore the results <span aria-hidden="true">↓</span></a><a className="cw-social-link" href={contact}>Discuss an opportunity <span aria-hidden="true">↗</span></a></div>
+          <div className="cw-social-actions"><a className="cw-social-button" href="#cw-social-results">Explore the results <span aria-hidden="true">↓</span></a><a className="cw-social-link" href="#instagram">View Instagram reports ↓</a><a className="cw-social-link" href={contact}>Discuss an opportunity <span aria-hidden="true">↗</span></a></div>
         </div>
       </section>
       <section id="cw-social-results" className="cw-social-proof" aria-labelledby="cw-social-results-title">
@@ -145,6 +221,7 @@ function SocialCampaigns({ service }) {
           </div>
         </article>
       </section>
+      <InstagramReports />
       <section className="cw-social-method" aria-labelledby="cw-social-method-title">
         <div><p className="cw-social-kicker">03 / HOW I WORK</p><h2 id="cw-social-method-title">Think strategically. Execute creatively.</h2><p className="cw-social-body">A repeatable approach informed by public relations, educational technology and audience behavior.</p></div>
         <div className="cw-social-steps">{socialMethod.map(([label,title,copy])=><div key={label}><p className="cw-social-kicker">{label}</p><h3>{title}</h3><p className="cw-social-body">{copy}</p></div>)}</div>
