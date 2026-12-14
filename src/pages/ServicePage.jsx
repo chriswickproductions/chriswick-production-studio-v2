@@ -6,6 +6,7 @@ import GraphicDesignWork from '../components/GraphicDesignWork.jsx'
 import PortfolioGrid from '../components/PortfolioGrid.jsx'
 
 import PhotographyGallery from '../components/PhotographyGallery.jsx'
+import SocialReelShowcase from '../components/SocialReelShowcase.jsx'
 
 
 const socialStyles = `
@@ -185,6 +186,9 @@ function SocialCampaigns({ service }) {
           <div className="cw-social-actions"><a className="cw-social-button" href="#cw-social-results">Explore the results <span aria-hidden="true">↓</span></a><a className="cw-social-link" href="#instagram">View Instagram reports ↓</a><a className="cw-social-link" href={contact}>Discuss an opportunity <span aria-hidden="true">↗</span></a></div>
         </div>
       </section>
+    </div>
+    <SocialReelShowcase />
+    <div className="cw-social-wrap">
       <section id="cw-social-results" className="cw-social-proof" aria-labelledby="cw-social-results-title">
         <p className="cw-social-kicker">01 / PERFORMANCE SNAPSHOT</p>
         <h2 id="cw-social-results-title">Creative strategy. Measurable growth.</h2>
