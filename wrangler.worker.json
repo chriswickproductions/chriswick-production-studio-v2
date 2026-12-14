@@ -13,7 +13,8 @@
       "/assets/photography/destiny-xvi/*",
       "/studio-upload",
       "/studio-upload/*",
-      "/studio-images/*"
+      "/studio-images/*",
+      "/media/social-reels/*"
     ]
   },
   "r2_buckets": [
