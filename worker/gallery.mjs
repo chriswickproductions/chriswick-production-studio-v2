@@ -1,6 +1,11 @@
 import { studio } from "./studio.mjs";
 
 const filmPath = "/media/destiny.mp4";
+const reelFiles = new Set([
+  "jadasmens-marseille.mp4","jadasmens-marseille.jpg","chris-promo.mp4","chris-promo.jpg",
+  "social-reel.mp4","social-reel.jpg","dns-open-house.mp4","dns-open-house.jpg","football-still.jpg"
+]);
+const reelPrefix = "/media/social-reels/";
 
 const maintenancePage = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -25,18 +30,20 @@ export default {
         return new Response(null, { status: 404, headers });
       }
     }
-    if (pathname !== filmPath) {
+    const reelName = pathname.startsWith(reelPrefix) ? pathname.slice(reelPrefix.length) : "";
+    if (pathname.startsWith(reelPrefix) && !reelFiles.has(reelName)) return new Response(null, { status: 404 });
+    if (pathname !== filmPath && !reelFiles.has(reelName)) {
       return env.ASSETS.fetch(request);
     }
     if (!["GET", "HEAD"].includes(request.method)) {
       return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
     }
-    const key = "destiny.mp4";
+    const key = reelName ? "social-reels/" + reelName : "destiny.mp4";
     const meta = await env.MEDIA.head(key);
-    if (!meta) return new Response("Film unavailable", { status: 404 });
+    if (!meta || !meta.size) return new Response("Film unavailable", { status: 404 });
 
     const headers = new Headers({
-      "Content-Type": "video/mp4",
+      "Content-Type": reelName.endsWith(".jpg") ? "image/jpeg" : "video/mp4",
       "Accept-Ranges": "bytes",
       "Content-Length": String(meta.size),
       ETag: meta.httpEtag,
