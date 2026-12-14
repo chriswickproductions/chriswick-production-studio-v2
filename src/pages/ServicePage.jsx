@@ -14,7 +14,7 @@ const socialStyles = `
 .cw-insights button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;padding:0}
 .cw-insights button:focus-visible{outline:2px solid #83e0e6;outline-offset:3px}
 .cw-insights .cw-report{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border-top:1px solid #293239;padding:12px 8px;font-size:15px}
-.cw-report small{display:block;color:#b1bbc4;font-size:13px}
+.cw-report small{display:block;text-align:right;color:#b1bbc4;font-size:13px}
 .cw-report strong{font-size:20px;letter-spacing:-.04em;white-space:nowrap}
 .cw-insights .cw-report:is(:hover,[aria-pressed=true]){background:#102427;color:#86dfe7;box-shadow:inset 3px 0 #86dfe7}
 .cw-social-editorial .cw-insights .cw-social-kicker{font:700 11px/1.5 ui-monospace,monospace;margin:18px 0 8px}
@@ -111,19 +111,25 @@ const reports = [
     ['dns-234', '23.4K views', '789 followers', 'Another snapshot covering 30 days shows 23.4K views for @durhamnativity.']
   ]],
   ['NCCU Football', [
+    ['february', '493K views', 'February', 'NCCU Football recorded 493K Reels and post views in February, up 697% from January. Nonfollowers accounted for 68% of views.'],
+    ['march', '205K views', 'March', 'In March, nonfollowers accounted for 73% of NCCU Football’s 205K Reels and post views. The account gained 58 followers from February.'],
+    ['football-july', '+437 followers', 'Jul 13 to Aug 11', 'NCCU Football recorded 309.7K views and gained 437 followers while sharing 42 pieces of content.'],
     ['football-3097', '309.7K views', '10.7K followers', 'The @nccufb dashboard shows 309.7K views over 30 days.'],
     ['football-3069', '306.9K views', '10.7K followers', 'Another snapshot covering 30 days shows 306.9K views for @nccufb.'],
+    ['football-1621', '162.1K views', '10.7K followers', 'The @nccufb profile shows 162.1K views over 30 days and 10.7K followers.'],
+    ['football-houston', '6K views', 'Houston practice', 'The Houston practice post recorded 275 likes, 5 comments, 26 reposts and 26 shares.'],
     ['blackout', 'Game day', 'South Carolina State', 'The Black Out game day post recorded 651 likes, 23 comments, 31 reposts and 130 shares.']
   ]],
   ['Instagram Insights', [
-    ['february', '493K views', 'February', 'Reels and post views rose 697% from January. People outside the follower base accounted for 68% of views.'],
-    ['march', '205K views', 'March', 'People outside the follower base accounted for 73% of Reels and post views. The account gained 58 followers from February.'],
     ['summer', '20.9K views', 'July 13 to August 11', 'The dashboard recorded 430 interactions and 22 new followers across a period with 76 pieces of content.']
   ]]
 ]
 
 function InstagramReports() {
-  const [active, select] = useState(reports[0][1][0])
+  const [active, select] = useState(() => {
+    const football = new URLSearchParams(window.location.search).get('campaign') === 'football'
+    return reports[football ? 1 : 0][1][0]
+  })
   const dialog = useRef(null)
   const preview = useRef(null)
   const src = '/assets/social-insights/' + active[0] + '.png'
@@ -209,6 +215,7 @@ function SocialCampaigns({ service }) {
           <div className="cw-social-case-copy">
             <p className="cw-social-kicker">COLLEGIATE ATHLETICS / 2019–2023</p>
             <h3>North Carolina Central University Football</h3>
+            <a className="cw-social-link" href="?campaign=football#instagram">View NCCU Football reports ↓</a>
             <img className="cw-social-case-image" src="/assets/images/athlete-social.png" alt="NCCU athlete social media campaign creative" loading="lazy" decoding="async" />
             <dl><dt>Objective</dt><dd>Build a distinctive digital identity and grow the football program’s audience.</dd><dt>Strategy</dt><dd>Led creative team execution, developed a consistent brand storytelling and content strategy, and established a repeatable approach designed to continue beyond my tenure.</dd></dl>
           </div>
