@@ -3,7 +3,8 @@ import { studio } from "./studio.mjs";
 const filmPath = "/media/destiny.mp4";
 const reelFiles = new Set([
   "jadasmens-marseille.mp4","jadasmens-marseille.jpg","chris-promo.mp4","chris-promo.jpg",
-  "social-reel.mp4","social-reel.jpg","dns-open-house.mp4","dns-open-house.jpg","football-still.jpg"
+  "replacement-reel-01.mp4","replacement-reel-01.jpg","dns-open-house.mp4","dns-open-house.jpg",
+  "replacement-reel-02.mp4","replacement-reel-02.jpg"
 ]);
 const reelPrefix = "/media/social-reels/";
 
