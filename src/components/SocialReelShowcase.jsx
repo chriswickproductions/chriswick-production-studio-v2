@@ -6,9 +6,9 @@ const base = '/media/social-reels/'
 const entries = [
   { id:'jadasmens-marseille', title:'Jadasmens Marseille', video:true },
   { id:'chris-promo', title:'Handkerchief promo', video:true },
-  { id:'social-reel', title:'Social media reel', video:true },
+  { id:'replacement-reel-01', title:'Featured reel 01', video:true },
   { id:'dns-open-house', title:'Durham Nativity School open house', video:true },
-  { id:'football-still', title:'Football photography', video:false }
+  { id:'replacement-reel-02', title:'Featured reel 02', video:true }
 ]
 const url = (entry, ext) => base + entry.id + '.' + ext
 const wrap = (v, n) => ((v + n/2) % n + n) % n - n/2
