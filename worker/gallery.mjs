@@ -14,6 +14,18 @@ const reelFiles = new Set([
   "replacement-reel-02.mp4","replacement-reel-02.jpg"
 ]);
 const reelPrefix = "/media/social-reels/";
+const videographyPrefix = "/media/videography-films/";
+const videographyFiles = new Set([
+  "cody-smith.mp4","cody-smith.jpg",
+  "dns-convocation.mp4","dns-convocation.jpg",
+  "dns-durham-rescue.mp4","dns-durham-rescue.jpg",
+  "jadas-new-store.mp4","jadas-new-store.jpg",
+  "kobe-dns.mp4","kobe-dns.jpg",
+  "selected-film.mp4","selected-film.jpg",
+  "southeast-bulldogs.mp4","southeast-bulldogs.jpg",
+  "suba-what-i-like.mp4","suba-what-i-like.jpg",
+  "whoop-that-trick.mp4","whoop-that-trick.jpg",
+]);
 
 const maintenancePage = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -39,19 +51,21 @@ export default {
       }
     }
     const reelName = pathname.startsWith(reelPrefix) ? pathname.slice(reelPrefix.length) : "";
-    if (pathname.startsWith(reelPrefix) && !reelFiles.has(reelName)) return new Response(null, { status: 404 });
-    if (pathname !== filmPath && !reelFiles.has(reelName)) {
+    const videographyName = pathname.startsWith(videographyPrefix) ? pathname.slice(videographyPrefix.length) : "";
+    if ((pathname.startsWith(reelPrefix) && !reelFiles.has(reelName)) ||
+        (pathname.startsWith(videographyPrefix) && !videographyFiles.has(videographyName))) return new Response(null, { status: 404 });
+    if (pathname !== filmPath && !reelFiles.has(reelName) && !videographyFiles.has(videographyName)) {
       return env.ASSETS.fetch(request);
     }
     if (!["GET", "HEAD"].includes(request.method)) {
       return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
     }
-    const key = reelName ? "social-reels/" + reelName : "destiny.mp4";
+    const key = videographyName ? "videography-films/" + videographyName : reelName ? "social-reels/" + reelName : "destiny.mp4";
     const meta = await env.MEDIA.head(key);
     if (!meta || !meta.size) return new Response("Film unavailable", { status: 404 });
 
     const headers = new Headers({
-      "Content-Type": reelName.endsWith(".jpg") ? "image/jpeg" : "video/mp4",
+      "Content-Type": key.endsWith(".jpg") ? "image/jpeg" : "video/mp4",
       "Accept-Ranges": "bytes",
       "Content-Length": String(meta.size),
       ETag: meta.httpEtag,

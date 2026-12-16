@@ -14,7 +14,8 @@
       "/studio-upload",
       "/studio-upload/*",
       "/studio-images/*",
-      "/media/social-reels/*"
+      "/media/social-reels/*",
+      "/media/videography-films/*"
     ]
   },
   "r2_buckets": [
