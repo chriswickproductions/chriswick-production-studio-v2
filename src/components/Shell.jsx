@@ -3,7 +3,7 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { profile, services } from '../data/site.js'
 import TransitionOverlay from './TransitionOverlay.jsx'
 
-const primaryServiceSlugs = ['photography', 'videography', 'social-media-campaigns', 'graphic-design']
+const primaryServiceSlugs = ['photography', 'videography', 'graphic-design', 'social-media-campaigns']
 const primaryServices = primaryServiceSlugs.map(slug => services.find(service => service.slug === slug))
 const primaryServicePaths = new Set(primaryServices.map(service => `/service/${service.slug}`))
 
@@ -109,7 +109,6 @@ export default function Shell() {
           <span className="brand-dot">CW</span><span className="brand-name">CHRISWICK</span>
         </button>
         <nav className="desktop-nav" aria-label="Primary navigation">
-          <button type="button" className="nav-link-button nav-secondary-link" onClick={() => goTo('/home#services')}>Services</button>
           {primaryServices.map(service => {
             const path = `/service/${service.slug}`
             return (
@@ -124,7 +123,6 @@ export default function Shell() {
               </button>
             )
           })}
-          <button type="button" className="nav-link-button nav-secondary-link" onClick={() => goTo('/home#work')}>Work</button>
           <button type="button" className="nav-link-button nav-secondary-link" onClick={() => goTo('/about')}>About</button>
         </nav>
         <div className="topbar-actions">
