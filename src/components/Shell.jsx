@@ -3,7 +3,7 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { profile, services } from '../data/site.js'
 import TransitionOverlay from './TransitionOverlay.jsx'
 
-const primaryServiceSlugs = ['photography', 'videography', 'social-media-campaigns']
+const primaryServiceSlugs = ['photography', 'videography', 'social-media-campaigns', 'graphic-design']
 const primaryServices = primaryServiceSlugs.map(slug => services.find(service => service.slug === slug))
 const primaryServicePaths = new Set(primaryServices.map(service => `/service/${service.slug}`))
 
