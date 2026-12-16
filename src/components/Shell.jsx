@@ -3,6 +3,10 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { profile, services } from '../data/site.js'
 import TransitionOverlay from './TransitionOverlay.jsx'
 
+const primaryServiceSlugs = ['photography', 'videography', 'graphic-design', 'social-media-campaigns']
+const primaryServices = primaryServiceSlugs.map(slug => services.find(service => service.slug === slug))
+const primaryServicePaths = new Set(primaryServices.map(service => `/service/${service.slug}`))
+
 const sections = [
   { label: 'Home', detail: 'Start here', path: '/home', keywords: 'main landing' },
   { label: 'Services', detail: 'Browse all services', path: '/home#services', keywords: 'disciplines armory' },
@@ -91,8 +95,10 @@ export default function Shell() {
     transitionTo(path, 'OPENING CONTENT')
   }
 
-  const matches = sections.filter(item =>
-    `${item.label} ${item.detail} ${item.keywords}`.toLowerCase().includes(search.trim().toLowerCase())
+  const query = search.trim().toLowerCase()
+  const matches = sections.filter(item => query
+    ? `${item.label} ${item.detail} ${item.keywords}`.toLowerCase().includes(query)
+    : !primaryServicePaths.has(item.path)
   )
 
   return (
@@ -102,12 +108,24 @@ export default function Shell() {
         <button className="brand-lockup button-reset" onClick={() => goTo('/home')} aria-label="ChrisWick home">
           <span className="brand-dot">CW</span><span className="brand-name">CHRISWICK</span>
         </button>
+        <nav className="desktop-nav" aria-label="Primary navigation">
+          {primaryServices.map(service => {
+            const path = `/service/${service.slug}`
+            return (
+              <button
+                type="button"
+                key={service.slug}
+                className="nav-link-button nav-service-link"
+                aria-current={location.pathname === path ? 'page' : undefined}
+                onClick={() => goTo(path)}
+              >
+                {service.title}
+              </button>
+            )
+          })}
+          <button type="button" className="nav-link-button nav-secondary-link" onClick={() => goTo('/about')}>About</button>
+        </nav>
         <div className="topbar-actions">
-          <nav className="desktop-nav" aria-label="Primary navigation">
-            <button className="nav-link-button" onClick={() => goTo('/home#services')}>Services</button>
-            <button className="nav-link-button" onClick={() => goTo('/home#work')}>Work</button>
-            <button className="nav-link-button" onClick={() => goTo('/about')}>About</button>
-          </nav>
           <div className="nav-discovery" ref={menuRef}>
             <button
               type="button"
