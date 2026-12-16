@@ -4,6 +4,13 @@ import './SocialReelShowcase.css'
 
 const base = '/media/social-reels/'
 const entries = [
+  { id:'dns-reading-camp', title:'DNS Reading Camp', video:true },
+  { id:'whoever-wants-to-lose', title:'Whoever Wants to Lose', video:true },
+  { id:'defensive-highlights-howard', title:'Defensive Highlights vs. Howard', video:true },
+  { id:'they-not-like-us', title:'They Not Like Us', video:true },
+  { id:'marseille-jada-commercial-2', title:'Marseille Jada Commercial 2', video:true },
+  { id:'chris-mosely', title:'Chris Mosely', video:true },
+  { id:'brandon-condrington', title:'Brandon Condrington', video:true },
   { id:'jadasmens-marseille', title:'Jadasmens Marseille', video:true },
   { id:'chris-promo', title:'Handkerchief promo', video:true },
   { id:'replacement-reel-01', title:'Featured reel 01', video:true },

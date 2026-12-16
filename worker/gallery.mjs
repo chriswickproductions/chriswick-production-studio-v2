@@ -2,6 +2,13 @@ import { studio } from "./studio.mjs";
 
 const filmPath = "/media/destiny.mp4";
 const reelFiles = new Set([
+  "dns-reading-camp.mp4","dns-reading-camp.jpg",
+  "whoever-wants-to-lose.mp4","whoever-wants-to-lose.jpg",
+  "defensive-highlights-howard.mp4","defensive-highlights-howard.jpg",
+  "they-not-like-us.mp4","they-not-like-us.jpg",
+  "marseille-jada-commercial-2.mp4","marseille-jada-commercial-2.jpg",
+  "chris-mosely.mp4","chris-mosely.jpg",
+  "brandon-condrington.mp4","brandon-condrington.jpg",
   "jadasmens-marseille.mp4","jadasmens-marseille.jpg","chris-promo.mp4","chris-promo.jpg",
   "replacement-reel-01.mp4","replacement-reel-01.jpg","dns-open-house.mp4","dns-open-house.jpg",
   "replacement-reel-02.mp4","replacement-reel-02.jpg"
