@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { profile, services } from '../data/site.js'
 import TransitionOverlay from './TransitionOverlay.jsx'
+import { scrollBehavior } from '../utils/scrollBehavior.js'
 
 const primaryServiceSlugs = ['photography', 'videography', 'graphic-design', 'social-media-campaigns']
 const primaryServices = primaryServiceSlugs.map(slug => services.find(service => service.slug === slug))
@@ -37,7 +38,7 @@ export default function Shell() {
     if (location.hash) {
       const id = decodeURIComponent(location.hash.slice(1))
       const timeout = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        behavior: scrollBehavior(),
         block: 'start'
       }), 60)
       return () => window.clearTimeout(timeout)
@@ -62,7 +63,7 @@ export default function Shell() {
   const transitionTo = (path, nextLabel = 'ACCESSING') => {
     setMenuOpen(false)
     if (location.pathname === path) {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      window.scrollTo({ top: 0, behavior: scrollBehavior() })
       return
     }
     if (transitioning) return
@@ -86,7 +87,7 @@ export default function Shell() {
       const [pathname, hash] = path.split('#')
       if (location.pathname === pathname) {
         navigate(path)
-        document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        document.getElementById(hash)?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
       } else {
         navigate(path)
       }
