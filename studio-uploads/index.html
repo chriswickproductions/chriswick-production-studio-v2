@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Uploads | Chriswick Productions</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/upload.js"></script>
+</head>
+<body>
+  <main>
+    <p class="brand">Chriswick Productions</p>
+    <h1>Studio uploads</h1>
+    <form id="upload">
+      <label for="key">Upload key</label>
+      <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      <label for="files">Original files</label>
+      <input id="files" type="file" multiple required>
+      <p>Keep this page open during transfers. If interrupted, select the same files again on this device to resume.</p>
+      <button>Upload files</button>
+    </form>
+    <p id="status" role="status"></p>
+    <ul id="queue"></ul>
+  </main>
+</body>
+</html>
