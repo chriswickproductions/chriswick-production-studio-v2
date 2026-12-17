@@ -17,21 +17,21 @@ const values = [
 // Route-scoped styles reproduce the approved preview without altering shared navigation or other pages.
 const publications = [
   {
-    source: 'Durham Nativity School · 2025–2026 Impact Report',
+    source: 'Impact Reporting · Durham Nativity School · 2025–2026',
     title: '25 Years of Serving With Purpose',
     summary: 'I helped tell the story of the school’s first 25 years through the experiences of the students and community behind the numbers.',
     label: 'View the 2025–2026 report',
     href: 'https://www.durhamnativity.org/annual-impact-report',
   },
   {
-    source: 'Durham Nativity School · Parent feature',
+    source: 'Human Interest Storytelling · Durham Nativity School',
     title: 'A Mother’s Reflection',
     summary: 'What does a school’s impact look like at home? For the school’s Untold Stories series, I told that story through one mother’s eyes.',
     label: 'Read the feature',
     href: 'https://www.durhamnativity.org/a-mothers-reflection',
   },
   {
-    source: 'Duke University · Nicholas Institute for Environmental Policy Solutions',
+    source: 'Public Policy Journalism · Duke University · Nicholas Institute for Environmental Policy Solutions',
     title: 'Forum Helps Decision Makers Develop Opinions with Facts',
     summary: 'For the institute’s 2018 annual report, I covered a conversation across political divides about how North Carolina should meet its future energy needs.',
     label: 'Read the article (PDF, p. 30)',
@@ -134,7 +134,7 @@ export default function About() {
         </section>
         <section className="cw-writing" id="writing" aria-labelledby="cw-writing-title">
           <p className="cw-about-kicker">02 / PUBLICATIONS</p>
-          <h2 id="cw-writing-title">Selected writing</h2>
+          <h2 id="cw-writing-title">Writing &amp; Publications</h2>
           {publications.map(({ source, title, summary, label, href }) => (
             <article key={href}>
               <div>

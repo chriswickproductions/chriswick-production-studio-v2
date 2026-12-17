@@ -12,6 +12,7 @@ const sections = [
   { label: 'Services', detail: 'Browse all services', path: '/home#services', keywords: 'disciplines armory' },
   { label: 'Photography Gallery | Destiny XVI', detail: 'Explore the photography collection', path: '/destiny-xvi/index.html', keywords: 'photography photos portraits gallery images destiny xvi' },
   { label: 'Selected Work', detail: 'View the portfolio', path: '/home#work', keywords: 'portfolio photos videos campaigns projects' },
+  { label: 'Writing & Publications', detail: 'Published articles, impact reports and feature stories', path: '/about#writing', keywords: 'writing samples journalism editorial public policy impact reporting storytelling publications' },
   { label: 'About Christopher', detail: 'Background and experience', path: '/about', keywords: 'about profile biography' },
   ...services.map(service => ({
     label: service.title,
@@ -86,7 +87,7 @@ export default function Shell() {
       const [pathname, hash] = path.split('#')
       if (location.pathname === pathname) {
         navigate(path)
-        document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        document.getElementById(hash)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
       } else {
         navigate(path)
       }
@@ -123,6 +124,7 @@ export default function Shell() {
               </button>
             )
           })}
+          <button type="button" className="nav-link-button nav-service-link" aria-current={location.pathname === '/about' && location.hash === '#writing' ? 'location' : undefined} onClick={() => goTo('/about#writing')}>Writing &amp; Publications</button>
           <button type="button" className="nav-link-button nav-secondary-link" onClick={() => goTo('/about')}>About</button>
         </nav>
         <div className="topbar-actions">
