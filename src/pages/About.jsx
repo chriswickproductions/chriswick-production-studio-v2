@@ -15,7 +15,40 @@ const values = [
 ]
 
 // Route-scoped styles reproduce the approved preview without altering shared navigation or other pages.
+const publications = [
+  {
+    source: 'Durham Nativity School · 2025–2026 Impact Report',
+    title: '25 Years of Serving With Purpose',
+    summary: 'I helped tell the story of the school’s first 25 years through the experiences of the students and community behind the numbers.',
+    label: 'View the 2025–2026 report',
+    href: 'https://www.durhamnativity.org/annual-impact-report',
+  },
+  {
+    source: 'Durham Nativity School · Parent feature',
+    title: 'A Mother’s Reflection',
+    summary: 'What does a school’s impact look like at home? For the school’s Untold Stories series, I told that story through one mother’s eyes.',
+    label: 'Read the feature',
+    href: 'https://www.durhamnativity.org/a-mothers-reflection',
+  },
+  {
+    source: 'Duke University · Nicholas Institute for Environmental Policy Solutions',
+    title: 'Forum Helps Decision Makers Develop Opinions with Facts',
+    summary: 'For the institute’s 2018 annual report, I covered a conversation across political divides about how North Carolina should meet its future energy needs.',
+    label: 'Read the article (PDF, p. 30)',
+    href: 'https://nicholasinstitute.duke.edu/sites/default/files/Nicholas-Institute-Annual-Report-2018.pdf#page=30',
+  },
+]
+
 const aboutStyles = `
+.cw-about-editorial .cw-writing{scroll-margin-top:100px;padding-bottom:clamp(38px,6vw,84px)}
+.cw-about-editorial .cw-writing article{border-top:1px solid #ffffff35;padding:30px 0;display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center}
+.cw-about-editorial .cw-writing h3{font-size:clamp(23px,2.4vw,38px);letter-spacing:-.03em;line-height:1.14;margin:0;color:#fff}
+.cw-about-editorial .cw-writing .cw-about-kicker{line-height:1.6;letter-spacing:1.4px}
+.cw-about-editorial .cw-writing .cw-about-body{margin:0;font-size:16px;line-height:1.65}
+.cw-about-editorial .cw-writing a{gap:8px;text-decoration:underline;text-underline-offset:5px}
+.cw-about-editorial .cw-writing a:focus-visible,.cw-about-editorial a[href="#writing"]:focus-visible{outline:2px solid #8bdee4;outline-offset:4px}
+@media(max-width:740px){.cw-about-editorial .cw-writing article{grid-template-columns:1fr;gap:16px}}
+
 .cw-about-editorial{background:#07080b;color:#f4f0e9;line-height:1.6;font-family:Arial,Helvetica,sans-serif}
 .cw-about-editorial .cw-about-wrap{max-width:1260px;margin:auto;padding:0 52px}
 .cw-about-editorial .cw-about-hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center;min-height:780px;padding:40px 0 50px}
@@ -87,6 +120,7 @@ export default function About() {
             <div className="cw-about-actions">
               <a className="cw-about-button" href={`mailto:${profile.email}`}>Start a project <span aria-hidden="true">↗</span></a>
               <a className="cw-about-secondary" href="#results" onClick={event => { event.preventDefault(); document.getElementById('results')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }}>See the results <span aria-hidden="true">↓</span></a>
+              <a className="cw-about-secondary" href="#writing" onClick={event => { event.preventDefault(); document.getElementById('writing')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }}>Writing samples <span aria-hidden="true">↓</span></a>
             </div>
           </div>
         </section>
@@ -98,8 +132,24 @@ export default function About() {
           </div>
           <p className="cw-about-note">Historical career results from collegiate athletics and nonprofit education, as reported in my résumé. Results vary by project.</p>
         </section>
+        <section className="cw-writing" id="writing" aria-labelledby="cw-writing-title">
+          <p className="cw-about-kicker">02 / PUBLICATIONS</p>
+          <h2 id="cw-writing-title">Selected writing</h2>
+          {publications.map(({ source, title, summary, label, href }) => (
+            <article key={href}>
+              <div>
+                <p className="cw-about-kicker">{source}</p>
+                <h3>{title}</h3>
+              </div>
+              <div>
+                <p className="cw-about-body">{summary}</p>
+                <a className="cw-about-secondary" href={href} target="_blank" rel="noreferrer" aria-label={label + ' — ' + title}>{label} <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          ))}
+        </section>
         <section className="cw-about-story" aria-labelledby="cw-about-approach-title">
-          <div><p className="cw-about-kicker">02 / THE APPROACH</p><h2 id="cw-about-approach-title">Make people feel, remember and act.</h2></div>
+          <div><p className="cw-about-kicker">03 / THE APPROACH</p><h2 id="cw-about-approach-title">Make people feel, remember and act.</h2></div>
           <div>
             <p className="cw-about-body">Throughout my career, I have helped organizations transform how they communicate, strengthen their brand identity and expand their digital presence. These results are rooted in more than creative ability. They come from understanding audiences, identifying opportunities, developing intentional messaging and executing with purpose.</p>
             <p className="cw-about-body">Through ChrisWick Productions, I bring that same strategic approach to photography, cinematography, graphic design, social media marketing and creative consulting. Whether you are building a brand, documenting a meaningful moment, launching a campaign or looking to expand your audience, my objective is to create work that connects with people and supports what you are trying to accomplish.</p>
@@ -110,7 +160,7 @@ export default function About() {
         </section>
       </div>
       <section className="cw-about-cta" aria-labelledby="cw-about-cta-title">
-        <p className="cw-about-kicker">03 / LET'S CREATE</p>
+        <p className="cw-about-kicker">04 / LET'S CREATE</p>
         <h2 id="cw-about-cta-title">Let's create something worth remembering.</h2>
         <p className="cw-about-body">Your vision. My strategy. Meaningful impact.</p>
         <a className="cw-about-button" href={`mailto:${profile.email}`}>Let's build something <span aria-hidden="true">↗</span></a>
