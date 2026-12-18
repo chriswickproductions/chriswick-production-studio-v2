@@ -82,7 +82,7 @@ export default function Qualifications() {
 
         <Qualification id="social-strategy" title="Social media strategy & crisis communication" context="NCCU Football · MEAC/SWAC Challenge">
           <Experience
-            challenge={<>A photo of two NCCU football players at the MEAC/SWAC Challenge referenced the movie <em>Step Brothers</em>. Some fans missed the reference, and opponents used the photo to mock the players and their coach. I wanted to give fans a reason to share what both players could do on the field.</>}
+            challenge={<>A photo of NCCU quarterback Walker and linebacker U’Ren at the MEAC/SWAC Challenge referenced the movie <em>Step Brothers</em>. Some fans missed the reference, and opponents used the photo to mock the players and their coach. I wanted to give fans a reason to share what both players could do on the field.</>}
             approach={<>I kept the <em>Step Brothers</em> concept and used the caption to explain the joke. Then I cut a reel pairing highlights from both players’ previous season. Fans who recognized the movie could enjoy the reference, and everyone could see why these two players were representing NCCU.</>}
             evidence="The reel earned 2,022 interactions. Viewers reshared it 315 times, helping put both athletes’ performances in front of their own audiences."
           >
