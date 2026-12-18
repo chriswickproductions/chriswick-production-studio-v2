@@ -80,17 +80,18 @@ export default function Qualifications() {
           <ul>{disciplines.map(([id, name]) => <li key={id}><a href={'#' + id}>{name}<span aria-hidden="true">↓</span></a></li>)}</ul>
         </nav>
 
-        <Qualification id="social-strategy" title="Social media strategy & crisis communication" context="Collegiate athletics · NCCU Football">
+        <Qualification id="social-strategy" title="Social media strategy & crisis communication" context="NCCU Football · MEAC/SWAC Challenge">
           <Experience
-            challenge="A photograph prompted negative public reaction after two student athletes accompanied their coach to an event. The selected image did not convey the purpose behind their participation."
-            approach="I developed a short form video concept on the spot to redirect the story toward the two athletes and their talents. I identified relevant footage, organized the narrative and edited the reel under a compressed production schedule. The response combined public relations judgment with multimedia execution."
-            evidence="Delivered a rapid, purposeful creative response that put the athletes at the center of the story. The timing demonstrates responsiveness and production efficiency, not a measured change in public sentiment."
+            challenge={<>A photo of two NCCU football players at the MEAC/SWAC Challenge referenced the movie <em>Step Brothers</em>. Some fans missed the reference, and opponents used the photo to mock the players and their coach. I wanted to give fans a reason to share what both players could do on the field.</>}
+            approach={<>I kept the <em>Step Brothers</em> concept and used the caption to explain the joke. Then I cut a reel pairing highlights from both players’ previous season. Fans who recognized the movie could enjoy the reference, and everyone could see why these two players were representing NCCU.</>}
+            evidence="The reel earned 2,022 interactions. Viewers reshared it 315 times, helping put both athletes’ performances in front of their own audiences."
           >
-            <div className="cw-q-timeline" aria-label="Reported production effort">
-              <div><strong>~2 hrs</strong><span>Research and clip organization</span></div>
-              <div><strong>~4 hrs</strong><span>Editing and production</span></div>
+            <div className="cw-q-timeline" role="group" aria-label="MEAC/SWAC Challenge reel engagement">
+              <div><strong>1,611</strong><span>Likes</span></div>
+              <div><strong>46</strong><span>Comments</span></div>
+              <div><strong>315</strong><span>Reshares</span></div>
+              <div><strong>50</strong><span>Saves</span></div>
             </div>
-            <p className="cw-q-note">Approximate production effort from my career notes.</p>
             <Link className="cw-q-link" to="/service/social-media-campaigns">Explore social media campaigns <span aria-hidden="true">↗</span></Link>
           </Experience>
         </Qualification>
