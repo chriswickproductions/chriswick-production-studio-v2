@@ -123,13 +123,13 @@ export default function Qualifications() {
               <figcaption>Durham Nativity School · Instagram views by audience</figcaption>
               <div className="cw-q-bar-row">
                 <div><span>Nonfollowers</span><strong>27,175</strong></div>
-                <div className="cw-q-track" aria-hidden="true"><span style={{ width: '49.9%' }} /></div>
+                <div className="cw-q-track" aria-hidden="true"><span style={{ width: '49.8%' }} /></div>
               </div>
               <div className="cw-q-bar-row">
                 <div><span>Followers</span><strong>27,350</strong></div>
-                <div className="cw-q-track" aria-hidden="true"><span className="cw-q-baseline" style={{ width: '50.1%' }} /></div>
+                <div className="cw-q-track" aria-hidden="true"><span className="cw-q-baseline" style={{ width: '50.2%' }} /></div>
               </div>
-              <p><strong>49.9%</strong> of 54,525 tracked views came from people who didn’t follow the school. These figures cover the school’s account across multiple posts.</p>
+              <p><strong>49.8%</strong> of 54,525 tracked views came from people who didn’t follow the school. These figures cover the school’s account across multiple posts.</p>
             </figure>
             <div className="cw-q-inline-links">
               <a href="https://www.durhamnativity.org/a-mothers-reflection" target="_blank" rel="noreferrer">Read the parent feature <span aria-hidden="true">↗</span></a>
