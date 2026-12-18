@@ -13,6 +13,7 @@ const sections = [
   { label: 'Photography Gallery | Destiny XVI', detail: 'Explore the photography collection', path: '/destiny-xvi/index.html', keywords: 'photography photos portraits gallery images destiny xvi' },
   { label: 'Selected Work', detail: 'View the portfolio', path: '/home#work', keywords: 'portfolio photos videos campaigns projects' },
   { label: 'Writing & Publications', detail: 'Published articles, impact reports and feature stories', path: '/about#writing', keywords: 'writing samples journalism editorial public policy impact reporting storytelling publications' },
+  { label: 'Qualifications & Impact', detail: 'Career experience, capabilities and measurable results', path: '/qualifications', keywords: 'qualifications skills career competencies impact crisis communication public relations instructional design website management analytics strategic writing community engagement' },
   { label: 'About Christopher', detail: 'Background and experience', path: '/about', keywords: 'about profile biography' },
   ...services.map(service => ({
     label: service.title,
@@ -125,6 +126,7 @@ export default function Shell() {
             )
           })}
           <button type="button" className="nav-link-button nav-service-link" aria-current={location.pathname === '/about' && location.hash === '#writing' ? 'location' : undefined} onClick={() => goTo('/about#writing')}>Writing &amp; Publications</button>
+          <button type="button" className="nav-link-button nav-service-link" aria-current={location.pathname === '/qualifications' ? 'page' : undefined} onClick={() => goTo('/qualifications')}>Qualifications &amp; Impact</button>
           <button type="button" className="nav-link-button nav-secondary-link" onClick={() => goTo('/about')}>About</button>
         </nav>
         <div className="topbar-actions">
