@@ -3,15 +3,15 @@ import { profile } from '../data/site.js'
 
 const campaignPosters = ['/assets/images/chriswick-about-poster-2.webp', '/assets/images/chriswick-about-poster.webp']
 const metrics = [
-  ['800K+', 'Cumulative video views in collegiate athletics'],
-  ['5,480%', 'Growth in monthly Instagram views in nonprofit education'],
-  ['134%', 'Instagram follower growth across two seasons'],
-  ['13', 'Active strategic partner relationships cultivated']
+  ['800K+', 'NCCU Football video views across platforms in three years'],
+  ['30', 'Pages in Durham Nativity’s anniversary report, up from seven'],
+  ['134%', 'NCCU Football Instagram follower growth over two seasons'],
+  ['13', 'Active partnerships from 20 community introductions']
 ]
 const values = [
-  ['STRATEGY', 'Understand the audience.'],
-  ['CREATIVITY', 'Influence perception.'],
-  ['IMPACT', 'Inspire action.']
+  ['AUDIENCE', 'Whose question needs answering?'],
+  ['FORMAT', 'What will show it most clearly?'],
+  ['OUTCOME', 'What will count as progress?']
 ]
 
 // Route-scoped styles reproduce the approved preview without altering shared navigation or other pages.
@@ -19,23 +19,23 @@ const publications = [
   {
     source: 'Impact Reporting · Durham Nativity School · 2025–2026',
     title: '25 Years of Serving With Purpose',
-    summary: 'I helped tell the story of the school’s first 25 years through the experiences of the students and community behind the numbers.',
+    summary: 'Christopher helped shape the 25th anniversary report for donors and community partners, pairing school results with accounts from families, alumni and staff.',
     label: 'View the 2025–2026 report',
     href: 'https://www.durhamnativity.org/annual-impact-report',
   },
   {
     source: 'Human Interest Storytelling · Durham Nativity School',
     title: 'A Mother’s Reflection',
-    summary: 'What does a school’s impact look like at home? For the school’s Untold Stories series, I told that story through one mother’s eyes.',
+    summary: 'For the Untold Stories series, Christopher traced a student’s growing independence through his mother’s observations at home. The feature gives prospective families a parent’s perspective on school life.',
     label: 'Read the feature',
     href: 'https://www.durhamnativity.org/a-mothers-reflection',
   },
   {
-    source: 'Public Policy Journalism · Duke University · Nicholas Institute for Environmental Policy Solutions',
+    source: '2018 · Policy reporting · Duke University · Nicholas Institute for Environmental Policy Solutions',
     title: 'Forum Helps Decision Makers Develop Opinions with Facts',
-    summary: 'For the institute’s 2018 annual report, I covered a conversation across political divides about how North Carolina should meet its future energy needs.',
-    label: 'Read the article (PDF, p. 30)',
-    href: 'https://nicholasinstitute.duke.edu/sites/default/files/Nicholas-Institute-Annual-Report-2018.pdf#page=30',
+    summary: 'In the 2018 annual report, Christopher explained how a public forum brought different political perspectives to North Carolina’s energy choices. His reporting made the policy debate accessible to readers outside the field.',
+    label: 'Read the article (PDF, printed p. 30)',
+    href: 'https://nicholasinstitute.duke.edu/sites/default/files/Nicholas-Institute-Annual-Report-2018.pdf#page=32',
   },
 ]
 
@@ -110,13 +110,13 @@ export default function About() {
             <img src={posterAvailable ? campaignPosters[posterIndex] : profile.portrait} alt={posterAvailable ? 'Christopher Gloetzel holding a camera, Chris Wick Creative Target Locked campaign poster' : 'Christopher of ChrisWick'} width={1024} height={1536} decoding="async" fetchPriority="high" onError={() => { if (posterAvailable) setPosterIndex(i => i + 1) }} />
           </figure>
           <div className="cw-about-copy">
-            <p className="cw-about-kicker">PERSONNEL FILE / CW-00</p>
-            <p className="cw-about-name">Christopher Gloetzel</p>
-            <p className="cw-about-role">Creative Director · Strategic Communications · Multimedia Producer</p>
-            <h1 id="cw-about-title">I don't just create content. <em>I create reasons to pay attention.</em></h1>
-            <p className="cw-about-lead">In a world where everyone is competing for attention, being seen is no longer enough. The real challenge is becoming memorable.</p>
-            <p className="cw-about-body">My approach to creative production begins with understanding people. What captures their attention? What influences their decisions? What makes them emotionally connect with a brand, believe in its mission or take the next step?</p>
-            <p className="cw-about-body">With an academic background in Public Relations and Educational Technology, combined with professional experience in strategic communications, integrated marketing and multimedia production, I operate at the intersection of human behavior, technology and visual storytelling.</p>
+            <p className="cw-about-kicker">EXECUTIVE BIOGRAPHY</p>
+            <p className="cw-about-name">ChrisWick Productions</p>
+            <p className="cw-about-role">Strategic communications · Creative direction · Educational technology</p>
+            <h1 id="cw-about-title">About <em>Christopher Gloetzel</em></h1>
+            <p className="cw-about-lead">A school’s impact report and a football highlight reel ask the same editorial question. Which detail will matter to the audience?</p>
+            <p className="cw-about-body">At Duke’s Nicholas Institute, Christopher reported on energy policy for a public audience. At North Carolina Central University, he directed football video operations and coached student producers. His graduate training in educational technology shaped how he taught the team to plan a shot, review an edit and explain a choice.</p>
+            <p className="cw-about-body">As Assistant Director of Development at Durham Nativity School, he connected parent stories with admissions and donor communications. Today he runs ChrisWick Productions, working directly with clients from the first interview through publication.</p>
             <div className="cw-about-actions">
               <a className="cw-about-button" href={`mailto:${profile.email}`}>Start a project <span aria-hidden="true">↗</span></a>
               <a className="cw-about-secondary" href="#results" onClick={event => { event.preventDefault(); document.getElementById('results')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }}>See the results <span aria-hidden="true">↓</span></a>
@@ -126,15 +126,15 @@ export default function About() {
         </section>
         <section className="cw-about-proof" id="results" aria-labelledby="cw-about-results-title">
           <p className="cw-about-kicker">01 / STRATEGY IN ACTION</p>
-          <h2 id="cw-about-results-title">Creative work. Measurable impact.</h2>
+          <h2 id="cw-about-results-title">Selected career results</h2>
           <div className="cw-about-stats">
             {metrics.map(([number, label]) => <div className="cw-about-stat" key={number}><strong>{number}</strong><span>{label}</span></div>)}
           </div>
-          <p className="cw-about-note">Historical career results from collegiate athletics and nonprofit education, as reported in my résumé. Results vary by project.</p>
+          <p className="cw-about-note">Reported results span separate projects and periods. <a href="/qualifications">Explore the case studies and calculations ↗</a></p>
         </section>
         <section className="cw-writing" id="writing" aria-labelledby="cw-writing-title">
           <p className="cw-about-kicker">02 / PUBLICATIONS</p>
-          <h2 id="cw-writing-title">Writing &amp; Publications</h2>
+          <h2 id="cw-writing-title">Editorial Writing &amp; Institutional Storytelling</h2>
           {publications.map(({ source, title, summary, label, href }) => (
             <article key={href}>
               <div>
@@ -149,10 +149,10 @@ export default function About() {
           ))}
         </section>
         <section className="cw-about-story" aria-labelledby="cw-about-approach-title">
-          <div><p className="cw-about-kicker">03 / THE APPROACH</p><h2 id="cw-about-approach-title">Make people feel, remember and act.</h2></div>
+          <div><p className="cw-about-kicker">03 / PROFESSIONAL PHILOSOPHY</p><h2 id="cw-about-approach-title">Who needs this story?</h2></div>
           <div>
-            <p className="cw-about-body">Throughout my career, I have helped organizations transform how they communicate, strengthen their brand identity and expand their digital presence. These results are rooted in more than creative ability. They come from understanding audiences, identifying opportunities, developing intentional messaging and executing with purpose.</p>
-            <p className="cw-about-body">Through ChrisWick Productions, I bring that same strategic approach to photography, cinematography, graphic design, social media marketing and creative consulting. Whether you are building a brand, documenting a meaningful moment, launching a campaign or looking to expand your audience, my objective is to create work that connects with people and supports what you are trying to accomplish.</p>
+            <p className="cw-about-body">I start by asking what someone needs to understand before they can make a decision. A parent choosing a school and a donor deciding whether to support it can read the same story and look for different things.</p>
+            <p className="cw-about-body">That changes how I work. Before I set up a camera, I want to know whose voice is missing and what detail will help the audience see the story for themselves.</p>
           </div>
         </section>
         <section className="cw-about-values" aria-label="Our principles">
@@ -161,12 +161,12 @@ export default function About() {
       </div>
       <section className="cw-about-cta" aria-labelledby="cw-about-cta-title">
         <p className="cw-about-kicker">04 / LET'S CREATE</p>
-        <h2 id="cw-about-cta-title">Let's create something worth remembering.</h2>
-        <p className="cw-about-body">Your vision. My strategy. Meaningful impact.</p>
-        <a className="cw-about-button" href={`mailto:${profile.email}`}>Let's build something <span aria-hidden="true">↗</span></a>
+        <h2 id="cw-about-cta-title">Work with Christopher</h2>
+        <p className="cw-about-body">For a communications role, a creative partnership or a production brief, get in touch directly.</p>
+        <a className="cw-about-button" href={`mailto:${profile.email}`}>Email Christopher <span aria-hidden="true">↗</span></a>
         <a className="cw-about-secondary" href={profile.booking} target="_blank" rel="noreferrer">Book a consultation ↗</a>
       </section>
-      <footer className="cw-about-footer"><span>CHRISWICK PRODUCTIONS</span><span>CREATIVE TARGET LOCKED</span></footer>
+      <footer className="cw-about-footer"><span>CHRISWICK PRODUCTIONS</span><span>RALEIGH / DURHAM, NC</span></footer>
     </main>
   )
 }

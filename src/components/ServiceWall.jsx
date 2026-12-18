@@ -15,8 +15,8 @@ export default function ServiceWall({ onSelect }) {
   return (
     <section className="vault-section" id="services">
       <div className="section-heading split-heading">
-        <div><span>SELECT CONTRACT TYPE</span><h2>The service armory.</h2></div>
-        <p>Five disciplines. One objective: make the final piece impossible to mistake for generic work.</p>
+        <div><span>STUDIO SERVICES</span><h2>Production services.</h2></div>
+        <p>Choose a service for a specific assignment or start with a consultation to plan a campaign across several channels.</p>
       </div>
       <div className="armory-wall" role="list">
         {services.map((service, index) => (

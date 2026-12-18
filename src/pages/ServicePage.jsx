@@ -91,16 +91,16 @@ const socialStyles = `
 `
 
 const socialMetrics = [
-  ['800K+', 'Cumulative content views · NCCU Football'],
-  ['5,480%', 'Monthly Instagram view growth · Durham Nativity School'],
-  ['134%', 'Instagram follower growth · NCCU Football'],
+  ['800K+', 'NCCU Football video views across platforms in three years'],
+  ['30.3K', 'Durham Nativity Instagram views in a 30-day snapshot'],
+  ['134%', 'NCCU Football Instagram follower growth over two seasons'],
   ['49.8%', 'Tracked views from nonfollowers · Durham Nativity School']
 ]
 const socialMethod = [
-  ['01 / DEFINE', 'Strategy & objectives', 'Connect campaign goals to brand visibility, recruitment, engagement or business priorities.'],
-  ['02 / UNDERSTAND', 'Audience intelligence', 'Use audience behavior and platform data to shape messaging and channel selection.'],
-  ['03 / CREATE', 'Creative direction', 'Build compelling narratives, visual identity and platform-specific multimedia.'],
-  ['04 / OPTIMIZE', 'Performance & growth', 'Apply AIDA, clear calls to action and analytics to refine content and measure outcomes.']
+    ['01 / DEFINE', 'Strategy & objectives', 'Choose the decision a campaign should support, such as attending an open house or following a team.'],
+    ['02 / UNDERSTAND', 'Audience intelligence', 'Compare comments and viewing patterns. A parent weighing school options needs different details from a returning supporter.'],
+    ['03 / CREATE', 'Creative direction', 'Pair a short edit for the feed with a caption that makes sense to someone seeing the organization for the first time.'],
+    ['04 / OPTIMIZE', 'Performance & growth', 'Review shares, saves and questions. Test a different opening or caption when the audience misses the point.']
 ]
 
 function SocialBar({ label, value, width, baseline = false }) {
@@ -115,7 +115,7 @@ const reports = [
   ['NCCU Football', [
     ['february', '493K views', 'February', 'NCCU Football recorded 493K Reels and post views in February, up 697% from January. Nonfollowers accounted for 68% of views.'],
     ['march', '205K views', 'March', 'In March, nonfollowers accounted for 73% of NCCU Football’s 205K Reels and post views. The account gained 58 followers from February.'],
-    ['football-july', '+437 followers', 'Jul 13 to Aug 11', 'NCCU Football recorded 309.7K views and gained 437 followers while sharing 42 pieces of content.'],
+    ['football-july', '+437 followers', 'Jul 13 to Aug 11', 'From July 13 to August 11, the dashboard recorded 309.7K views, 437 new followers and 42 pieces of content.'],
     ['football-3097', '309.7K views', '10.7K followers', 'The @nccufb dashboard shows 309.7K views over 30 days.'],
     ['football-3069', '306.9K views', '10.7K followers', 'Another snapshot covering 30 days shows 306.9K views for @nccufb.'],
     ['football-1621', '162.1K views', '10.7K followers', 'The @nccufb profile shows 162.1K views over 30 days and 10.7K followers.'],
@@ -138,8 +138,8 @@ function InstagramReports() {
   return (
     <section className="cw-insights" id="instagram" aria-labelledby="instagram-title">
       <p className="cw-social-kicker">Instagram / Campaign archive</p>
-      <h2 id="instagram-title">Inside the dashboards.</h2>
-      <p className="cw-social-body">Choose a report to see the original figures. Reporting periods may overlap.</p>
+      <h2 id="instagram-title">Instagram campaign reports</h2>
+      <p className="cw-social-body">Select a screenshot to inspect the figures. Some reporting windows overlap. Counts from different windows should be read separately.</p>
       <div className="cw-insight-grid">
         <div className="cw-insight-list">
           {reports.map(([group, items]) => <div role="group" aria-label={group} key={group}>
@@ -155,7 +155,7 @@ function InstagramReports() {
         </div>
         <figure ref={preview}>
           <button className="cw-expand" onClick={() => dialog.current.showModal()} aria-haspopup="dialog">
-            <img src={src} alt={active[3]} loading="lazy" decoding="async" />
+            <img src={src} alt={"Instagram report · " + active[1] + " · " + active[2]} loading="lazy" decoding="async" />
             <span>Enlarge screenshot ↗</span>
           </button>
           <figcaption className="cw-social-body" aria-live="polite">{active[3]}</figcaption>
@@ -163,7 +163,7 @@ function InstagramReports() {
       </div>
       <dialog ref={dialog} aria-label="Instagram screenshot" onClick={e => {if(e.target === e.currentTarget) dialog.current.close()}}>
         <button onClick={() => dialog.current.close()}>Close ×</button>
-        <img src={src} alt={active[3]} loading="lazy" />
+        <img src={src} alt={"Instagram report · " + active[1] + " · " + active[2]} loading="lazy" />
       </dialog>
     </section>
   )
@@ -181,9 +181,9 @@ function SocialCampaigns({ service }) {
         </figure>
         <div>
           <p className="cw-social-kicker">CW-03 / SOCIAL MEDIA CAMPAIGNS</p>
-          <h1 id="cw-social-title">Attention is earned. <em>Impact is engineered.</em></h1>
-          <p className="cw-social-lead">Strategic communications, creative direction and digital audience growth.</p>
-          <p className="cw-social-body">I connect public relations, audience intelligence and multimedia storytelling to build campaigns that expand visibility, strengthen brands and support organizational goals.</p>
+          <h1 id="cw-social-title">Digital Strategy <em>&amp; Audience Engagement</em></h1>
+          <p className="cw-social-lead">How an audience responds can change the next edit.</p>
+          <p className="cw-social-body">Christopher Gloetzel uses comments, viewing patterns and follower growth to decide which stories to revisit and when a campaign needs a different approach.</p>
           <div className="cw-social-actions"><a className="cw-social-button" href="#cw-social-results">Explore the results <span aria-hidden="true">↓</span></a><a className="cw-social-link" href="#instagram">View Instagram reports ↓</a><a className="cw-social-link" href={contact}>Discuss an opportunity <span aria-hidden="true">↗</span></a></div>
         </div>
       </section>
@@ -192,28 +192,28 @@ function SocialCampaigns({ service }) {
     <div className="cw-social-wrap">
       <section id="cw-social-results" className="cw-social-proof" aria-labelledby="cw-social-results-title">
         <p className="cw-social-kicker">01 / PERFORMANCE SNAPSHOT</p>
-        <h2 id="cw-social-results-title">Creative strategy. Measurable growth.</h2>
+        <h2 id="cw-social-results-title">Campaign performance</h2>
         <div className="cw-social-stats">{socialMetrics.map(([value,label])=><div className="cw-social-stat" key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>
-        <p className="cw-social-note">Historical results reported in my résumé and campaign analytics; measurement periods differ by organization.</p>
+        <p className="cw-social-note">These figures describe team results over different periods. Instagram views include repeat viewing. Follower growth measures the change in account size.</p>
       </section>
       <section className="cw-social-cases" aria-labelledby="cw-social-case-title">
         <p className="cw-social-kicker">02 / SELECTED CASE STUDIES</p>
-        <h2 id="cw-social-case-title">From strategy to results.</h2>
+        <h2 id="cw-social-case-title">Two audiences, two decisions</h2>
         <article className="cw-social-case">
           <div className="cw-social-case-copy">
             <p className="cw-social-kicker">EDUCATION & NONPROFIT / 2024–2026</p>
             <h3>Durham Nativity School</h3>
             <img className="cw-social-case-image" src="/assets/images/dns-parent-feature.png" alt="Durham Nativity School parent feature campaign artwork" loading="lazy" decoding="async" />
-            <dl><dt>Objective</dt><dd>Expand institutional visibility and reach prospective families, donors and community partners.</dd><dt>Strategy</dt><dd>Audience-focused messaging, student and community storytelling, visual campaigns and performance-led content refinement.</dd></dl>
+            <dl><dt>Objective</dt><dd>Give prospective families a closer look at daily life and show donors the work their support makes possible.</dd><dt>Strategy</dt><dd>Christopher paired parent interviews with school photography and event coverage. He reviewed Instagram activity to see how often people outside the existing following viewed the work.</dd></dl>
           </div>
           <div className="cw-social-data">
-            <strong className="cw-social-result">55.8×</strong><p className="cw-social-body">Monthly Instagram views relative to the 2024 baseline</p>
-            <SocialBar label="2024 baseline" value="~500" width={500/27900*100} baseline />
-            <SocialBar label="November 2026 Instagram views" value="27,900" width={100} />
+            <strong className="cw-social-result">30.3K</strong><p className="cw-social-body">Instagram views in a 30-day window · 814 followers at capture</p>
+            <SocialBar label="30 days · 789 followers at capture" value="23.4K" width={23400/30300*100} baseline />
+            <SocialBar label="30 days · 814 followers at capture" value="30.3K" width={100} />
             <p className="cw-social-kicker">AUDIENCE DISCOVERY / 54,525 TRACKED VIEWS</p>
             <div className="cw-social-audience" aria-hidden="true"><span /></div>
             <div className="cw-social-legend"><span><i />49.8% nonfollowers</span><span><i className="is-follower" />50.2% followers</span></div>
-            <p className="cw-social-note">27,175 nonfollower views and 27,350 follower views; distinct from the monthly comparison above.</p>
+            <p className="cw-social-note">A separate Instagram breakdown recorded 27,175 views from nonfollowers and 27,350 from followers across multiple posts.</p>
           </div>
         </article>
         <article className="cw-social-case">
@@ -222,27 +222,27 @@ function SocialCampaigns({ service }) {
             <h3>North Carolina Central University Football</h3>
             <a className="cw-social-link" href="?campaign=football#instagram">View NCCU Football reports ↓</a>
             <img className="cw-social-case-image" src="/assets/images/athlete-social.png" alt="NCCU athlete social media campaign creative" loading="lazy" decoding="async" />
-            <dl><dt>Objective</dt><dd>Build a distinctive digital identity and grow the football program’s audience.</dd><dt>Strategy</dt><dd>Led creative team execution, developed a consistent brand storytelling and content strategy, and established a repeatable approach designed to continue beyond my tenure.</dd></dl>
+            <dl><dt>Objective</dt><dd>Give fans a reason to follow the team between games.</dd><dt>Strategy</dt><dd>Christopher directed a team producing practice footage, player profiles and game graphics. When a film reference confused fans, he added context and paired the players’ highlights. <a href="/qualifications#social-strategy">Read the MEAC/SWAC case study ↗</a></dd></dl>
           </div>
           <div className="cw-social-data">
-            <strong className="cw-social-result">800K+</strong><p className="cw-social-body">Cumulative content views over three years</p>
+            <strong className="cw-social-result">800K+</strong><p className="cw-social-body">Team video views across platforms over three years</p>
             <SocialBar label="Instagram follower baseline" value="2,776" width={2776/6500*100} baseline />
             <SocialBar label="After two seasons" value="6,500" width={100} />
             <p className="cw-social-kicker">134% FOLLOWER GROWTH</p>
-            <div style={{marginTop:28,paddingTop:22,borderTop:"1px solid rgba(170,200,210,.14)"}}><p className="cw-social-kicker">POST-TENURE / STRATEGIC CONTINUITY</p><strong className="cw-social-result">11.1K</strong><p className="cw-social-body">Reported current views as of December 2026.</p><p className="cw-social-body">The creative team continued executing the strategic framework established during my tenure, demonstrating the value of building a sustainable content operation rather than relying on one individual.</p><p className="cw-social-note">Post-tenure performance reported by Christopher; view measurement period unspecified. Subsequent results reflect the ongoing work of the team and are not directly comparable with historical follower counts.</p></div>
+            <p className="cw-social-note">The two-season comparison tracks the account’s audience. The individual posts below illustrate how the team covered practices and game days.</p>
           </div>
         </article>
       </section>
       <InstagramReports />
       <section className="cw-social-method" aria-labelledby="cw-social-method-title">
-        <div><p className="cw-social-kicker">03 / HOW I WORK</p><h2 id="cw-social-method-title">Think strategically. Execute creatively.</h2><p className="cw-social-body">A repeatable approach informed by public relations, educational technology and audience behavior.</p></div>
+        <div><p className="cw-social-kicker">03 / CAMPAIGN PLANNING</p><h2 id="cw-social-method-title">From brief to next edit</h2><p className="cw-social-body">The studio sets a goal before production and uses the response to guide the next release.</p></div>
         <div className="cw-social-steps">{socialMethod.map(([label,title,copy])=><div key={label}><p className="cw-social-kicker">{label}</p><h3>{title}</h3><p className="cw-social-body">{copy}</p></div>)}</div>
       </section>
     </div>
     <section className="cw-social-cta" aria-labelledby="cw-social-cta-title">
-      <p className="cw-social-kicker">04 / LET'S CONNECT</p>
-      <h2 id="cw-social-cta-title">Build the next chapter of your brand.</h2>
-      <p className="cw-social-body">Available for campaign strategy, creative partnerships and communications leadership opportunities.</p>
+      <p className="cw-social-kicker">04 / CONTACT</p>
+      <h2 id="cw-social-cta-title">Plan a campaign</h2>
+      <p className="cw-social-body">Tell Christopher who you need to reach, what they need to know and when the campaign begins.</p>
       <div className="cw-social-actions"><a className="cw-social-button" href={profile.booking} target="_blank" rel="noreferrer">Book a consultation <span aria-hidden="true">↗</span></a><a className="cw-social-link" href={contact + '?subject=Communications%20leadership%20opportunity'}>Discuss a leadership role <span aria-hidden="true">↗</span></a></div>
     </section>
   </div>
@@ -257,16 +257,18 @@ export default function ServicePage() {
   return (
     <main className="service-page" style={{ '--page-accent': service.accent }}>
       {service.slug === 'photography' ? <PhotographyGallery booking={profile.booking} /> : service.slug === 'graphic-design' ? <GraphicDesignWork booking={profile.booking} /> : service.slug === 'social-media-campaigns' ? <SocialCampaigns service={service} /> : service.slug === 'videography' ? <CinematicFilmExhibition booking={profile.booking} /> : <section className="service-hero">
-        <div className="service-image"><img src={service.hero} alt={`${service.title} work`} /></div>
+        <div className="service-image"><img src={service.hero} alt="Christopher Gloetzel, creative director of ChrisWick Productions" /></div>
         <div className="service-copy">
-          <span>{service.code} // SERVICE DOSSIER</span>
+          <span>{service.code} // CREATIVE STRATEGY</span>
           <h1>{service.title}</h1>
           <p>{service.copy}</p>
-          <div className="service-hero-actions"><a href={profile.booking} target="_blank" rel="noreferrer" className="primary-button">Book {service.title}</a><button className="secondary-button button-reset" onClick={() => transitionTo('/home', 'RETURNING TO ARMORY')}>Back to armory</button></div>
+          <div className="service-hero-actions"><a href={profile.booking} target="_blank" rel="noreferrer" className="primary-button">Book a consultation</a><button className="secondary-button button-reset" onClick={() => transitionTo('/home', 'STUDIO SERVICES')}>Back to services</button></div>
         </div>
       </section>}
-      <section className="deliverables" id={service.slug === 'videography' ? 'videography-services' : undefined}><div className="section-heading"><span>SCOPE</span><h2>What this contract can include.</h2></div><div className="deliverable-grid">{service.deliverables.map((item, i) => <div key={item}><small>0{i + 1}</small><strong>{item}</strong></div>)}</div></section>
-      {!['photography', 'graphic-design'].includes(service.slug) && <section className="work-section" id="related-work"><div className="section-heading"><span>RELATED WORK</span><h2>{service.title} portfolio.</h2></div><PortfolioGrid filter={service.slug} /></section>}
+      <section className="deliverables" id={service.slug === 'videography' ? 'videography-services' : undefined}><div className="section-heading"><span>DELIVERABLES</span><h2>Project scope</h2></div>
+        {service.slug !== 'consultation' && <p className="service-scope-copy">{service.copy}</p>}
+        <div className="deliverable-grid">{service.deliverables.map((item, i) => <div key={item}><small>0{i + 1}</small><strong>{item}</strong></div>)}</div></section>
+      {['videography', 'social-media-campaigns'].includes(service.slug) && <section className="work-section" id="related-work"><div className="section-heading"><span>RELATED WORK</span><h2>{service.title} portfolio.</h2></div><PortfolioGrid filter={service.slug} /></section>}
       <section className="service-switcher cw-service-previews" aria-label="Explore other services">
         <span>Explore other services</span>
         <div>{services.filter(item => item.slug !== service.slug).map(item => (
@@ -276,7 +278,7 @@ export default function ServicePage() {
           </button>
         ))}</div>
       </section>
-      <section className="booking-band"><div><span>PROJECT INQUIRY</span><h2>Put this service to work.</h2><p>Booking stays one click away on every service page.</p></div><a href={profile.booking} target="_blank" rel="noreferrer" className="primary-button">Schedule on Cal.com</a></section>
+      <section className="booking-band"><div><span>PROJECT INQUIRY</span><h2>Discuss a project</h2><p>Share the audience, deadline and intended use so the studio can recommend a scope.</p></div><a href={profile.booking} target="_blank" rel="noreferrer" className="primary-button">Schedule a conversation</a></section>
     </main>
   )
 }

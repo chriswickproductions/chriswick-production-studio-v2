@@ -17,7 +17,7 @@ export default function PhotographyHero({ items, booking }) {
     <div className="cw-ph-environment" aria-hidden="true"/>
     <div className="cw-ph-copy">
       <p className="cw-ph-kicker"><span>CW-01</span> / PHOTOGRAPHY</p>
-      <h1 id="cw-ph-title"><span>Professional photography that</span><em>captures impact</em></h1>
+      <h1 id="cw-ph-title"><span>Photography &amp; </span><em>Visual Identity</em></h1>
       <p className="cw-ph-categories">PORTRAITS <i>/</i> EDITORIAL <i>/</i> SPORTS <i>/</i> PRODUCT</p>
     </div>
     <div className="cw-ph-panels" aria-hidden="true">

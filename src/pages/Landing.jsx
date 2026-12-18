@@ -25,29 +25,29 @@ const enter = () => {
 
   return (
     <main className="landing-screen">
-      <TransitionOverlay active={transitioning} label="CONTRACT ACCEPTED" />
+      <TransitionOverlay active={transitioning} label="OPENING PORTFOLIO" />
       <div className="terminal-grid" aria-hidden="true" />
       <div className="scan-beam" aria-hidden="true" />
       <section className="landing-contract">
         <div className="contract-header">
-          <div className="contract-status"><span className="status-light" /> PRIVATE CREATIVE NETWORK</div>
-          <span className="terminal-clock">SECURE NODE // CW-NC</span>
+          <div className="contract-status"><span className="status-light" /> CHRISWICK PRODUCTIONS</div>
+          <span className="terminal-clock">RALEIGH / DURHAM, NC</span>
         </div>
         <div className="landing-3d"><ReticleScene /></div>
         <div className="contract-copy">
-          <small>CONTRACT ID // CW-2026-001</small>
+          <small>EXECUTIVE PORTFOLIO / CREATIVE STUDIO</small>
           <h1>CHRIS<span>WICK</span></h1>
-          <p>Visual production and strategy for organizations, athletes, brands, and people with something worth making impossible to ignore.</p>
+          <p>Christopher Gloetzel leads communications and creative production for schools, teams and businesses. Explore the strategy behind the work or plan a project with ChrisWick Productions.</p>
           <div className="contract-actions">
-            <button onClick={enter} className="for-hire">FOR HIRE <span>↗</span></button>
-            <span className="sound-note">AUDIO ENABLED ON INTERACTION</span>
+            <button onClick={enter} className="for-hire">ENTER PORTFOLIO <span>↗</span></button>
+            <span className="sound-note">PLAYS A SHORT SOUND</span>
           </div>
         </div>
         <div className="terminal-readout">
           {terminalLines.map(([key, value]) => <div key={key}><span>{key}</span><strong>{value}</strong></div>)}
-          <div><span>OPERATOR</span><strong>{profile.brand.toUpperCase()}</strong></div>
+          <div><span>STUDIO</span><strong>{profile.brand.toUpperCase()}</strong></div>
         </div>
-        <div className="contract-footer"><span>VISUAL INTELLIGENCE // STORY SYSTEMS</span><span>AUTHORIZATION REQUIRED</span></div>
+        <div className="contract-footer"><span>STRATEGIC COMMUNICATIONS</span><span>CREATIVE DIRECTION</span></div>
       </section>
     </main>
   )

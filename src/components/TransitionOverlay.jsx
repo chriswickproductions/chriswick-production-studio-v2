@@ -1,4 +1,4 @@
-export default function TransitionOverlay({ active, label = 'AUTHORIZING' }) {
+export default function TransitionOverlay({ active, label = 'LOADING' }) {
   return (
     <div className={`transition-overlay ${active ? 'is-active' : ''}`} aria-hidden="true">
       <div className="transition-copy">{label}<span> // CHRISWICK</span></div>
