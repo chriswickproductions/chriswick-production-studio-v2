@@ -4,7 +4,7 @@ import '../styles/qualifications.css'
 
 const disciplines = [
   ['social-strategy', 'Social media strategy & crisis communication'],
-  ['multimedia', 'Multimedia production'],
+  ['multimedia', 'Multimedia production & brand development'],
   ['community', 'Community engagement'],
   ['writing', 'Strategic writing'],
   ['analytics', 'Audience analytics'],
@@ -18,12 +18,13 @@ const evidence = [
   { value: '13', label: 'Strategic partner relationships', detail: 'Historical career figure · active relationships cultivated' },
 ]
 
-function Qualification({ id, title, context, children }) {
+function Qualification({ id, title, context, visual, children }) {
   return (
     <section className="cw-q-case" id={id} aria-labelledby={id + '-title'}>
       <div className="cw-q-case-heading">
         <p className="cw-q-context">{context}</p>
         <h2 id={id + '-title'}>{title}</h2>
+        {visual}
       </div>
       <div className="cw-q-case-body">{children}</div>
     </section>
@@ -96,12 +97,45 @@ export default function Qualifications() {
           </Experience>
         </Qualification>
 
-        <Qualification id="multimedia" title="Multimedia production" context="Athletics · nonprofit education · independent production">
+        <Qualification
+          id="multimedia"
+          title="Multimedia production & brand development"
+          context="Durham Nativity School · Nonprofit education"
+          visual={
+            <figure style={{ margin: '24px 0 0' }}>
+              <a href="https://www.durhamnativity.org/a-mothers-reflection" target="_blank" rel="noreferrer" style={{ display: 'block' }}>
+                <img src="/assets/images/dns-parent-feature.png" alt="Read A Mother’s Reflection, a Durham Nativity School parent feature" loading="lazy" decoding="async" style={{ display: 'block', width: '100%', maxHeight: '440px', objectFit: 'contain', objectPosition: 'left center' }} />
+              </a>
+              <figcaption className="cw-q-note">A Mother’s Reflection · Durham Nativity School</figcaption>
+            </figure>
+          }
+        >
           <Experience
-            challenge="Organizations need content that does more than fill a publishing calendar. In each role, I had to communicate a distinct message while protecting the integrity of the brand."
-            approach="I start with the audience and communication objective, then choose the right visual medium, establish the narrative, capture material and edit with intention. Photography, video, graphics and written messaging serve a common purpose. I prioritize quality over volume when another piece of content would not add meaning or advance the objective."
-            evidence="The same production philosophy supported collegiate athletics content, nonprofit impact storytelling and recruitment materials, and independent creative work. The NCCU Football content operation recorded more than 800,000 cumulative views over three years; this is a content reach measure, not an individual audience count."
+            challenge="How do you show a prospective parent what it feels like to have a son at Durham Nativity School? I wanted families, donors and community partners to recognize the same school in a social post, on our website and in the stories I shared at community events."
+            approach={<>
+              I set a standard for what deserved to go out under the school’s name. Before publishing, I asked what someone would learn about our young men. That question guided which photographs I chose, where I cut a video and what context I added in the caption.
+              <p>In <em>A Mother’s Reflection</em>, a mother described her son sitting down to do his homework without a reminder. That small change at home gave families a way to picture what developing independence meant. I paired her account with photography and a layout that kept her voice at the center of the story.</p>
+              For our 25th anniversary impact report, I applied the same principle at a larger scale. I paired the school’s results with the experiences of students and families so supporters could see what their investment meant over time.
+            </>}
+            evidence="The parent feature and anniversary report gave the school a consistent way to tell its story, from one family’s experience to 25 years of service. I also used Instagram Insights to see how far our content traveled beyond our existing audience."
           >
+            <figure className="cw-q-comparison">
+              <figcaption>Durham Nativity School · Instagram views by audience</figcaption>
+              <div className="cw-q-bar-row">
+                <div><span>Nonfollowers</span><strong>27,175</strong></div>
+                <div className="cw-q-track" aria-hidden="true"><span style={{ width: '49.8%' }} /></div>
+              </div>
+              <div className="cw-q-bar-row">
+                <div><span>Followers</span><strong>27,350</strong></div>
+                <div className="cw-q-track" aria-hidden="true"><span className="cw-q-baseline" style={{ width: '50.2%' }} /></div>
+              </div>
+              <p><strong>49.8%</strong> of 54,525 tracked views came from people who didn’t follow the school. These figures cover the school’s account across multiple posts.</p>
+            </figure>
+            <div className="cw-q-inline-links">
+              <a href="https://www.durhamnativity.org/a-mothers-reflection" target="_blank" rel="noreferrer">Read the parent feature <span aria-hidden="true">↗</span></a>
+              <a href="https://www.durhamnativity.org/annual-impact-report" target="_blank" rel="noreferrer">View the impact report <span aria-hidden="true">↗</span></a>
+              <Link to="/service/social-media-campaigns#instagram">See Instagram reports <span aria-hidden="true">↗</span></Link>
+            </div>
             <div className="cw-q-inline-links">
               <Link to="/service/photography">Photography <span aria-hidden="true">↗</span></Link>
               <Link to="/service/videography">Videography <span aria-hidden="true">↗</span></Link>

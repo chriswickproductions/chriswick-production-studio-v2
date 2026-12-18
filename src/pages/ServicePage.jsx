@@ -75,7 +75,7 @@ const socialStyles = `
 .cw-social-track span{display:block;height:100%;background:#83dbe4;border-radius:8px}
 .cw-social-track.is-baseline span{background:#8298a7}
 .cw-social-audience{display:flex;height:12px;overflow:hidden;border-radius:8px;margin:18px 0 10px;background:#8298a7}
-.cw-social-audience span{background:#83dbe4;width:49.9%}
+.cw-social-audience span{background:#83dbe4;width:49.8%}
 .cw-social-legend{display:flex;flex-wrap:wrap;gap:12px 24px;color:#c1c9d1;font-size:12px}
 .cw-social-legend i{display:inline-block;width:9px;height:9px;background:#83dbe4;margin-right:6px;border-radius:2px}
 .cw-social-legend i.is-follower{background:#8298a7}
@@ -94,7 +94,7 @@ const socialMetrics = [
   ['800K+', 'Cumulative content views · NCCU Football'],
   ['5,480%', 'Monthly Instagram view growth · Durham Nativity School'],
   ['134%', 'Instagram follower growth · NCCU Football'],
-  ['49.9%', 'Tracked views from nonfollowers · Durham Nativity School']
+  ['49.8%', 'Tracked views from nonfollowers · Durham Nativity School']
 ]
 const socialMethod = [
   ['01 / DEFINE', 'Strategy & objectives', 'Connect campaign goals to brand visibility, recruitment, engagement or business priorities.'],
@@ -212,7 +212,7 @@ function SocialCampaigns({ service }) {
             <SocialBar label="November 2026 Instagram views" value="27,900" width={100} />
             <p className="cw-social-kicker">AUDIENCE DISCOVERY / 54,525 TRACKED VIEWS</p>
             <div className="cw-social-audience" aria-hidden="true"><span /></div>
-            <div className="cw-social-legend"><span><i />49.9% nonfollowers</span><span><i className="is-follower" />50.1% followers</span></div>
+            <div className="cw-social-legend"><span><i />49.8% nonfollowers</span><span><i className="is-follower" />50.2% followers</span></div>
             <p className="cw-social-note">27,175 nonfollower views and 27,350 follower views; distinct from the monthly comparison above.</p>
           </div>
         </article>
