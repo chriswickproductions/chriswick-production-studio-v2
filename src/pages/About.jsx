@@ -152,7 +152,7 @@ export default function About() {
           <div><p className="cw-about-kicker">03 / THE APPROACH</p><h2 id="cw-about-approach-title">Make people feel, remember and act.</h2></div>
           <div>
             <p className="cw-about-body">Throughout my career, I have helped organizations transform how they communicate, strengthen their brand identity and expand their digital presence. These results are rooted in more than creative ability. They come from understanding audiences, identifying opportunities, developing intentional messaging and executing with purpose.</p>
-            <p className="cw-about-body">Through ChrisWick Productions, I bring that same strategic approach to photography, cinematography, graphic design, social media marketing and creative consulting. Whether you are building a brand, documenting a meaningful moment, launching a campaign or looking to expand your audience, my objective is to create work that connects with people and supports what you are trying to accomplish.</p>
+            <p className="cw-about-body">Through ChrisWick Productions, I bring that same strategic approach to photography, videography, social media campaigns, graphic design and consultation. Whether you are building a brand, documenting a meaningful moment, launching a campaign or looking to expand your audience, my objective is to create work that connects with people and supports what you are trying to accomplish.</p>
           </div>
         </section>
         <section className="cw-about-values" aria-label="Our principles">
