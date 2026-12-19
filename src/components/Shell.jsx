@@ -9,11 +9,11 @@ const primaryServicePaths = new Set(primaryServices.map(service => `/service/${s
 
 const sections = [
   { label: 'Home', detail: 'Start here', path: '/home', keywords: 'main landing' },
-  { label: 'Services', detail: 'Browse all services', path: '/home#services', keywords: 'disciplines armory' },
+  { label: 'Services', detail: 'Browse all services', path: '/home#services', keywords: 'studio production' },
   { label: 'Photography Gallery | Destiny XVI', detail: 'Explore the photography collection', path: '/destiny-xvi/index.html', keywords: 'photography photos portraits gallery images destiny xvi' },
   { label: 'Selected Work', detail: 'View the portfolio', path: '/home#work', keywords: 'portfolio photos videos campaigns projects' },
   { label: 'Writing & Publications', detail: 'Published articles, impact reports and feature stories', path: '/about#writing', keywords: 'writing samples journalism editorial public policy impact reporting storytelling publications' },
-  { label: 'Qualifications & Impact', detail: 'Career experience, capabilities and measurable results', path: '/qualifications', keywords: 'qualifications skills career competencies impact crisis communication public relations instructional design website management analytics strategic writing community engagement' },
+  { label: 'Expertise & Impact', detail: 'Career experience, capabilities and measurable results', path: '/qualifications', keywords: 'qualifications expertise advancement leadership automation skills career competencies impact crisis communication public relations instructional design website management analytics strategic writing community engagement' },
   { label: 'About Christopher', detail: 'Background and experience', path: '/about', keywords: 'about profile biography' },
   ...services.map(service => ({
     label: service.title,
@@ -27,7 +27,7 @@ export default function Shell() {
   const navigate = useNavigate()
   const location = useLocation()
   const [transitioning, setTransitioning] = useState(false)
-  const [label, setLabel] = useState('ACCESSING')
+  const [label, setLabel] = useState('LOADING')
   const [menuOpen, setMenuOpen] = useState(false)
   const [search, setSearch] = useState('')
   const menuRef = useRef(null)
@@ -61,7 +61,7 @@ export default function Shell() {
     }
   }, [menuOpen])
 
-  const transitionTo = (path, nextLabel = 'ACCESSING') => {
+  const transitionTo = (path, nextLabel = 'LOADING') => {
     setMenuOpen(false)
     if (location.pathname === path) {
       window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -94,7 +94,7 @@ export default function Shell() {
       }
       return
     }
-    transitionTo(path, 'OPENING CONTENT')
+    transitionTo(path, 'LOADING')
   }
 
   const query = search.trim().toLowerCase()
@@ -126,7 +126,7 @@ export default function Shell() {
             )
           })}
           <button type="button" className="nav-link-button nav-service-link" aria-current={location.pathname === '/about' && location.hash === '#writing' ? 'location' : undefined} onClick={() => goTo('/about#writing')}>Writing &amp; Publications</button>
-          <button type="button" className="nav-link-button nav-service-link" aria-current={location.pathname === '/qualifications' ? 'page' : undefined} onClick={() => goTo('/qualifications')}>Qualifications &amp; Impact</button>
+          <button type="button" className="nav-link-button nav-service-link" aria-current={location.pathname === '/qualifications' ? 'page' : undefined} onClick={() => goTo('/qualifications')}>Expertise &amp; Impact</button>
           <button type="button" className="nav-link-button nav-secondary-link" onClick={() => goTo('/about')}>About</button>
         </nav>
         <div className="topbar-actions">

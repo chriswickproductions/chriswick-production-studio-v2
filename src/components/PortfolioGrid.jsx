@@ -8,7 +8,7 @@ export default function PortfolioGrid({ filter }) {
       {items.map((item, index) => (
         <article className="project-card" key={item.id} style={{ '--project-index': index }}>
           <div className="project-image-wrap"><img src={item.image} alt={item.title} loading="lazy" /></div>
-          <div className="project-meta"><span>{item.metric}</span><h3>{item.title}</h3><small>CASE FILE // {String(item.id).padStart(2, '0')}</small></div>
+          <div className="project-meta"><span>{item.metric}</span><h3>{item.title}</h3><small>PROJECT / {String(item.id).padStart(2, '0')}</small></div>
         </article>
       ))}
     </div>

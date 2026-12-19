@@ -8,3 +8,5 @@
   .cw-service-previews img { transition: transform .35s ease; }
   .cw-service-previews button:is(:hover,:focus-visible) img { transform: scale(1.045); }
 }
+
+.service-scope-copy {max-width:68ch;line-height:1.65;margin:0 0 1.5rem;color:var(--muted,#c1c9d1)}

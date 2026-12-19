@@ -3,19 +3,20 @@ import { profile } from '../data/site.js'
 import '../styles/qualifications.css'
 
 const disciplines = [
-  ['social-strategy', 'Social media strategy & crisis communication'],
-  ['multimedia', 'Multimedia production & brand development'],
-  ['community', 'Community engagement'],
+  ['social-strategy', 'Social strategy and reputation management'],
+  ['multimedia', 'Brand development and multimedia production'],
+  ['community', 'Institutional advancement and partnerships'],
   ['writing', 'Strategic writing'],
   ['analytics', 'Audience analytics'],
-  ['instructional-design', 'Instructional design'],
-  ['web-management', 'Website management'],
+  ['instructional-design', 'Instructional design and team leadership'],
+  ['web-management', 'Digital publishing and admissions'],
+  ['learning-lab', 'Educational technology and AI experiments'],
 ]
 
 const evidence = [
-  { value: '800K+', label: 'Cumulative content views', detail: 'NCCU Football · three years' },
+  { value: '800K+', label: 'Video views across platforms', detail: 'NCCU Football · three years' },
   { value: '134%', label: 'Instagram follower growth', detail: 'NCCU Football · 2,776 to 6,500' },
-  { value: '13', label: 'Strategic partner relationships', detail: 'Historical career figure · active relationships cultivated' },
+  { value: '13', label: 'Strategic partner relationships', detail: 'Durham Nativity · 20 introductions' },
 ]
 
 function Qualification({ id, title, context, visual, children }) {
@@ -35,9 +36,9 @@ function Experience({ challenge, approach, evidence, children }) {
   return (
     <>
       <dl className="cw-q-experience">
-        <div><dt>Professional context</dt><dd>{challenge}</dd></div>
-        <div><dt>How I applied the qualification</dt><dd>{approach}</dd></div>
-        <div><dt>Evidence of impact</dt><dd>{evidence}</dd></div>
+        <div><dt>Challenge</dt><dd>{challenge}</dd></div>
+        <div><dt>Strategy and execution</dt><dd>{approach}</dd></div>
+        <div><dt>Results</dt><dd>{evidence}</dd></div>
       </dl>
       {children}
     </>
@@ -51,14 +52,14 @@ export default function Qualifications() {
         <header className="cw-q-hero">
           <div>
             <p className="cw-q-context">Christopher Gloetzel · Career portfolio</p>
-            <h1 id="cw-q-title">Qualifications <em>&amp; impact.</em></h1>
-            <p className="cw-q-lead">My work bridges public relations, creative production, education and technology. This is how I have applied those disciplines to real professional challenges.</p>
+            <h1 id="cw-q-title">Professional Expertise <em>&amp; Impact</em></h1>
+            <p className="cw-q-lead">Christopher Gloetzel works across strategic communications, creative production, institutional advancement and educational technology. These cases trace the decisions behind a campaign, a school publication and a team’s professional development.</p>
           </div>
           <aside className="cw-q-education" aria-label="Academic qualifications">
             <h2>Academic foundation</h2>
-            <div><strong>B.A. Public Relations</strong><span>North Carolina Central University</span></div>
-            <div><strong>M.Ed. Educational Technology</strong><span>Focus in instructional design · NCCU, 2022</span></div>
-            <Link to="/about" className="cw-q-link">About my background <span aria-hidden="true">↗</span></Link>
+            <div><strong>B.A. in Mass Communication</strong><span>Public relations · North Carolina Central University, 2017</span></div>
+            <div><strong>Master’s in Educational Technology</strong><span>Focus in instructional design · NCCU, 2022</span></div>
+            <Link to="/about" className="cw-q-link">About Christopher <span aria-hidden="true">↗</span></Link>
           </aside>
         </header>
 
@@ -73,7 +74,7 @@ export default function Qualifications() {
               </div>
             ))}
           </div>
-          <p className="cw-q-note">Historical figures reported in my portfolio and career materials. Views measure content consumption, follower growth measures account audience change, and partner relationships measure external engagement. These are different measures, not interchangeable outcomes.</p>
+          <p className="cw-q-note">Figures reflect Christopher’s project records and team results. Each case identifies the audience, the period where available and what the figures measure.</p>
         </section>
 
         <nav className="cw-q-index" aria-label="Qualifications on this page">
@@ -81,11 +82,11 @@ export default function Qualifications() {
           <ul>{disciplines.map(([id, name]) => <li key={id}><a href={'#' + id}>{name}<span aria-hidden="true">↓</span></a></li>)}</ul>
         </nav>
 
-        <Qualification id="social-strategy" title="Social media strategy & crisis communication" context="NCCU Football · MEAC/SWAC Challenge">
+        <Qualification id="social-strategy" title="Audience Intelligence, Reputation Management & Creative Strategy" context="NCCU Football · MEAC/SWAC Challenge · Director of Video Operations">
           <Experience
-            challenge={<>A photo of NCCU quarterback Walker and linebacker U’Ren at the MEAC/SWAC Challenge referenced the movie <em>Step Brothers</em>. Some fans missed the reference, and opponents used the photo to mock the players and their coach. I wanted to give fans a reason to share what both players could do on the field.</>}
-            approach={<>I kept the <em>Step Brothers</em> concept and used the caption to explain the joke. Then I cut a reel pairing highlights from both players’ previous season. Fans who recognized the movie could enjoy the reference, and everyone could see why these two players were representing NCCU.</>}
-            evidence="The reel earned 2,022 interactions. Viewers reshared it 315 times, helping put both athletes’ performances in front of their own audiences."
+            challenge={<>A promotional photo of quarterback Walker and linebacker U’Ren recreated a scene from <em>Step Brothers</em>. Some fans missed the reference. Rival fans used the image to mock both players and their coach.</>}
+            approach={<>Christopher saw that the joke depended on knowing the film. He kept the concept, explained the reference in the caption and edited a reel pairing each player’s highlights from the previous season. Fans could now judge the two athletes by their play.</>}
+            evidence="The revised Instagram reel recorded 2,022 interactions. The 315 reshares show how often viewers passed the piece along."
           >
             <div className="cw-q-timeline" role="group" aria-label="MEAC/SWAC Challenge reel engagement">
               <div><strong>1,611</strong><span>Likes</span></div>
@@ -99,8 +100,8 @@ export default function Qualifications() {
 
         <Qualification
           id="multimedia"
-          title="Multimedia production & brand development"
-          context="Durham Nativity School · Nonprofit education"
+          title="Institutional Brand Development, Strategic Storytelling & Community Engagement"
+          context="Durham Nativity School · Assistant Director of Development"
           visual={
             <figure style={{ margin: '24px 0 0' }}>
               <a href="https://www.durhamnativity.org/a-mothers-reflection" target="_blank" rel="noreferrer" style={{ display: 'block' }}>
@@ -111,13 +112,13 @@ export default function Qualifications() {
           }
         >
           <Experience
-            challenge="How do you show a prospective parent what it feels like to have a son at Durham Nativity School? I wanted families, donors and community partners to recognize the same school in a social post, on our website and in the stories I shared at community events."
+            challenge="Prospective families wanted to know what would change for their sons. Donors wanted to see how the school’s work carried beyond the classroom. Enrollment figures alone could answer neither question."
             approach={<>
-              I set a standard for what deserved to go out under the school’s name. Before publishing, I asked what someone would learn about our young men. That question guided which photographs I chose, where I cut a video and what context I added in the caption.
-              <p>In <em>A Mother’s Reflection</em>, a mother described her son sitting down to do his homework without a reminder. That small change at home gave families a way to picture what developing independence meant. I paired her account with photography and a layout that kept her voice at the center of the story.</p>
-              For our 25th anniversary impact report, I applied the same principle at a larger scale. I paired the school’s results with the experiences of students and families so supporters could see what their investment meant over time.
+              Christopher worked with admissions and philanthropy on a shared editorial standard. Each photograph, video edit and caption had to show something specific about student life. That standard carried through event coverage, social posts and donor materials.
+              <p>In <em>A Mother’s Reflection</em>, a parent describes her son taking responsibility for his schoolwork. Christopher paired her account with photography so families could see what independence looked like at home.</p>
+              For the 25th anniversary report, he paired institutional results with the voices of families, alumni and staff. Donors could read about the school’s history alongside the experiences of the people it served.
             </>}
-            evidence="The parent feature and anniversary report gave the school a consistent way to tell its story, from one family’s experience to 25 years of service. I also used Instagram Insights to see how far our content traveled beyond our existing audience."
+            evidence="Christopher helped expand the annual impact report from seven pages in 2024 to 30 in 2026. The added space allowed for longer profiles and a broader range of perspectives."
           >
             <figure className="cw-q-comparison">
               <figcaption>Durham Nativity School · Instagram views by audience</figcaption>
@@ -129,7 +130,7 @@ export default function Qualifications() {
                 <div><span>Followers</span><strong>27,350</strong></div>
                 <div className="cw-q-track" aria-hidden="true"><span className="cw-q-baseline" style={{ width: '50.2%' }} /></div>
               </div>
-              <p><strong>49.8%</strong> of 54,525 tracked views came from people who didn’t follow the school. These figures cover the school’s account across multiple posts.</p>
+              <p><strong>49.8%</strong> of 54,525 Instagram views came from nonfollowers. This account total spans multiple posts and cannot be attributed to the report or parent feature.</p>
             </figure>
             <div className="cw-q-inline-links">
               <a href="https://www.durhamnativity.org/a-mothers-reflection" target="_blank" rel="noreferrer">Read the parent feature <span aria-hidden="true">↗</span></a>
@@ -144,69 +145,78 @@ export default function Qualifications() {
           </Experience>
         </Qualification>
 
-        <Qualification id="community" title="Community engagement & brand representation" context="Durham Nativity School · community outreach and advancement">
+        <Qualification id="community" title="Institutional advancement & partnerships" context="Durham Nativity School · community outreach and advancement">
           <Experience
-            challenge="A school’s mission becomes more visible and meaningful when its community relationships connect with what students actually need."
-            approach="I represented the school at community events, created communication materials and cultivated relationships with professionals whose experiences could inspire and support our young men. I approached recruitment of speakers and community partners strategically, matching their backgrounds to the interests and developmental needs of students."
-            evidence="My historical career materials identify 13 active strategic partner relationships cultivated. The value of these relationships was in connecting the school’s mission to relevant people and opportunities, rather than simply counting event attendance or contacts."
+            challenge="A meeting at a community event offered little lasting value unless it led to a useful opportunity for students."
+            approach="As Assistant Director of Development, Christopher matched prospective partners’ experience with student interests. He prepared outreach materials and followed up with professionals about speaking and school partnerships."
+            evidence="Of 20 introductions, 13 developed into active partnerships. That gave the school a group of professionals to draw on for student programming."
           >
-            <div className="cw-q-single-metric"><strong>13</strong><span>Active strategic partner relationships cultivated</span></div>
+            <div className="cw-q-single-metric"><strong>65%</strong><span>13 active partnerships from 20 introductions · Durham Nativity School, 2024–2026</span></div>
           </Experience>
         </Qualification>
 
-        <Qualification id="writing" title="Strategic writing" context="Duke University · Durham Nativity School">
+        <Qualification id="writing" title="Strategic communications & editorial writing" context="Duke University · Nicholas Institute · Communications intern">
           <Experience
-            challenge="A message has to make sense to the reader, not just to the person writing it. Public relations and editorial work require a clear objective, an understanding of the audience and thoughtful use of evidence."
-            approach="I define what the communication should accomplish, research its subject and adapt the message, voice and structure to the intended reader. I use audience information and available analytics to guide decisions, alongside accuracy and the organization’s mission."
-            evidence="My published work includes an environmental policy article for Duke’s Nicholas Institute, a Durham Nativity School anniversary impact report and a human interest feature told through a parent’s perspective. These samples demonstrate my ability to translate complex subjects and lived experiences into audience centered writing."
+            challenge="An energy policy forum brought together people with different political commitments. Readers needed to understand the choices facing North Carolina without attending the discussion."
+            approach="As a communications intern at Duke’s Nicholas Institute, Christopher organized the article around the energy decisions participants faced and the evidence they considered."
+            evidence="Duke published the bylined feature in its 2018 annual report. It gives readers a way to follow the debate through the questions participants asked."
           >
             <Link className="cw-q-link" to="/about#writing">Read writing &amp; publications <span aria-hidden="true">↗</span></Link>
           </Experience>
         </Qualification>
 
-        <Qualification id="analytics" title="Audience analytics & performance" context="NCCU Football · Durham Nativity School">
+        <Qualification id="analytics" title="Audience analytics & performance" context="NCCU Football · Digital audience analysis">
           <Experience
-            challenge="Attention is not the same as meaningful engagement. To improve a content strategy, I need to understand what resonates, where the audience comes from and what should change."
-            approach="I use platform insights to compare content performance, follower and nonfollower activity, and audience growth. I also pay attention to comments and qualitative feedback. Together, these signals help me identify content worth repeating, refine messaging and adjust the strategy."
-            evidence="Historical campaign reporting shows NCCU Football increased its Instagram following from 2,776 to 6,500. A separate February account snapshot recorded 493,000 Reels and post views, of which 68% were attributed to nonfollowers. These measure change in audience size, content consumption and discovery, respectively."
+            challenge="A popular reel can travel well beyond the people who follow an account. The football program needed separate measures for discovery and sustained audience growth."
+            approach="Christopher compared follower counts over two seasons and used the split between follower and nonfollower views to assess discovery. Comments helped the creative team spot references that needed context."
+            evidence="NCCU Football’s Instagram audience grew by 3,724 followers over two seasons. A separate February report shows the share of views from nonfollowers."
           >
             <figure className="cw-q-comparison">
               <figcaption>Instagram follower growth · NCCU Football</figcaption>
               <div className="cw-q-bar-row"><div><span>Baseline</span><strong>2,776</strong></div><div className="cw-q-track"><span className="cw-q-baseline" style={{width: (2776 / 6500 * 100) + '%'}} /></div></div>
-              <div className="cw-q-bar-row"><div><span>Later count</span><strong>6,500</strong></div><div className="cw-q-track"><span style={{width: '100%'}} /></div></div>
-              <p><strong>+134%</strong> reported follower growth, rounded to the nearest whole percent.</p>
+              <div className="cw-q-bar-row"><div><span>After two seasons</span><strong>6,500</strong></div><div className="cw-q-track"><span style={{width: '100%'}} /></div></div>
+              <p><strong>+134%</strong> growth, calculated from the starting audience of 2,776.</p>
             </figure>
             <div className="cw-q-discovery"><strong>68%</strong><div><span>Share of February views from nonfollowers</span><div className="cw-q-track" aria-hidden="true"><span style={{width: '68%'}} /></div><small>493K total Reels and post views in the same reported snapshot.</small></div></div>
             <Link className="cw-q-link" to="/service/social-media-campaigns#instagram">Review Instagram analytics <span aria-hidden="true">↗</span></Link>
           </Experience>
         </Qualification>
 
-        <Qualification id="instructional-design" title="Instructional design & educational content" context="Educational technology · higher education · NCCU">
+        <Qualification id="instructional-design" title="Instructional design & team leadership" context="Educational technology · higher education · NCCU">
           <Experience
-            challenge="Students entering a television studio or sports production environment may have no prior experience with photography, videography or the technical decisions involved."
-            approach="My graduate preparation in educational technology informs how I approach creative work. I ask how I could teach a process to a willing participant, break it into understandable steps, demonstrate the techniques and support learners as they apply those skills independently. I used this approach when mentoring students in the NCCU television studio and football production environment."
-            evidence="Former students who entered with no background in photography or videography went on to operate their own businesses in the creative field. This is an example of skill transfer and continued professional development, not a claim that instruction alone caused their subsequent success."
+            challenge="New student contributors had to make camera and editing decisions during live production, often before they had worked in a studio."
+            approach="As a TV studio assistant and later in football production, Christopher demonstrated one task at a time. Students practiced the technique, reviewed the footage and then took responsibility for the next assignment."
+            evidence="He coordinated assignments for seven to ten student contributors in the studio. The sequence gave beginners a defined role and a way to judge their work before the next shoot."
           >
-            <p className="cw-q-note">Focus: learning design, practical demonstration, guided application and independent creative production.</p>
+            <p className="cw-q-note"><Link to="/service/videography">Explore the film portfolio ↗</Link></p>
           </Experience>
         </Qualification>
 
-        <Qualification id="web-management" title="Website management & digital experience" context="Durham Nativity School · ChrisWick Productions">
+        <Qualification id="web-management" title="Digital publishing & admissions" context="Durham Nativity School · Admissions communications">
           <Experience
-            challenge="A website must support both the identity of an organization and the actions its visitors need to take. For a school, those actions include requesting information and applying for admission."
-            approach="I maintained the school’s website, monitored traffic, reviewed contact form submissions and parent applications, and worked to modernize the presentation. Through building my own portfolio, I extended this experience into site structure, user experience, digital publishing and maintaining a cohesive creative identity."
-            evidence="These responsibilities connect website management to audience behavior, admissions communication and brand presentation. I distinguish traffic and inquiries from completed applications; without confirmed conversion figures, I do not treat them as equivalent."
+            challenge="A parent researching a school needs a clear path from reading a story to asking a question or starting an application."
+            approach="Christopher maintained Durham Nativity’s website and reviewed site traffic, contact forms and applications separately. He used those records to distinguish browsing from a direct request for help."
+            evidence="The admissions team could follow up on specific family inquiries. The published parent feature gives families an example of school life to consider before contacting staff."
           >
             <div className="cw-q-inline-links">
-              <Link to="/home">Explore my website <span aria-hidden="true">↗</span></Link>
+              <Link to="/home">Explore the studio <span aria-hidden="true">↗</span></Link>
               <a href="https://www.durhamnativity.org/" target="_blank" rel="noreferrer">Durham Nativity School <span aria-hidden="true">↗</span></a>
             </div>
           </Experience>
         </Qualification>
+        <Qualification id="learning-lab" title="Educational technology &amp; AI experiments" context="LaughLab · Independent learning design project">
+          <Experience
+            challenge="Early feedback on a grammar activity was clear. The explanation itself was hard to follow."
+            approach="Christopher designed a shorter sequence for an AI-assisted learning prototype. A worked example comes first, followed by guided practice and an independent attempt. Each step introduces one decision to limit the number of ideas a learner must hold in mind."
+            evidence="The lesson plan separates instruction from assessment. The proposed feedback workflow uses the answer to select a short explanation and a practice question."
+          >
+            <p className="cw-q-note">Sample lesson · “When practice ended” leaves a question open. “The team went home” completes the thought. Which part can stand on its own?</p>
+          </Experience>
+        </Qualification>
       </div>
       <footer className="cw-q-footer">
-        <h2>Let's discuss how I can contribute.</h2>
-        <p>Strategic communications, creative leadership, community engagement and learning design.</p>
+        <h2>Discuss a role or partnership</h2>
+        <p>Describe the audience, the challenge and the team Christopher would join.</p>
         <a href={'mailto:' + profile.email} className="cw-q-contact">Contact Christopher <span aria-hidden="true">↗</span></a>
       </footer>
     </main>

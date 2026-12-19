@@ -18,7 +18,7 @@
   font-weight:1000;font-style:italic;text-transform:uppercase;letter-spacing:-.045em}
 .cw-gd-copy h1 span,.cw-gd-copy h1 em {display:block;white-space:nowrap;width:max-content;max-width:none;margin:0 auto}
 .cw-gd-copy h1 span {font-size:4.9cqw;color:#f4f4f4;background:linear-gradient(#fff 35%,#a8a9ae);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.cw-gd-copy h1 em {font-size:7.65cqw;line-height:.96;font-style:inherit;color:#ed1c32;background:linear-gradient(#ff564c 0%,#ff2426 48%,#a50414 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cw-gd-copy h1 em {font-size:5.7cqw;line-height:.96;font-style:inherit;color:#ed1c32;background:linear-gradient(#ff564c 0%,#ff2426 48%,#a50414 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .cw-gd-description {display:flex;justify-content:center;align-items:center;gap:1.7cqw;margin:.45cqw 0 0;
   font:600 .96cqw/1.4 Arial,sans-serif;letter-spacing:.32em;color:#f1f0ef}
 .cw-gd-stage {position:absolute;inset:0;z-index:auto;min-height:0;margin:0;overflow:visible}
@@ -68,7 +68,7 @@
  .cw-gd-copy{padding-top:4%}
  .cw-gd-kicker{font-size:2.2cqw;margin-bottom:2cqw}
  .cw-gd-copy h1 span{font-size:7cqw}
- .cw-gd-copy h1 em{font-size:10.3cqw}
+ .cw-gd-copy h1 em{font-size:7.25cqw}
  .cw-gd-description{font-size:1.65cqw;gap:1.5cqw;margin-top:1.6cqw;letter-spacing:.13em}
  .cw-gd-center{top:24%;width:59%}
  .cw-gd-left .cw-gd-panel:nth-child(1),.cw-gd-right .cw-gd-panel:nth-child(3){--y:35%;--h:32%}

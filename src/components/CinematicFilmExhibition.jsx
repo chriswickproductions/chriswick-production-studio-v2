@@ -4,15 +4,15 @@ import './CinematicFilmExhibition.css'
 
 const media = '/media/videography-films/'
 const projects = [
-  { id: 'jadas-new-store', title: 'Jadas New Store', category: 'Commercial', duration: '0:56' },
-  { id: 'southeast-bulldogs', title: 'Southeast Bulldogs', category: 'Sports', duration: '1:48' },
-  { id: 'dns-convocation', title: 'DNS Convocation', category: 'Education & events', duration: '1:11' },
-  { id: 'cody-smith', title: 'Cody Smith', category: 'Interview', duration: '1:14' },
-  { id: 'selected-film', title: 'Football Practice', category: 'Sports', duration: '0:32' },
-  { id: 'kobe-dns', title: 'Kobe | Durham Nativity School', category: 'Student storytelling', duration: '0:30' },
-  { id: 'whoop-that-trick', title: 'Whoop That Trick', category: 'Sports', duration: '0:17' },
-  { id: 'dns-durham-rescue', title: 'DNS | Durham Rescue', category: 'Community', duration: '0:17' },
-  { id: 'suba-what-i-like', title: 'Suba | What I Like', category: 'Student storytelling', duration: '0:49' },
+  { id: 'jadas-new-store', title: 'Jada’s New Store', category: 'Commercial', caption: 'A menswear spot introduces shoppers to Jada’s new location.', duration: '0:56' },
+  { id: 'southeast-bulldogs', title: 'Southeast Bulldogs', category: 'Sports', caption: 'A game night recap follows the Bulldogs under the lights for players and families.', duration: '1:48' },
+  { id: 'dns-convocation', title: 'Durham Nativity Convocation', category: 'Education & events', caption: 'Students gather for convocation in a short film for families and school supporters.', duration: '1:11' },
+  { id: 'cody-smith', title: 'Cody Smith', category: 'Interview', caption: 'An interview introduces viewers to Cody Smith in his own words.', duration: '1:14' },
+  { id: 'selected-film', title: 'Football Practice', category: 'Sports', caption: 'A field-level practice cut gives fans a look at preparation between games.', duration: '0:32' },
+  { id: 'kobe-dns', title: 'Kobe | Durham Nativity School', category: 'Student storytelling', caption: 'A student profile gives prospective families a glimpse of daily life at Durham Nativity.', duration: '0:30' },
+  { id: 'whoop-that-trick', title: 'Whoop That Trick', category: 'Sports', caption: 'A brief sideline sequence brings game day energy to the fan feed.', duration: '0:17' },
+  { id: 'dns-durham-rescue', title: 'DNS | Durham Rescue', category: 'Community', caption: 'A look at community service for families and local partners.', duration: '0:17' },
+  { id: 'suba-what-i-like', title: 'Suba | What I Like', category: 'Student storytelling', caption: 'Suba shares a personal perspective on school life with prospective families.', duration: '0:49' },
 ]
 const src = (film, ext) => media + film.id + '.' + ext
 const motionPreference = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -194,7 +194,7 @@ export default function CinematicFilmExhibition({ booking }) {
   return (
     <section ref={section} className="cw-cinema" id="film-exhibition" aria-labelledby="cw-cinema-title">
       <div className="cw-cinema-header">
-        <h1 id="cw-cinema-title">Videography<span aria-hidden="true"> / </span><small>Selected films</small></h1>
+        <h1 id="cw-cinema-title">Film &amp; Multimedia Production</h1>
         <a href={booking} target="_blank" rel="noreferrer" className="cw-cinema-book">Book a production <span aria-hidden="true">↗</span></a>
       </div>
       <div className="cw-cinema-stage">
@@ -230,6 +230,7 @@ export default function CinematicFilmExhibition({ booking }) {
           <div ref={title}>
             <p>{film.category} <span aria-hidden="true">·</span> {film.duration}</p>
             <h2>{film.title}</h2>
+            <p>{film.caption}</p>
           </div>
         </div>
         <div className="cw-cinema-actions">

@@ -115,7 +115,8 @@ export function EditorialGallery({ items, title, code, booking, bookingLabel, id
       <div className="cw-viewer-head"><span aria-live="polite">{active.title} · {selected + 1} / {visible.length}</span>
         <button onClick={() => dialog.current.close()} autoFocus>Close ×</button></div>
       {viewerOpen && (active.original ? <img src={active.original} alt={active.alt} /> : <Photo photo={active} sizes="90vw" />)}
-      {active.original && <a href={active.original}>Open full resolution artwork ↗</a>}
+      {active.caption && <p>{active.caption}</p>}
+      {active.original && <a href={active.original}>Open original artwork ↗</a>}
       {visible.length > 1 && <div className="cw-viewer-nav"><button onClick={() => move(-1)}>← Previous</button><button onClick={() => move(1)}>Next →</button></div>}
     </dialog>}
   </section>

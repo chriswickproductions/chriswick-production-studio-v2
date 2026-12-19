@@ -4,7 +4,7 @@ import './SocialReelShowcase.css'
 
 const base = '/media/social-reels/'
 const entries = [
-  { id:'dns-reading-camp', title:'DNS Reading Camp', video:true },
+  { id:'dns-reading-camp', title:'Durham Nativity Reading Camp', video:true },
   { id:'whoever-wants-to-lose', title:'Whoever Wants to Lose', video:true },
   { id:'defensive-highlights-howard', title:'Defensive Highlights vs. Howard', video:true },
   { id:'they-not-like-us', title:'They Not Like Us', video:true },
@@ -13,9 +13,9 @@ const entries = [
   { id:'brandon-condrington', title:'Brandon Condrington', video:true },
   { id:'jadasmens-marseille', title:'Jadasmens Marseille', video:true },
   { id:'chris-promo', title:'Handkerchief promo', video:true },
-  { id:'replacement-reel-01', title:'Featured reel 01', video:true },
+  { id:'replacement-reel-01', title:'Football highlights', video:true },
   { id:'dns-open-house', title:'Durham Nativity School open house', video:true },
-  { id:'replacement-reel-02', title:'Featured reel 02', video:true }
+  { id:'replacement-reel-02', title:'Football player spotlight', video:true }
 ]
 const url = (entry, ext) => base + entry.id + '.' + ext
 const wrap = (v, n) => ((v + n/2) % n + n) % n - n/2
@@ -156,8 +156,8 @@ export default function SocialReelShowcase() {
         {entry.video && i===active && <video ref={node=>{videos.current[i]=node}} src={url(entry,'mp4')} poster={url(entry,'jpg')} muted={muted} playsInline loop preload="metadata" aria-hidden="true" />}
       </button>)}
     </div>
-    <h2 className="cw-reel-heading">MOTION IN FOCUS</h2>
-    <p className="cw-reel-descriptor">Creative Direction. Visual Storytelling. Digital Experiences.</p>
+    <h2 className="cw-reel-heading">SELECTED REELS</h2>
+    <p className="cw-reel-descriptor">School life, collegiate athletics and retail campaigns in vertical video.</p>
     <div className="cw-reel-controls" aria-label="Showcase controls">
       <button type="button" aria-label="Previous reel" onClick={()=>{setAuto(false);move(-1)}}>←</button>
       <span aria-live={auto?'off':'polite'}>{String(active+1).padStart(2,'0')} / {String(items.length).padStart(2,'0')} · {current.title}</span>
