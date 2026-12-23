@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import ReticleScene from '../components/three/ReticleScene.jsx'
 import TransitionOverlay from '../components/TransitionOverlay.jsx'
 import { useMechanicalSound } from '../hooks/useMechanicalSound.js'
 import { profile, terminalLines } from '../data/site.js'
+
+const ReticleScene = lazy(() => import('../components/three/ReticleScene.jsx'))
 
 export default function Landing() {
   const navigate = useNavigate()
@@ -33,7 +34,11 @@ const enter = () => {
           <div className="contract-status"><span className="status-light" /> CHRISWICK PRODUCTIONS</div>
           <span className="terminal-clock">RALEIGH / DURHAM, NC</span>
         </div>
-        <div className="landing-3d"><ReticleScene /></div>
+        <div className="landing-3d">
+          <Suspense fallback={<div className="reticle-fallback"><div className="fallback-ring"><span>CW</span></div></div>}>
+            <ReticleScene />
+          </Suspense>
+        </div>
         <div className="contract-copy">
           <small>EXECUTIVE PORTFOLIO / CREATIVE STUDIO</small>
           <h1>CHRIS<span>WICK</span></h1>
