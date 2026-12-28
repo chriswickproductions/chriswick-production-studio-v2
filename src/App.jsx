@@ -5,6 +5,7 @@ import Home from './pages/Home.jsx'
 import ServicePage from './pages/ServicePage.jsx'
 import About from './pages/About.jsx'
 import Qualifications from './pages/Qualifications.jsx'
+import Websites from './pages/Websites.jsx'
 import Shell from './components/Shell.jsx'
 
 const sections = {
@@ -16,6 +17,7 @@ const sections = {
   '/service/videography': ['Film & Multimedia Production', 'Watch interviews, event films and sports coverage from ChrisWick Productions, serving Raleigh and Durham.'],
   '/service/graphic-design': ['Graphic Design & Brand Communication', 'Explore game day posters, enrollment campaigns and retail graphics designed for print and social media.'],
   '/service/social-media-campaigns': ['Social Media Strategy', 'Read Instagram campaign results and explore short films for collegiate athletics and nonprofit education.'],
+  '/service/web-design': ['Website Design & Development', 'Walk through eight stages of a website build, compare ChrisWick pricing and open a private client review.'],
   '/service/consultation': ['Creative Consultation', 'Plan a campaign with Christopher Gloetzel. Define the audience, message, channels and production schedule.']
 }
 
@@ -37,6 +39,7 @@ export default function App() {
         <Route path="/home" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/qualifications" element={<Qualifications />} />
+        <Route path="/service/web-design" element={<Websites />} />
         <Route path="/service/:slug" element={<ServicePage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
