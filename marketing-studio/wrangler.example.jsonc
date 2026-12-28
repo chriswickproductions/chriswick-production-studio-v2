@@ -1,0 +1,25 @@
+{
+  "name": "chriswick-marketing-studio",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": false,
+  "previews_enabled": false,
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 0.1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+  },
+  "vars": {
+    "ACCESS_ISSUER": "https://REPLACE.cloudflareaccess.com",
+    "ACCESS_AUD": "REPLACE_WITH_APPLICATION_AUD",
+    "OWNER_EMAIL": "chriswickproductions@gmail.com",
+    "STUDIO_HOST": "REPLACE_WITH_PRIVATE_HOST"
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "chriswick-marketing",
+    "database_id": "REPLACE_WITH_NEW_DATABASE_ID",
+    "migrations_dir": "migrations"
+  }]
+  // Add a custom-domain route only after the matching Access policy is configured.
+}
