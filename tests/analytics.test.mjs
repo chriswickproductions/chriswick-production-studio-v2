@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import {sanitize,collect,analyticsData,pruneAnalytics} from '../worker/analytics.mjs';
+const origin='https://chriswick-production-studio-v2.chriswickproductions.workers.dev';
+const event=(kind='view',more={})=>({id:crypto.randomUUID(),session:'4fde6756-6ad2-4721-93c4-4992d811aec0',view:'98d7d7b4-d836-4823-a5aa-744df818f614',path:'/home',kind,device:'desktop',campaign:'school-outreach',source:'email',medium:'outreach',content:'ravenscroft',...more});
+function env(){
+const db=new DatabaseSync(':memory:');db.exec(readFileSync(new URL('../migrations/001-analytics.sql',import.meta.url),'utf8'));
+function prepare(sql){return {bind:(...args)=>({run:()=>{const s=db.prepare(sql);if(s.columns().length)return {success:true,results:s.all(...args)};const result=s.run(...args);return {success:true,meta:result};}})}}
+return {db,ANALYTICS:{prepare,batch:async statements=>statements.map(s=>s.run())}};
+}
+function req(events,opts={}){return new Request(origin+'/api/analytics/collect',{method:'POST',headers:{Origin:origin,'Sec-Fetch-Site':'same-origin','Content-Type':'application/json','User-Agent':'Mozilla/5.0 Chrome/140',...opts.headers},body:JSON.stringify({events})})}
+test('sanitize rejects private paths, invalid IDs and unexpected devices',()=>{assert.equal(sanitize(event('view',{path:'/studio-upload'})),null);assert.equal(sanitize(event('view',{session:'test'})),null);assert.equal(sanitize(event('view',{device:'bot'})),null);assert.equal(sanitize(event('engagement',{seconds:100})),null)});
+test('sanitize drops identifying and out-of-range fields',()=>{const result=sanitize(event('click',{content:'person@example.com',area:'section',target:'button',x:100,y:2}));assert.equal(result[10],'');assert.equal(result[14],null);assert.equal(result[15],2)});
+test('collector rejects cross-origin, honors privacy, rejects preview and accepts valid batches',async()=>{const e=env();assert.equal((await collect(req([event()],{headers:{Origin:'https://other.example'}}),e)).status,403);assert.equal((await collect(req([event()],{headers:{'Sec-GPC':'1'}}),e)).status,204);assert.equal(e.db.prepare('SELECT count(*) n FROM analytics_events').get().n,0);assert.equal((await collect(req([event()]),e)).status,204)});
+test('real SQLite pipeline dedupes, aggregates engagement, campaigns and heatmap',async()=>{const e=env(),v=event(),c=event('click',{area:'nav',target:'link:/about',x:3,y:4}),t=event('engagement',{seconds:23});assert.equal((await collect(req([v,c,t,v]),e)).status,204);const r=await analyticsData(new Request(origin+'/studio-upload/analytics/data?days=7&path=/home&campaign=school-outreach'),e);assert.equal(r.status,200);const data=await r.json();assert.equal(data.summary.visits,1);assert.equal(data.summary.views,1);assert.equal(data.summary.seconds,23);assert.equal(data.summary.clicks,1);assert.equal(data.heat[0].x,3);assert.equal(data.campaigns[0].content,'ravenscroft');assert.equal(data.budget[0].events,3)});
+test('daily storage cap and 90-day retention',async()=>{const e=env(),v=event(),now=Date.now(),day=new Date(now).toISOString().slice(0,10);e.db.prepare('INSERT INTO analytics_daily_budget VALUES(?,5000)').run(day);assert.equal((await collect(req([v]),e)).status,204);assert.equal(e.db.prepare('SELECT count(*) n FROM analytics_events').get().n,0);e.db.prepare('DELETE FROM analytics_daily_budget').run();await collect(req([v]),e);await pruneAnalytics(e,now+91*86400000);assert.equal(e.db.prepare('SELECT count(*) n FROM analytics_events').get().n,0)});

@@ -1,4 +1,5 @@
 import { studio } from "./studio.mjs";
+import { collect, collectPath, pruneAnalytics } from "./analytics.mjs";
 
 const filmPath = "/media/destiny.mp4";
 const reelFiles = new Set([
@@ -34,8 +35,10 @@ const maintenancePage = `<!doctype html>
 </head><body><main><p>ChrisWick Productions · Destiny XVI</p><h1>Gallery under construction</h1><p>We’re updating Destiny’s Sweet Sixteen collection. Please check back soon.</p><a href="/">Return to ChrisWick Studio</a></main></body></html>`;
 
 export default {
+  async scheduled(_controller, env, ctx) { ctx.waitUntil(pruneAnalytics(env)); },
   async fetch(request, env) {
     const pathname = new URL(request.url).pathname;
+    if (pathname === collectPath) return collect(request, env);
     if (pathname === "/studio-upload" || pathname.startsWith("/studio-upload/") || pathname.startsWith("/studio-images/")) {
       return studio(request, env);
     }

@@ -18,6 +18,8 @@ jobs:
           node-version: '22'
       - run: npm ci
       - run: npm run build
+      - name: Test analytics pipeline
+        run: node --test tests/analytics.test.mjs
       - run: npm audit --audit-level=high
       - name: Smoke test built site
         shell: bash
