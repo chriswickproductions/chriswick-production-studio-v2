@@ -16,3 +16,8 @@ BEGIN
  INSERT INTO analytics_daily_budget(day,events) VALUES(NEW.day,1)
  ON CONFLICT(day) DO UPDATE SET events=events+1;
 END;
+CREATE TABLE IF NOT EXISTS analytics_links (
+  campaign TEXT NOT NULL, source TEXT NOT NULL, medium TEXT NOT NULL, content TEXT NOT NULL,
+  path TEXT NOT NULL, created INTEGER NOT NULL,
+  PRIMARY KEY(campaign, source, medium, content, path)
+);

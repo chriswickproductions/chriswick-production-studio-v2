@@ -1,6 +1,6 @@
 import portal from "./studio.html";
 import analyticsPortal from "./analytics.html";
-import { analyticsData } from "./analytics.mjs";
+import { analyticsData, saveCampaignLink } from "./analytics.mjs";
 
 const root = "/studio-upload";
 const publicRoot = "/studio-images";
@@ -64,10 +64,11 @@ export async function studio(request, env) {
       "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store",
       "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY", "X-Content-Type-Options": "nosniff",
       "X-Robots-Tag": "noindex, nofollow",
-      "Content-Security-Policy": "default-src 'none'; script-src 'sha256-OQv7cAzaBQT5uzaoO2MMz12YpUh3/fEoCu6QAFcNnZ4='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+      "Content-Security-Policy": "default-src 'none'; script-src 'sha256-hwP9oP2IiLN/KWKV4jK3wex2SDqbxQVvWwwrjz/q8Mw='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
     } });
   }
   if (route === "/analytics/data") return analyticsData(request, env);
+  if (route === "/analytics/links") return saveCampaignLink(request, env);
 
   if ((!route || route === "/") && method === "GET") {
     return new Response(portal, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY" } });

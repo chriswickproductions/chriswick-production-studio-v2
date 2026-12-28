@@ -47,6 +47,19 @@ export async function collect(request,env) {
     return new Response(null,{status:204,headers});
   }catch{return json('Storage unavailable',503);}
 }
+export async function saveCampaignLink(request,env) {
+  if(request.method!=='POST')return json('Method not allowed',405);
+  if(!env.ANALYTICS)return json('Analytics unavailable',503);
+  const body=await bodyWithin(request);
+  if(!body || !pages.has(body.path) || !cleanSlug(body.campaign) || !cleanSlug(body.source) || !cleanSlug(body.medium) || (body.content && !cleanSlug(body.content)))return json('Invalid campaign link',400);
+  const {campaign,source,medium,path}=body, content=cleanSlug(body.content);
+  try{
+    await env.ANALYTICS.prepare('INSERT OR IGNORE INTO analytics_links(campaign,source,medium,content,path,created) VALUES (?,?,?,?,?,?)').bind(campaign,source,medium,content,path,Date.now()).run();
+    const url=new URL(path,'https://'+HOST);
+    for(const [key,val] of Object.entries({campaign,source,medium,content}))if(val)url.searchParams.set('utm_'+key,val);
+    return json({url:url.href});
+  }catch{return json('Unable to save campaign link',503);}
+}
 export async function analyticsData(request,env) {
   if(request.method!=='GET') return json('Method not allowed',405);
   if(!env.ANALYTICS) return json('Analytics unavailable',503);
@@ -69,10 +82,15 @@ export async function analyticsData(request,env) {
       q('SELECT area,target,COUNT(*) AS clicks FROM analytics_events WHERE '+where+' AND path=? AND kind=\'click\''+(device?' AND device=?':'')+' GROUP BY area,target ORDER BY clicks DESC LIMIT 50',[...args,path,...(device?[device]:[])]),
       q('SELECT x,y,COUNT(*) AS clicks FROM analytics_events WHERE '+where+" AND path=? AND kind='click' AND x IS NOT NULL AND y IS NOT NULL"+(device?' AND device=?':'')+' GROUP BY x,y',[...args,path,...(device?[device]:[])]),
       q("SELECT DISTINCT campaign FROM analytics_events WHERE received>=? AND campaign<>'' ORDER BY campaign LIMIT 150",[cutoff]),
-      q('SELECT day, events FROM analytics_daily_budget WHERE day>=? ORDER BY day DESC',[new Date(cutoff).toISOString().slice(0,10)])
+      q('SELECT day, events FROM analytics_daily_budget WHERE day>=? ORDER BY day DESC',[new Date(cutoff).toISOString().slice(0,10)]),
+      q('SELECT campaign,source,medium,content,path,created FROM analytics_links'+(filter?' WHERE campaign=?':'')+' ORDER BY created DESC LIMIT 250',filter?[filter]:[]),
+      q('SELECT DISTINCT campaign FROM analytics_links ORDER BY campaign LIMIT 250',[])
     ]);
-    const [summary,daily,paths,campaigns,areas,heat,campaignNames,budget]=results.map(r=>r.results||[]);
-    return json({days,summary:summary[0],daily,paths,campaigns,areas,heat,campaignNames:campaignNames.map(r=>r.campaign),budget,generatedAt:new Date().toISOString()});
+    const [summary,daily,paths,campaigns,areas,heat,campaignNames,budget,links,registeredNames]=results.map(r=>r.results||[]);
+    const key=r=>[r.campaign,r.source,r.medium,r.content].join('|');
+    const seen=new Set(campaigns.map(key));
+    for(const link of links){if(!seen.has(key(link))){campaigns.push({...link,visits:0,views:0,seconds:0,clicks:0,videos:0,contact_clicks:0});seen.add(key(link));}}
+    return json({days,summary:summary[0],daily,paths,campaigns,areas,heat,campaignNames:[...new Set([...campaignNames,...registeredNames].map(r=>r.campaign))].sort(),budget,links,generatedAt:new Date().toISOString()});
   }catch{return json('Analytics database unavailable',503);}
 }
 export async function pruneAnalytics(env,now=Date.now()) {
