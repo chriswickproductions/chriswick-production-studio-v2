@@ -101,3 +101,28 @@
  .cw-web .eyeline{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.cw-web .screen,.cw-web .traces{transition:none;animation:none}}
+.cw-web #phaseGuide{margin-top:26px;border-block:1px solid var(--hair);scroll-margin-top:140px}
+.cw-web #phaseGuide summary,.cw-web .guideNav{display:flex;align-items:center;gap:16px;padding:18px 0;font-size:17px;font-weight:600;list-style:none}
+.cw-web #phaseGuide summary::-webkit-details-marker{display:none}
+.cw-web #phaseGuide summary:after{content:'+';border:1px solid var(--hair);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font:22px/1 Arial}
+.cw-web #phaseGuide[open] summary:after{content:'−'}
+.cw-web #duration{margin-left:auto;font:14px monospace;color:#ddd4c8}
+.cw-web #phaseBody{display:grid;grid-template-columns:1.4fr 1fr;gap:5%;border-top:1px solid var(--hair);padding:32px 0}
+.cw-web #phaseBody h3{margin:12px 0 20px;font-weight:500;font-size:clamp(24px,2.5vw,38px)}
+.cw-web #phaseBody ol{counter-reset:task;list-style:none;margin:0;padding:0}
+.cw-web #phaseBody li{display:flex;gap:18px;line-height:1.55;padding:12px 0;border-top:1px solid #ffffff1a;color:#e4dfe1}
+.cw-web #phaseBody li:before{counter-increment:task;content:counter(task,decimal-leading-zero);font:14px/1.8 monospace;color:var(--honey)}
+.cw-web #phaseBody aside{background:linear-gradient(130deg,#33221e,#171417);padding:clamp(20px,2vw,32px);border-radius:14px;align-self:start}
+.cw-web #phaseBody h4{color:var(--honey);margin:20px 0 4px;font-size:16px}
+.cw-web #phaseBody h4:first-child{margin:0 0 4px}
+.cw-web #phaseBody small{display:block;margin-top:20px;color:#c6bdba;font-size:14px}
+.cw-web .guideNav{justify-content:space-between;font-size:15px;flex-wrap:wrap}
+.cw-web #continue{background:var(--honey);color:#191212;padding:12px 18px;border-radius:30px}
+@media(max-width:900px){
+ .cw-web #phaseGuide{scroll-margin-top:235px}
+ .cw-web #phaseBody{grid-template-columns:1fr;gap:18px;padding:22px 0}
+ .cw-web #phaseGuide summary{gap:8px;font-size:15px}
+ .cw-web #duration{font-size:12px}
+ .cw-web .guideNav{font-size:14px}
+ .cw-web #continue{padding:11px}
+}

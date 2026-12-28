@@ -8,6 +8,93 @@ const steps = [
   ['Launch','Go live on your domain.', 'We publish the approved site, confirm HTTPS and repeat the main customer journey on the live address. For replacements we plan a rollback.', 'Confirm domain access and the launch window. Check the live page with us.', 'Domain setup','Live check','Published site'],
   ['Handoff','Take ownership.', 'We give you access, a guide to the site and a list of renewals. We explain how to request changes and measure inquiries after launch.', 'Confirm access and choose whether you want ongoing support.', 'Site access','Next steps','Owner guide']
 ]
+const guides = [
+  {
+    time:'1 to 2 days', result:'A one page creative brief',
+    heading:'Questions for our first call',
+    items:['What does your business do, how long have you been open and what is your mission?',
+      'Who is your ideal customer and how do they find you today?',
+      'Which service brings in the most revenue? Why do customers choose you over a competitor?',
+      'What gets in the way of a sale today? Should visitors call, book, donate or request a quote?',
+      'What branding, photos, video and copy can you share? Who owns your domain?',
+      'What is your budget, target launch date and measure of success? Who can approve the work?'],
+    sign:'Confirm the audience, main offer and one measurable goal by email. For example, we might track portrait inquiries in the first 30 days.',
+    money:'We discuss your budget before proposing a package. The brief is yours to review before committing to a build.'
+  },
+  {
+    time:'2 to 3 days',result:'An itemized proposal and schedule',
+    heading:'What your estimate covers',
+    items:['Choose a starting package and list the sections in order of priority.',
+      'Separate included work from optional integrations, creative services and recurring fees.',
+      'Name the person supplying each asset and set deadlines for content and feedback.',
+      'Agree on revision rounds, launch criteria and the metric we will track.'],
+    sign:'Sign the scope and confirm the kickoff date. If you request new work later, we send the cost and timing change for written approval first.',
+    money:'Example only for a $200 build — $80 at kickoff, $60 after design approval and $60 before launch. Your signed proposal sets the actual terms.'
+  },
+  {
+    time:'2 to 4 days',result:'A section map and mobile wireframe',
+    heading:'Trace the path to an inquiry',
+    items:['Identify the first message a visitor should see and place the main action beside it.',
+      'Arrange the offer, examples and contact options in reading order.',
+      'Mark where photographs, testimonials and buttons belong on a small screen.',
+      'Walk through a visit together, from the first headline to the final tap.'],
+    sign:'Confirm the section order, navigation labels and destination of each button in writing. Flag any missing content before visual design.',
+    money:'If the outline needs more sections than your plan includes, we price those separately before adding them.'
+  },
+  {
+    time:'3 to 5 days',result:'Desktop and phone design previews',
+    heading:'Review the look and feel',
+    items:['Compare the headline, type sizes and colors with your brand materials.',
+      'Check photo crops, contrast and the prominence of the main action.',
+      'Collect feedback from your team in one list, grouped by section.',
+      'Review the revised design against the agreed brief.'],
+    sign:'Have your decision maker approve the final visual direction in writing. Essential includes one revision round. Growth and Signature include two.',
+    money:'Under the sample payment schedule, 30% is due at design approval. Additional revisions require an agreed quote.'
+  },
+  {
+    time:'5 to 15 days',result:'A working preview for review',
+    heading:'What we connect and build',
+    items:['Build the approved layout for mobile, tablet and desktop.',
+      'Place approved copy and media, then optimize images for loading speed.',
+      'Connect the phone or email button and any selected forms, analytics or booking tools.',
+      'Use account invitations to grant the access we need. Keep your passwords private.'],
+    sign:'Try the preview on your phone. Send one list of issues with the page section, device and expected result. We separate fixes from new requests.',
+    money:'Third party subscriptions are separate. We confirm any ongoing cost before connecting a paid service.'
+  },
+  {
+    time:'2 to 4 days',result:'A test report and correction list',
+    heading:'Before you approve launch',
+    items:['Verify names, pricing, hours, spelling, image permissions and contact details.',
+      'Try navigation, links, call buttons and booking from a phone and a computer.',
+      'Submit a test inquiry where included. Confirm required fields, errors, confirmation and inbox delivery.',
+      'Check keyboard navigation, visible focus, image descriptions, contrast and form labels.',
+      'Check browser layouts, zoom, image loading, broken links and page speed.',
+      'Retest fixes and document any outstanding items before signoff.'],
+    sign:'Review the test results and confirm acceptance in writing. If a core action fails, we correct it and repeat the test before release.',
+    money:'We correct defects in agreed functionality within scope. New features receive a separate estimate.'
+  },
+  {
+    time:'1 to 2 days',result:'A live site and launch confirmation',
+    heading:'What happens on launch day',
+    items:['Confirm domain ownership, the release window and who can authorize publication.',
+      'For an existing site, preserve a restorable copy and agree on a rollback plan. Protect business email settings.',
+      'Publish the approved build and check the secure address, redirects and mobile layout.',
+      'Repeat the customer journey on the live domain. Confirm inquiries arrive and any agreed tracking works.',
+      'Check search visibility settings and submit the sitemap where included. Search rankings are not guaranteed.'],
+    sign:'Authorize publication in writing after final review. We send the live link and results of our checks for your confirmation.',
+    money:'Under the sample schedule, the final 30% is due after acceptance and before publication.'
+  },
+  {
+    time:'1 to 2 days',result:'Account access and an owner guide',
+    heading:'What you take with you',
+    items:['Confirm you can access your domain, hosting and connected accounts.',
+      'Review the owner guide together, including editing options, support contacts and renewal dates.',
+      'Record who handles future updates, backups and changes to the page.',
+      'Compare first month calls, inquiries or bookings with the goal from discovery.'],
+    sign:'Acknowledge receipt of the site and account access in writing. Confirm the support period and choose whether you want ongoing care.',
+    money:'The proposal sets the defect correction period. Monthly care is optional and starts at $99*. New features can be quoted separately.'
+  }
+]
 const plans = [
  ['Essential',200,'For a first online presence.', 'Up to 3 sections','A studio layout with your text and images','Call or email button','1 revision round',[]],
  ['Growth',400,'For businesses collecting inquiries.', 'Up to 5 sections','Custom colors and typography','Inquiry form and basic search setup','2 revision rounds',[0,1]],
@@ -67,6 +154,11 @@ export function mountWalkthrough(root,booking){
  <div class="deck"><div aria-live="polite" id="caption"><span class="eyeline" id="step"></span><h2></h2><p id="story"></p><p id="action"></p></div>
  <div class="control"><div><button id="back" aria-label="Previous stage">←</button><button id="auto">Play tour</button><button id="next" aria-label="Next stage">→</button></div>
  <div class="ticks">${steps.map((s,i)=>`<button aria-label="${s[0]}" title="${s[0]}" data-index="${i}"></button>`).join('')}</div></div></div>
+ <details id="phaseGuide">
+ <summary><span>Explore This Phase</span><span id="duration"></span></summary>
+ <div id="phaseBody" aria-live="polite"></div>
+ <div class="guideNav"><button id="fold">Close details ↑</button><button id="continue"></button></div>
+ </details>
  </div>
  <section id="packages"><span class="eyeline">Single page websites　/　Pricing</span><h2>Choose your starting point.</h2>
  <p>Every build includes a mobile layout, basic testing, launch on your account and a handoff guide. Supply your own copy and images or request creative support.</p>
@@ -90,6 +182,20 @@ export function mountWalkthrough(root,booking){
  const screens=all('.screen'),ticks=all('.ticks button')
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  function pause(){clearTimeout(timer);timer=null;$('#auto').textContent='Play tour';$('#caption').setAttribute('aria-live','polite')}
+ const guide=$('#phaseGuide')
+ const reveal=()=>guide.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'})
+ guide.ontoggle=()=>{if(guide.open){pause();reveal()}}
+ $('#fold').onclick=()=>{
+   guide.open=false
+   $('#phaseGuide summary').focus({preventScroll:true})
+   $('#caption').scrollIntoView({block:'center'})
+ }
+ $('#continue').onclick=()=>{
+   if(index===7){$('#jump').click();$('#packages button').focus({preventScroll:true});return}
+   move(index+1)
+   $('#phaseGuide summary').focus({preventScroll:true})
+   reveal()
+ }
  function show(n){
    index=(n+8)%8
    screens.forEach((el,i)=>{
@@ -101,6 +207,18 @@ export function mountWalkthrough(root,booking){
      ticks[i].setAttribute('aria-current',String(i===index))
    })
    const [name,title,story,action,...tags]=steps[index]
+   const g=guides[index]
+   $('#duration').textContent='Est. '+g.time
+   $('#phaseBody').innerHTML=`
+    <div><span class="eyeline">Phase ${pad(index+1)} / ${name}</span><h3>${g.heading}</h3>
+     <ol>${g.items.map(item=>`<li>${item}</li>`).join('')}</ol>
+    </div>
+    <aside><h4>What you receive</h4><p>${g.result}</p>
+     <h4>Approval</h4><p>${g.sign}</p>
+     <h4>Cost &amp; timing</h4><p>${g.money}</p>
+     <small>Time estimates depend on scope, materials and feedback. Your proposal sets the schedule.</small>
+    </aside>`
+   $('#continue').textContent=index===7?'Compare packages ↓':'Next · '+steps[index+1][0]+' →'
    const frame=project?.frames[index]
    $('#step').textContent=pad(index+1)+' / 08　'+name+(project&&!frame.image&&!frame.note?' · Sample':'')
    $('#caption h2').textContent=title
@@ -115,6 +233,7 @@ export function mountWalkthrough(root,booking){
  $('#next').onclick=()=>move(index+1)
  $('#auto').onclick=()=>{
    if(timer)return pause()
+   guide.open=false
    if(index===7)show(0)
    $('#auto').textContent='Pause'
    $('#caption').setAttribute('aria-live','off')
