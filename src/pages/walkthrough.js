@@ -1,5 +1,5 @@
 const steps = [
-  ['Discovery','Who should this page reach?', 'We start with your audience and the action you want them to take. For ChrisWick, one goal is a project inquiry.', 'Tell us who you serve, what you offer and what a good inquiry looks like.', 'Audience','Primary action','Creative brief'],
+  ['Discovery','Who should your page reach?', 'We start with your audience and the action you want them to take. For ChrisWick, one goal is a project inquiry.', 'Tell us who you serve, what you offer and what a good inquiry looks like.', 'Audience','Primary action','Creative brief'],
   ['Scope','What belongs on the page?', 'We agree on sections, features, delivery dates and costs. Your proposal identifies who supplies the text, photographs and account access.', 'Approve the scope, payment schedule and any recurring fees before work starts.', 'Deliverables','Optional work','Written estimate'],
   ['Structure','Follow the visitor’s path.', 'We sketch where the headline, services, examples and contact details will go. The layout shows how a visitor can reach you from a phone.', 'Review the section order and the route to your main action.', 'Navigation','Contact path','Page outline'],
   ['Design','Give the page a visual voice.', 'We pair type, color and photography with your message. You see how the key section looks before we build the rest.', 'Confirm the visual direction and send one consolidated round of feedback.', 'Brand palette','Hero image','Design preview'],
@@ -29,7 +29,7 @@ const guides = [
       'Name the person supplying each asset and set deadlines for content and feedback.',
       'Agree on revision rounds, launch criteria and the metric we will track.'],
     sign:'Sign the scope and confirm the kickoff date. If you request new work later, we send the cost and timing change for written approval first.',
-    money:'Example only for a $200 build — $80 at kickoff, $60 after design approval and $60 before launch. Your signed proposal sets the actual terms.'
+    money:'A sample schedule is 40% at kickoff, 30% after design approval and 30% before launch. Your signed proposal sets the actual terms.'
   },
   {
     time:'2 to 4 days',result:'A section map and mobile wireframe',
@@ -48,7 +48,7 @@ const guides = [
       'Check photo crops, contrast and the prominence of the main action.',
       'Collect feedback from your team in one list, grouped by section.',
       'Review the revised design against the agreed brief.'],
-    sign:'Have your decision maker approve the final visual direction in writing. Essential includes one revision round. Growth and Signature include two.',
+    sign:'Have your decision maker approve the final visual direction in writing. Essential includes one revision round, Growth includes two and Signature includes three.',
     money:'Under the sample payment schedule, 30% is due at design approval. Additional revisions require an agreed quote.'
   },
   {
@@ -92,15 +92,32 @@ const guides = [
       'Record who handles future updates, backups and changes to the page.',
       'Compare first month calls, inquiries or bookings with the goal from discovery.'],
     sign:'Acknowledge receipt of the site and account access in writing. Confirm the support period and choose whether you want ongoing care.',
-    money:'The proposal sets the defect correction period. Monthly care is optional and starts at $99*. New features can be quoted separately.'
+    money:'The proposal sets the defect correction period. Monthly care is optional and starts at $43.95* per month. New features can be quoted separately.'
   }
 ]
 const plans = [
- ['Essential',200,'For a first online presence.', 'Up to 3 sections','A studio layout with your text and images','Call or email button','1 revision round',[]],
- ['Growth',400,'For businesses collecting inquiries.', 'Up to 5 sections','Custom colors and typography','Inquiry form and basic search setup','2 revision rounds',[0,1]],
- ['Signature',650,'For businesses taking appointments.', 'Up to 7 sections','Everything in Growth','Booking integration and photo gallery','2 revision rounds',[0,1,2,3]]
+ {name:'Essential',low:199,high:399,goal:'Get found and contacted',lead:'Give referrals a place to see your work and reach you.',features:['Up to 4 sections using a studio layout','Your colors, logo and supplied content','Up to 6 photos and a testimonial','Inquiry form, direct call and social links','Search title and description','1 round of revisions'],included:[]},
+ {name:'Growth',low:599,high:999,goal:'Turn visits into bookings',lead:'Let customers compare services, see proof and reserve a time.',features:['Everything in Essential, up to 6 sections','Custom layout and a gallery of up to 15 photos','Copywriting for 3 key sections','Connect your existing booking calendar','Track inquiries and booking clicks','2 rounds of revisions'],included:[0,1,2,3,4]},
+ {name:'Signature',low:1499,high:2499,goal:'Launch a premium campaign',lead:'Give a high value offer its own story and a measurable sales path.',features:['Everything in Growth, up to 8 sections','Brand strategy workshop and full page copy','A featured case study and supplied video','Connect one CRM and an inquiry follow-up email','Campaign tracking and a 30 day results review','3 rounds of revisions'],included:[0,1,2,3,4,5,6]}
 ]
-const extras = [['Inquiry form',100],['Search titles and descriptions',75],['Booking integration',150],['Photo gallery',100],['Copywriting for up to 3 sections',150],['Additional page section',50],['Analytics setup',75]]
+const extras=[['Expanded photo gallery',99],['Booking integration',149],['Copywriting for 3 sections',199],['Inquiry and booking analytics',99],['Custom section layout',149],['CRM connection and follow-up email',299],['Campaign tracking and 30 day review',249],['One extra section',79]]
+const goals=[
+ ['My story','about','Introduce the person behind the business. Lead with a portrait, your story and a personal invitation to connect.'],
+ ['My work','photo','Let the work speak first. Open with a featured project, showcase your range and offer a clear booking action.'],
+ ['My services','consult','Show what customers can hire you for. Pair each service with a deliverable and a way to request a quote.'],
+ ['My results','impact','Lead with evidence. Show what changed for a client, explain your role and invite a similar project.']
+]
+const meetings=[
+ ['Who should see themselves in your story?','A creative brief naming your audience, first impression and primary action.'],
+ ['What must be ready on launch day?','An itemized scope with costs, responsibilities and dates.'],
+ ['What should a visitor see first, second and third?','A mobile page outline with the path to your main action marked.'],
+ ['Which images and words feel most like you?','A visual preview and a list of the revisions we agreed on.'],
+ ['Can a customer complete the action you chose?','A working preview and the status of each integration.'],
+ ['What still needs attention before we publish?','A test report showing fixes, open items and the approval decision.'],
+ ['Are you ready for customers to visit?','The live link and a record of the checks we repeated after publishing.'],
+ ['Who will manage updates and measure results?','Your owner guide, account access checklist and optional care plan.']
+]
+const range=(plan,add=0)=>money(plan.low+add)+'–'+money(plan.high+add)
 const pad=n=>String(n).padStart(2,'0')
 const money=n=>'$'+n.toLocaleString('en-US')
 // Each public frame has one phase, page, teaching point and three callouts.
@@ -115,7 +132,7 @@ const examples = [
  [3,'photo','Photography','/service/photography','The portrait anchors the photography page while the surrounding work shows the range of the portfolio. We review image crops and make sure the booking button stands out.','Gallery','Booking','Portrait'],
  [3,'design','Graphic Design','/service/graphic-design','The graphic design page uses angled posters, a central portrait and bold type. We choose which elements should draw attention first and check that the artwork stays readable on phones.','Typography','Explore work','Artwork'],
  [4,'film','Videography','/service/videography','The film page brings widescreen playback and film selection together. We build and connect the interactions in your scope, then test how they behave on different screens.','Film selection','Controls','Film title'],
- [5,'web','Web Design pricing','/service/web-design#packages','Try the calculator below. Adding a $100 inquiry form to Essential should change $200 to $300. Switching to Growth should show $400 because the form is included. This is the kind of customer journey we test.','Packages','Estimate','Add-ons'],
+ [5,'web','Web Design pricing','/service/web-design#packages','Try the calculator below. Add booking to Essential and watch the estimate rise by $149. Switch to Growth and the booking charge disappears because scheduling is included. This is the kind of customer journey we test.','Signature','Growth','Essential'],
  [6,'entry','Landing page','/','The first public screen invites visitors to enter the portfolio. At launch we open the live address, follow the main button and confirm that the next page and its images load.','Brand','Entry button','First impression'],
  [7,'gallery','Destiny XVI gallery','/destiny-xvi/index.html','This gallery gives a client a dedicated link to share. At handoff we walk through the finished experience, confirm access and explain how to request updates.','Gallery menu','Photo controls','Story link']
 ]
@@ -125,7 +142,7 @@ const targets={
  consult:[[85,42],[83,83],[28,29]],impact:[[81,39],[77,86],[16,88]],
  home:[[81,23],[75,63],[19,89]],writing:[[76,9],[81,83],[29,70]],
  photo:[[82,45],[60,81],[44,60]],design:[[77,26],[60,81],[22,61]],
- film:[[86,19],[85,92],[17,94]],web:[[82,31],[67,89],[18,86]],
+ film:[[86,19],[85,92],[17,94]],web:[[81,52],[50,69],[23,70]],
  entry:[[68,39],[55,71],[16,67]],gallery:[[84,6],[62,85],[55,93]]
 }
 const pageImage=example=>'/web-examples/'+example[1]+'.jpg'
@@ -161,8 +178,13 @@ export function mountWalkthrough(root,booking){
  root.innerHTML=`
  <div class="theatre">
  <div class="webrow"><span class="eyeline" id="view">ChrisWick　/　Public preview</span><button id="client">Client access ↗</button></div>
- <h1>Website design <i>&amp;</i> development</h1>
- <div class="webrow intro"><span>From first conversation to launch and handoff.</span><button id="jump">One page from $200* ↓</button></div>
+ <div class="webrow intro"><span class="eyeline">Website design &amp; development</span><button id="jump">Compare packages from $199* ↓</button></div>
+ <h1>What do you want to <i>showcase?</i></h1>
+ <p>Choose what customers should notice first. See a ChrisWick example below.</p>
+ <div id="directions" role="group" aria-label="What would you like to showcase?">${goals.map(([label],i)=>`<button data-goal="${i}" aria-pressed="false">${label}</button>`).join('')}</div>
+ <p id="direction" aria-live="polite"></p>
+ <div class="process"><strong>Eight steps guide every meeting.</strong> We review progress and the decision in front of you. After each meeting, you receive a written recap of what changed, what needs your approval and who does what next.</div>
+ <div class="roadmap" role="group" aria-label="Explore the eight project steps">${steps.map(([name],i)=>`<button data-phase="${i}">${pad(i+1)}　${name}</button>`).join('')}</div>
  <div id="tour" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Website process. Use left and right arrow keys">
  <div class="orbit"></div>
  <svg class="leaders" aria-hidden="true"></svg>
@@ -171,21 +193,24 @@ export function mountWalkthrough(root,booking){
  <div class="deck"><div aria-live="polite" id="caption"><span class="eyeline" id="step"></span><h2></h2><a id="sourcePage" target="_blank" rel="noopener noreferrer"></a><p id="story"></p><p id="action"></p></div>
  <div class="control"><div><button id="back" aria-label="Previous example">←</button><button id="auto">Play tour</button><button id="next" aria-label="Next example">→</button></div>
  <div class="ticks">${steps.map((s,i)=>`<button aria-label="${s[0]}" title="${s[0]}" data-index="${i}"></button>`).join('')}</div></div></div>
+ <div class="meeting"><div><span class="eyeline" id="meetStep"></span><h3 id="meetQuestion"></h3></div><div><span class="eyeline">Your update</span><p id="meetResult"></p></div></div>
  <details id="phaseGuide">
  <summary><span>Explore This Phase</span><span id="duration"></span></summary>
  <div id="phaseBody" aria-live="polite"></div>
  <div class="guideNav"><button id="fold">Close details ↑</button><button id="continue"></button></div>
  </details>
  </div>
- <section id="packages"><span class="eyeline">Single page websites　/　Pricing</span><h2>Choose your starting point.</h2>
- <p>Every build includes a mobile layout, basic testing, launch on your account and a handoff guide. Supply your own copy and images or request creative support.</p>
- <div class="plans">${plans.map(([name,price,desc,...rest],i)=>`<button aria-pressed="false" data-plan="${i}"><b>${name}</b><span>From ${money(price)}*</span><small>${desc}</small>${rest.slice(0,4).map(r=>`<small>✓　${r}</small>`).join('')}<em></em></button>`).join('')}</div>
- <div class="quote"><div><h3>Optional upgrades</h3><p>Choose only the features you need.</p>
- ${extras.map(([label,price],i)=>`<label><input type="checkbox" value="${i}">${label}<span></span></label>`).join('')}</div>
- <div class="total"><span class="eyeline">Your estimate</span><output aria-live="polite"></output><p id="detail"></p><a id="email">Request this quote ↗</a><a id="book" target="_blank" rel="noopener">Schedule a consultation ↗</a>
- <p>Need photography, video, a store or custom features? Ask for a separate quote.</p></div></div>
- <p class="terms">* All prices are in USD and negotiable based on scope. These estimates cover a single page. Domain registration, hosting and third party subscriptions are separate. We agree on deliverables, timing and final pricing in writing before work begins.</p>
- <details><summary>Optional monthly care from $99*</summary><p>Essential $99* includes hosting oversight, backups, updates and 30 minutes of edits. Growth $249* adds monthly reporting and search monitoring with 2 hours of edits. Executive $499* includes 4 hours of edits, priority support and a monthly planning call. Request care separately.</p></details>
+ <section id="packages"><span class="eyeline">One page websites　/　Negotiable pricing</span><h2>Choose your starting point.</h2>
+ <p>Every package includes the same eight guided steps, mobile design, testing, launch and an owner guide. Choose how much creative and technical support you need.</p>
+ <div class="plans">${plans.map((plan,i)=>`<button aria-pressed="false" data-plan="${i}"><b>${plan.name}</b><strong>${plan.goal}</strong><span>${range(plan)}*</span><small>${plan.lead}</small>${plan.features.map(r=>`<small>✓　${r}</small>`).join('')}<em></em></button>`).join('')}</div>
+ <div class="quote"><div><h3>Make the page yours</h3><p>Add a feature or compare what’s included in the next package.</p>
+ ${extras.map(([label],i)=>`<label><input type="checkbox" value="${i}">${label}<span></span></label>`).join('')}</div>
+ <div class="total"><span class="eyeline">Estimated one-time build</span><output aria-live="polite"></output><p id="detail"></p>
+ <label class="careOffer"><input type="checkbox" id="care">Request monthly care from $43.95*</label>
+ <p id="recurring"></p><a id="email">Request a written quote ↗</a><a id="book" target="_blank" rel="noopener">Schedule a consultation ↗</a>
+ <p>Need original photography, video production or an online store? Ask for a separate quote.</p></div></div>
+ <p class="terms">* All prices are in USD and negotiable. The final quote depends on the number of sections, content readiness and integration complexity. Selected extras increase both ends of the range. Domain registration, hosting and third party subscriptions are separate.</p>
+ <details><summary>Optional monthly care from $43.95* per month</summary><p>Essential starts at $43.95* per month for hosting oversight, backup checks, routine updates and up to 30 minutes of edits. Growth at $249* adds monthly reporting and search monitoring with 2 hours of edits. Executive at $499* includes 4 hours of edits, priority support and a monthly planning call. Care is billed separately only after you approve a plan.</p></details>
  </section>
  <dialog><button id="dismiss">Close ×</button><h2>Client access</h2><p>Open the encrypted review file from ChrisWick. Your file and key stay in this browser tab.</p>
  <form id="open"><label>Review file<input type="file" required accept=".cwreview" /></label><label>Separate access key<input type="password" autocomplete="off" required /></label><button>Open review</button></form>
@@ -195,7 +220,7 @@ export function mountWalkthrough(root,booking){
  ${steps.map(([name])=>`<label>${name}<textarea aria-label="${name} notes" maxlength="1200" placeholder="Client notes"></textarea><input type="file" aria-label="${name} image" accept="image/png,image/jpeg,image/webp"></label>`).join('')}
  <button>Encrypt review file</button></form>
  <div id="export" hidden><a download="project.cwreview">Download encrypted review</a><label>Save this key and share it separately<input readonly /></label><p>Closing this window clears the key and form.</p></div></details><p id="feedback" role="alert"></p></dialog>`
- let index=0,timer,project=null,url,session=0,selected=0
+ let goal=null,index=0,timer,project=null,url,session=0,selected=0
  let frames=[],screens=[],position=0
  const ticks=all('.ticks button')
  function buildFrames(){
@@ -263,6 +288,10 @@ export function mountWalkthrough(root,booking){
    })
    ticks.forEach((el,i)=>el.setAttribute('aria-current',String(i===index)))
    const [name,title,story,action,...tags]=steps[index]
+   all('[data-phase]').forEach((el,i)=>el.setAttribute('aria-current',String(i===index)))
+   $('#meetStep').textContent='Meeting focus · '+name
+   $('#meetQuestion').textContent=meetings[index][0]
+   $('#meetResult').textContent=meetings[index][1]
    const g=guides[index]
    $('#duration').textContent='Est. '+g.time
    $('#phaseBody').innerHTML=`
@@ -291,6 +320,18 @@ export function mountWalkthrough(root,booking){
  function move(phase){pause();show(frames.findIndex(item=>item[0]===phase))}
  function shift(delta){pause();show(position+delta)}
  all('[data-index]').forEach(el=>el.onclick=()=>move(Number(el.dataset.index)))
+ function focusTour(){
+   guide.open=false
+   $('#tour').scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'})
+ }
+ all('[data-goal]').forEach((el,i)=>el.onclick=()=>{
+   goal=i
+   all('[data-goal]').forEach((option,j)=>option.setAttribute('aria-pressed',String(i===j)))
+   $('#direction').textContent=goals[i][2]
+   pause();show(examples.findIndex(e=>e[1]===goals[i][1]))
+   update()
+ })
+ all('[data-phase]').forEach((el,i)=>el.onclick=()=>{move(i);focusTour()})
  $('#back').onclick=()=>shift(-1)
  $('#next').onclick=()=>shift(1)
  $('#auto').onclick=()=>{
@@ -309,23 +350,35 @@ export function mountWalkthrough(root,booking){
  $('#jump').onclick=()=>{pause();$('#packages').scrollIntoView({behavior:reduce.matches?'instant':'smooth'})}
  $('#book').href=booking
  function update(){
-  const [name,price,,,,,,included]=plans[selected]
-  let total=price,chosen=[]
-  all('[data-plan]').forEach((el,i)=>{el.setAttribute('aria-pressed',String(i===selected));el.querySelector('em').textContent=i===selected?'Selected ✓':'Select package →'})
-  all('.quote input').forEach((el,i)=>{
-   el.disabled=included.includes(i)
-   el.nextElementSibling.textContent=el.disabled?'Included':'+'+money(extras[i][1])+'*'
-   if(el.checked&&!el.disabled){total+=extras[i][1];chosen.push(extras[i][0])}
-  })
-  $('output').textContent=money(total)+'*'
-  $('#detail').textContent=[name,...chosen].join(' · ')
-  $('#email').href='mailto:chriswickproductions@gmail.com?subject=One%20page%20website%20inquiry&body='+encodeURIComponent('Hi Christopher,\n\nI’m interested in '+name+'.\nOptional additions: '+(chosen.join(', ')||'None')+'\nEstimated build: '+money(total)+' (negotiable)\n\nBusiness name: \nTarget launch: \nOther requests: ')
+   const plan=plans[selected]
+   let add=0,chosen=[]
+   all('[data-plan]').forEach((el,i)=>{
+     el.setAttribute('aria-pressed',String(i===selected))
+     el.querySelector('em').textContent=i===selected?'Selected ✓':'Choose '+plans[i].name+' →'
+   })
+   all('.quote input[value]').forEach((el,i)=>{
+     el.disabled=plan.included.includes(i)
+     el.nextElementSibling.textContent=el.disabled?'Included':'+'+money(extras[i][1])+'*'
+     if(el.checked&&!el.disabled){add+=extras[i][1];chosen.push(extras[i][0])}
+   })
+   const estimate=range(plan,add)
+   const care=$('#care').checked?'Requested separately from $43.95 per month':'No monthly care selected'
+   $('output').textContent=estimate+'*'
+   $('#detail').textContent=[plan.name,...chosen].join(' · ')
+   $('#recurring').textContent=care
+   $('#email').href='mailto:chriswickproductions@gmail.com?subject=One%20page%20website%20inquiry&body='+encodeURIComponent([
+    'Hi Christopher,','','I’m interested in '+plan.name+'.','I want to showcase: '+(goal===null?'Let’s discuss':goals[goal][0]),
+    'Optional additions: '+(chosen.join(', ')||'None'),'Estimated build: '+estimate+' (negotiable)','Care: '+care,
+    '','Business name: ','Target launch: ','Other requests: '
+   ].join('\n'))
  }
  all('[data-plan]').forEach((el,i)=>el.onclick=()=>{selected=i;update()})
  all('.quote input').forEach(el=>el.onchange=update)
  const dialog=$('dialog')
  function present(data){
    project=data
+   $('#directions').hidden=!!data
+   $('#direction').hidden=!!data
    $('#view').textContent=data?'Private review / '+data.name:'ChrisWick　/　Public preview'
    $('#client').textContent=data?'Close review ×':'Client access ↗'
    buildFrames()

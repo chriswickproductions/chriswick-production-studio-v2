@@ -115,3 +115,36 @@
 }
 .cw-web .leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1px 2px #000)}
 .cw-web .orbit:not(.private) ~ .traces span:before,.cw-web .orbit:not(.private) ~ .traces span:after{display:none}
+.cw-web .intro{margin-top:22px}
+.cw-web #directions,.cw-web .roadmap{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.cw-web #directions[hidden]{display:none}
+.cw-web #directions button{border:1px solid #ffffff50;border-radius:40px;padding:10px 20px;font-weight:500}
+.cw-web #directions [aria-pressed=true]{background:var(--honey);color:#181011}
+.cw-web #direction{color:var(--honey)}
+.cw-web .process{line-height:1.55;color:#dbd2ce;border-left:2px solid var(--honey);padding:0 18px;margin:26px 0 18px;max-width:94ch}
+.cw-web .process strong{color:white}
+.cw-web .roadmap{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:0}
+.cw-web .roadmap button{font-size:14px;padding:12px 0;border-top:2px solid var(--hair);text-align:left}
+.cw-web .roadmap [aria-current=true]{color:var(--honey);border-color:currentColor}
+.cw-web .meeting{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;padding:26px;margin:26px 0 0;border:1px solid #ebc48850;border-radius:12px;background:linear-gradient(110deg,#35201e,#161417)}
+.cw-web .meeting h3,.cw-web .meeting p{margin:8px 0 0}
+.cw-web .meeting h3{font:normal clamp(23px,2vw,30px)/1.15 Georgia,serif;letter-spacing:0}
+.cw-web .plans button{min-width:0;padding:clamp(18px,1.6vw,28px)}
+.cw-web .plans b{font:600 14px monospace;color:var(--honey);letter-spacing:.1em;text-transform:uppercase}
+.cw-web .plans strong{font-size:clamp(18px,1.55vw,24px);line-height:1.18;letter-spacing:-.03em}
+.cw-web .plans span,.cw-web output{font-size:clamp(26px,2.35vw,36px);line-height:1.25}
+.cw-web .plans small{line-height:1.42}
+.cw-web .plans small:first-of-type{border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:4px;min-height:4.2em}
+.cw-web .plans button:hover{border-color:var(--honey);color:white}
+.cw-web .careOffer{color:var(--honey)}
+.cw-web #recurring{font-size:14px}
+.cw-web .quote label span{white-space:nowrap}
+@media(max-width:1180px){.cw-web .roadmap{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:720px){
+ .cw-web .meeting{grid-template-columns:1fr;gap:18px;padding:18px}
+ .cw-web #directions,.cw-web .roadmap{display:grid;grid-template-columns:repeat(2,1fr)}
+ .cw-web #directions button{padding:10px}
+ .cw-web .roadmap button{padding:8px 0}
+ .cw-web .plans small:first-of-type{min-height:0}
+ .cw-web .quote label{font-size:15px;gap:8px}
+}
