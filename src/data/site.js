@@ -69,6 +69,16 @@ export const services = [
     hero: '/assets/images/chris-portrait.png',
     deliverables: ['Creative direction', 'Content audits', 'Campaign planning', 'Brand positioning', 'Production roadmaps'],
   },
+  {
+    slug: 'web-design',
+    code: 'CW-06',
+    title: 'Web Design',
+    subtitle: 'Strategy · Design · Development',
+    short: 'See how a visitor goes from discovering your business to making a booking. Walk through each stage and compare website packages.',
+    accent: '#d7b36a',
+    hero: '/assets/images/interview-film.jpg',
+    deliverables: ['Website development', 'Client walkthrough', 'Pricing and packages', 'Website maintenance'],
+  },
 ]
 
 export const portfolio = [
@@ -84,6 +94,6 @@ export const terminalLines = [
   ['PORTFOLIO', 'CHRISTOPHER GLOETZEL'],
   ['INQUIRIES', 'OPEN'],
   ['REGION', 'NORTH CAROLINA'],
-  ['SERVICES', '05'],
+  ['SERVICES', '06'],
   ['FOCUS', 'COMMUNICATIONS'],
 ]
