@@ -1,5 +1,6 @@
 # Autonomous production governance
-All eight agents may implement bounded changes on task branches and open PRs. This supersedes report-only assignment scope, not existing approval restrictions.
+All nine agents may implement bounded changes on task branches and open PRs. This supersedes report-only assignment scope, not existing approval restrictions.
+Full-Stack Web Development owns approved application implementation; existing specialists retain their bounded authority and independent review responsibilities. See [Copilot integration architecture](copilot-integration.md). Adding a profile does not authorize new sessions, dispatch workflow changes or a release.
 ## Risk levels
 - Low: documentation and internal reports only initially; public metadata, copy, images and accessibility changes require independent review until dedicated regression coverage exists.
 - Moderate: public UI, content, media, routing, SEO, dependencies and application code. Independent human review, passing checks and verified preview required.
