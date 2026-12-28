@@ -1,0 +1,11 @@
+// Branch preview for the public Vite build only.
+// Production uses the explicit --config wrangler.worker.json command.
+{
+  "name": "chriswick-production-studio-v2",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "previews": {}
+}
