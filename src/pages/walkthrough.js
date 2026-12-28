@@ -1,5 +1,5 @@
 const steps = [
-  ['Discovery','Who should your page reach?', 'We start with your audience and the action you want them to take. For ChrisWick, one goal is a project inquiry.', 'Tell us who you serve, what you offer and what a good inquiry looks like.', 'Audience','Primary action','Creative brief'],
+  ['Discovery','Who should your page reach?', 'We start with your audience and the action you want them to take. We choose a result you can measure, such as appointment requests in the first month.', 'Tell us who you serve, what you offer and what a good inquiry looks like.', 'Audience','Primary action','Creative brief'],
   ['Scope','What belongs on the page?', 'We agree on sections, features, delivery dates and costs. Your proposal identifies who supplies the text, photographs and account access.', 'Approve the scope, payment schedule and any recurring fees before work starts.', 'Deliverables','Optional work','Written estimate'],
   ['Structure','Follow the visitor’s path.', 'We sketch where the headline, services, examples and contact details will go. The layout shows how a visitor can reach you from a phone.', 'Review the section order and the route to your main action.', 'Navigation','Contact path','Page outline'],
   ['Design','Give the page a visual voice.', 'We pair type, color and photography with your message. You see how the key section looks before we build the rest.', 'Confirm the visual direction and send one consolidated round of feedback.', 'Brand palette','Hero image','Design preview'],
@@ -104,10 +104,10 @@ const plans = [
 const extras=[['Expanded photo gallery',8999],['Booking integration',14999],['Copywriting for 3 sections',18999],['Inquiry and booking analytics',8999],['Custom section layout',14999],['CRM connection and follow-up email',28999],['Campaign tracking and 30 day review',24999],['One extra section',7999]]
 const growthBundle=plans[1].included.reduce((sum,i)=>sum+extras[i][1],plans[0].low)
 const goals=[
- ['My story','about','Introduce the person behind the business. Lead with a portrait, your story and a personal invitation to connect.'],
- ['My work','photo','Let the work speak first. Open with a featured project, showcase your range and offer a clear booking action.'],
- ['My services','consult','Show what customers can hire you for. Pair each service with a deliverable and a way to request a quote.'],
- ['My results','impact','Lead with evidence. Show what changed for a client, explain your role and invite a similar project.']
+ ['My story','Introduce the person behind the business. Lead with a portrait, your story and a personal invitation to connect.'],
+ ['My work','Let the work speak first. Open with a featured project, showcase your range and offer a clear booking action.'],
+ ['My services','Show what customers can hire you for. Pair each service with a deliverable and a way to request a quote.'],
+ ['My results','Lead with evidence. Show what changed for a client, explain your role and invite a similar project.']
 ]
 const meetings=[
  ['Who should see themselves in your story?','A creative brief naming your audience, first impression and primary action.'],
@@ -122,32 +122,17 @@ const meetings=[
 const range=(plan,add=0)=>money(plan.low+add)+'–'+money(plan.high+add)
 const pad=n=>String(n).padStart(2,'0')
 const money=cents=>(cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'})
-// Each public frame has one phase, page, teaching point and three callouts.
-// Private reviews keep the existing eight-frame file format.
-const examples = [
- [0,'about','About','/about','The About page pairs Christopher’s portrait with his background in communications. We start by asking who needs to trust your business and what they want to know before they reach out.','Credentials','Contact','Portrait'],
- [0,'social','Social Media Campaigns','/service/social-media-campaigns','The campaign page pairs a vertical reel with audience data. We use evidence like this to decide who your website should reach and what visitors should do next.','Audience','Campaign goal','Reel'],
- [1,'consult','Consultation','/service/consultation','The consultation page lists specific deliverables. We use the same approach in your proposal so you know which services, revisions and launch tasks are included.','Deliverables','Next service','Scope'],
- [1,'impact','Expertise & Impact','/qualifications','The expertise page puts results beside the work behind them. Before designing your page, we agree on one outcome to track, such as qualified inquiries or bookings.','Experience','Partnerships','Results'],
- [2,'home','Home','/home','The home page gives a visitor three paths to explore services, review qualifications or discuss a project. We map the shortest route from your headline to a customer action.','Studio identity','Portrait','Service links'],
- [2,'writing','Writing & Publications','/about#writing','A short headline, a summary and a link give readers a way to scan each publication. We organize your content so visitors can choose what to read without opening every item.','Navigation','Article links','Headlines'],
- [3,'photo','Photography','/service/photography','The portrait anchors the photography page while the surrounding work shows the range of the portfolio. We review image crops and make sure the booking button stands out.','Gallery','Booking','Portrait'],
- [3,'design','Graphic Design','/service/graphic-design','The graphic design page uses angled posters, a central portrait and bold type. We choose which elements should draw attention first and check that the artwork stays readable on phones.','Typography','Explore work','Artwork'],
- [4,'film','Videography','/service/videography','The film page brings widescreen playback and film selection together. We build and connect the interactions in your scope, then test how they behave on different screens.','Film selection','Controls','Film title'],
- [5,'web','Web Design pricing','/service/web-design#packages','Try the calculator below. Add booking to Essential and watch the estimate rise by $149.99. Switch to Growth and the booking charge disappears because scheduling is included. This is the kind of customer journey we test.','Signature','Growth','Essential'],
- [6,'entry','Landing page','/','The first public screen invites visitors to enter the portfolio. At launch we open the live address, follow the main button and confirm that the next page and its images load.','Brand','Entry button','First impression'],
- [7,'gallery','Destiny XVI gallery','/destiny-xvi/index.html','This gallery gives a client a dedicated link to share. At handoff we walk through the finished experience, confirm access and explain how to request updates.','Gallery menu','Photo controls','Story link']
+// One agenda for each development stage, in review-file order.
+const agendas = [
+ ['Who you want to reach','What makes your offer different','What visitors should do next','Creative brief'],
+ ['Which features you need at launch','Who supplies text, photos and access','Budget, deadlines and revisions','Itemized proposal'],
+ ['What visitors see first','Where to place services and proof','How customers reach you on mobile','Page outline'],
+ ['The mood, colors and typography','Which images tell your story','What to change before we build','Design preview'],
+ ['How the page adapts to each screen','How forms and booking tools connect','Where customer inquiries arrive','Working preview'],
+ ['Mobile layout, speed and accessibility','Test inquiries from click to inbox','Final edits and approval to publish','Test report'],
+ ['Domain access and launch timing','How to restore the previous site','Live checks of links and forms','Live website link'],
+ ['Your logins and editing tools','Renewal dates and optional support','How to track inquiries after launch','Owner guide']
 ]
-// Percentage targets in each page capture, ordered top right, bottom right, bottom left.
-const targets={
- about:[[75,31],[62,85],[26,65]],social:[[77,50],[60,80],[27,62]],
- consult:[[85,42],[83,83],[28,29]],impact:[[81,39],[77,86],[16,88]],
- home:[[81,23],[75,63],[19,89]],writing:[[76,9],[81,83],[29,70]],
- photo:[[82,45],[60,81],[44,60]],design:[[77,26],[60,81],[22,61]],
- film:[[86,19],[85,92],[17,94]],web:[[81,52],[50,69],[23,70]],
- entry:[[68,39],[55,71],[16,67]],gallery:[[84,6],[62,85],[55,93]]
-}
-const pageImage=example=>'/web-examples/'+example[1]+'.jpg'
 const encode=bytes=>btoa(Array.from(bytes,n=>String.fromCharCode(n)).join(''))
 const decode=str=>Uint8Array.from(atob(str),c=>c.charCodeAt(0))
 const algo='AES-GCM'
@@ -179,10 +164,10 @@ export function mountWalkthrough(root,booking){
  const all=s=>[...root.querySelectorAll(s)]
  root.innerHTML=`
  <div class="theatre">
- <div class="webrow"><span class="eyeline" id="view">ChrisWick　/　Public preview</span><button id="client">Client access ↗</button></div>
+ <div class="webrow"><span class="eyeline" id="view">ChrisWick　/　Client walkthrough</span><button id="client">Client access ↗</button></div>
  <div class="webrow intro"><span class="eyeline">Website design &amp; development</span><button id="jump">Compare packages from ${money(plans[0].low)}* ↓</button></div>
  <h1>What do you want to <i>showcase?</i></h1>
- <p>Choose what customers should notice first. See a ChrisWick example below.</p>
+ <p>Choose what visitors should notice first. Then walk through the eight stages of your website project.</p>
  <div id="directions" role="group" aria-label="What would you like to showcase?">${goals.map(([label],i)=>`<button data-goal="${i}" aria-pressed="false">${label}</button>`).join('')}</div>
  <p id="direction" aria-live="polite"></p>
  <div class="process"><strong>Eight steps guide every meeting.</strong> We review progress and the decision in front of you. After each meeting, you receive a written recap of what changed, what needs your approval and who does what next.</div>
@@ -192,12 +177,12 @@ export function mountWalkthrough(root,booking){
  <svg class="leaders" aria-hidden="true"></svg>
  <div class="traces" aria-hidden="true"><span></span><span></span><span></span></div>
  </div>
- <div class="deck"><div aria-live="polite" id="caption"><span class="eyeline" id="step"></span><h2></h2><a id="sourcePage" target="_blank" rel="noopener noreferrer"></a><p id="story"></p><p id="action"></p></div>
- <div class="control"><div><button id="back" aria-label="Previous example">←</button><button id="auto">Play tour</button><button id="next" aria-label="Next example">→</button></div>
+ <div class="deck"><div aria-live="polite" id="caption"><span class="eyeline" id="step"></span><h2></h2><p id="story"></p><p id="action"></p></div>
+ <div class="control"><div><button id="back" aria-label="Previous stage">←</button><button id="auto">Play tour</button><button id="next" aria-label="Next stage">→</button></div>
  <div class="ticks">${steps.map((s,i)=>`<button aria-label="${s[0]}" title="${s[0]}" data-index="${i}"></button>`).join('')}</div></div></div>
  <div class="meeting"><div><span class="eyeline" id="meetStep"></span><h3 id="meetQuestion"></h3></div><div><span class="eyeline">Your update</span><p id="meetResult"></p></div></div>
  <details id="phaseGuide">
- <summary><span>Explore This Phase</span><span id="duration"></span></summary>
+ <summary><span>View the meeting agenda</span><span id="duration"></span></summary>
  <div id="phaseBody" aria-live="polite"></div>
  <div class="guideNav"><button id="fold">Close details ↑</button><button id="continue"></button></div>
  </details>
@@ -218,26 +203,37 @@ export function mountWalkthrough(root,booking){
  <dialog><button id="dismiss">Close ×</button><h2>Client access</h2><p>Open the encrypted review file from ChrisWick. Your file and key stay in this browser tab.</p>
  <form id="open"><label>Review file<input type="file" required accept=".cwreview" /></label><label>Separate access key<input type="password" autocomplete="off" required /></label><button>Open review</button></form>
  <details><summary>Prepare a client review</summary>
- <p>Add project notes or landscape images for any stage. Blank stages use the public example. Use PNG, JPEG or WebP up to 18 MB total.</p>
+ <p>Add project notes or landscape images for any stage. Blank stages keep their meeting slides. Use PNG, JPEG or WebP up to 18 MB total.</p>
  <form id="create"><label>Project name<input required maxlength="90" /></label>
  ${steps.map(([name])=>`<label>${name}<textarea aria-label="${name} notes" maxlength="1200" placeholder="Client notes"></textarea><input type="file" aria-label="${name} image" accept="image/png,image/jpeg,image/webp"></label>`).join('')}
  <button>Encrypt review file</button></form>
  <div id="export" hidden><a download="project.cwreview">Download encrypted review</a><label>Save this key and share it separately<input readonly /></label><p>Closing this window clears the key and form.</p></div></details><p id="feedback" role="alert"></p></dialog>`
  let goal=null,index=0,timer,project=null,url,session=0,selected=0
- let frames=[],screens=[],position=0
+ let screens=[],position=0
  const ticks=all('.ticks button')
  function buildFrames(){
    $('.orbit').classList.toggle('private',!!project)
-   frames=project?steps.map((_,i)=>examples.find(e=>e[0]===i)):examples
-   screens=frames.map((example,k)=>{
-     const el=document.createElement('button')
+   screens=steps.map(([name],k)=>{
+     const el=document.createElement('div')
      el.className='screen'
-     el.type='button'
-     const image=new Image()
-     image.src=project?.frames[example[0]].image||pageImage(example)
-     image.alt=''
-     image.decoding='async'
-     el.append(image)
+
+     const custom=project?.frames[k].image
+     if(custom){
+       const image=new Image()
+       image.src=custom
+       image.alt=name+' project review'
+       el.append(image)
+     }else{
+       const agenda=agendas[k]
+       el.style.setProperty('--hue',[23,352,195,276,213,165,32,18][k])
+       el.innerHTML=`<span class="paper">
+        <span class="folio">Stage ${pad(k+1)} / 08</span>
+        <span class="subject">${name}</span>
+        <span class="topics">${agenda.slice(0,3).map((topic,j)=>`<span><i>${pad(j+1)}</i>${topic}</span>`).join('')}</span>
+        <span class="takeaway">You receive <b>${agenda[3]}</b></span>
+        <span class="meter">${steps.map((_,j)=>`<i class="${j<=k?'lit':''}"></i>`).join('')}</span>
+       </span>`
+     }
      el.onclick=()=>{pause();show(k)}
      return el
    })
@@ -265,7 +261,7 @@ export function mountWalkthrough(root,booking){
    const svg=$('.leaders'),w=svg.clientWidth,h=svg.clientHeight
    if(project){svg.innerHTML='';return}
    const sw=screens[position].offsetWidth,sh=screens[position].offsetHeight
-   const points=targets[frames[position][1]]
+   const points=[[90,15],[91,88],[6,88]]
    svg.innerHTML=all('.traces span').map((label,i)=>{
      const x=label.offsetLeft+(i===2?label.offsetWidth+6:-6)
      const y=label.offsetTop+label.offsetHeight/2
@@ -278,16 +274,16 @@ export function mountWalkthrough(root,booking){
  const observer=new ResizeObserver(drawLines)
  observer.observe($('#tour'))
  function show(n){
-   const count=frames.length
+   const count=steps.length
    position=(n+count)%count
-   const example=frames[position]
-   index=example[0]
+   index=position
    screens.forEach((el,i)=>{
      const d=(i-position+count*1.5)%count-count/2
      el.style.setProperty('--d',d)
      el.dataset.pos=Math.abs(d)>1?'out':d===0?'center':'side'
      el.tabIndex=-1
-     el.setAttribute('aria-hidden','true')
+     el.setAttribute('aria-hidden',String(d!==0))
+     el.setAttribute('role',d===0?'group':'button')
    })
    ticks.forEach((el,i)=>el.setAttribute('aria-current',String(i===index)))
    const [name,title,story,action,...tags]=steps[index]
@@ -308,19 +304,15 @@ export function mountWalkthrough(root,booking){
     </aside>`
    $('#continue').textContent=index===7?'Compare packages ↓':'Next · '+steps[index+1][0]+' →'
    const frame=project?.frames[index]
-   $('#step').textContent=pad(index+1)+' / 08　'+name+(project&&!frame.image&&!frame.note?' · ChrisWick example':'')
+   $('#step').textContent=pad(index+1)+' / 08　'+name
    $('#caption h2').textContent=title
-   const link=$('#sourcePage')
-   link.hidden=!!frame?.image
-   link.href=example[3]
-   link.textContent=(project?'ChrisWick example':('Example '+pad(position+1)+' / '+frames.length))+'　'+example[2]+' ↗'
-   $('#story').textContent=frame?.note||(project?story:example[4])
+   $('#story').textContent=frame?.note||story
    $('#action').textContent='Your part · '+action
-   all('.traces span').forEach((el,i)=>el.textContent=project?tags[i]:example[5+i])
+   all('.traces span').forEach((el,i)=>el.textContent=tags[i])
    drawLines()
    $('.traces').getAnimations({subtree:true}).forEach(a=>{if(a.animationName==='traceIn'){a.cancel();a.play()}})
  }
- function move(phase){pause();show(frames.findIndex(item=>item[0]===phase))}
+ function move(phase){pause();show(phase)}
  function shift(delta){pause();show(position+delta)}
  all('[data-index]').forEach(el=>el.onclick=()=>move(Number(el.dataset.index)))
  function focusTour(){
@@ -330,8 +322,8 @@ export function mountWalkthrough(root,booking){
  all('[data-goal]').forEach((el,i)=>el.onclick=()=>{
    goal=i
    all('[data-goal]').forEach((option,j)=>option.setAttribute('aria-pressed',String(i===j)))
-   $('#direction').textContent=goals[i][2]
-   pause();show(examples.findIndex(e=>e[1]===goals[i][1]))
+   $('#direction').textContent=goals[i][1]
+   pause()
    update()
  })
  all('[data-phase]').forEach((el,i)=>el.onclick=()=>{move(i);focusTour()})
@@ -388,7 +380,7 @@ export function mountWalkthrough(root,booking){
    project=data
    $('#directions').hidden=!!data
    $('#direction').hidden=!!data
-   $('#view').textContent=data?'Private review / '+data.name:'ChrisWick　/　Public preview'
+   $('#view').textContent=data?'Private review / '+data.name:'ChrisWick　/　Client walkthrough'
    $('#client').textContent=data?'Close review ×':'Client access ↗'
    buildFrames()
    move(0)
