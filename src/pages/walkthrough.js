@@ -119,6 +119,15 @@ const examples = [
  [6,'entry','Landing page','/','The first public screen invites visitors to enter the portfolio. At launch we open the live address, follow the main button and confirm that the next page and its images load.','Brand','Entry button','First impression'],
  [7,'gallery','Destiny XVI gallery','/destiny-xvi/index.html','This gallery gives a client a dedicated link to share. At handoff we walk through the finished experience, confirm access and explain how to request updates.','Gallery menu','Photo controls','Story link']
 ]
+// Percentage targets in each page capture, ordered top right, bottom right, bottom left.
+const targets={
+ about:[[75,31],[62,85],[26,65]],social:[[77,50],[60,80],[27,62]],
+ consult:[[85,42],[83,83],[28,29]],impact:[[81,39],[77,86],[16,88]],
+ home:[[81,23],[75,63],[19,89]],writing:[[76,9],[81,83],[29,70]],
+ photo:[[82,45],[60,81],[44,60]],design:[[77,26],[60,81],[22,61]],
+ film:[[86,19],[85,92],[17,94]],web:[[82,31],[67,89],[18,86]],
+ entry:[[68,39],[55,71],[16,67]],gallery:[[84,6],[62,85],[55,93]]
+}
 const pageImage=example=>'/web-examples/'+example[1]+'.jpg'
 const encode=bytes=>btoa(Array.from(bytes,n=>String.fromCharCode(n)).join(''))
 const decode=str=>Uint8Array.from(atob(str),c=>c.charCodeAt(0))
@@ -156,6 +165,7 @@ export function mountWalkthrough(root,booking){
  <div class="webrow intro"><span>From first conversation to launch and handoff.</span><button id="jump">One page from $200* ↓</button></div>
  <div id="tour" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Website process. Use left and right arrow keys">
  <div class="orbit"></div>
+ <svg class="leaders" aria-hidden="true"></svg>
  <div class="traces" aria-hidden="true"><span></span><span></span><span></span></div>
  </div>
  <div class="deck"><div aria-live="polite" id="caption"><span class="eyeline" id="step"></span><h2></h2><a id="sourcePage" target="_blank" rel="noopener noreferrer"></a><p id="story"></p><p id="action"></p></div>
@@ -222,6 +232,23 @@ export function mountWalkthrough(root,booking){
    $('#phaseGuide summary').focus({preventScroll:true})
    reveal()
  }
+ function drawLines(){
+   if(!root.isConnected||!$('#tour'))return
+   const svg=$('.leaders'),w=svg.clientWidth,h=svg.clientHeight
+   if(project){svg.innerHTML='';return}
+   const sw=screens[position].offsetWidth,sh=screens[position].offsetHeight
+   const points=targets[frames[position][1]]
+   svg.innerHTML=all('.traces span').map((label,i)=>{
+     const x=label.offsetLeft+(i===2?label.offsetWidth+6:-6)
+     const y=label.offsetTop+label.offsetHeight/2
+     const tx=(w-sw)/2+sw*points[i][0]/100,ty=(h-sh)/2+sh*points[i][1]/100
+     const elbow=x+(i===2?1:-1)*Math.min(w*.045,Math.abs(x-tx)*.4)
+     return `<path d="M${x} ${y} H${elbow} L${tx} ${ty}" fill="none" stroke="#ffe3b9" stroke-width="1.3"/>
+       <circle cx="${tx}" cy="${ty}" r="5" fill="#fff1cf" stroke="#deaa6b70" stroke-width="6"/>`
+   }).join('')
+ }
+ const observer=new ResizeObserver(drawLines)
+ observer.observe($('#tour'))
  function show(n){
    const count=frames.length
    position=(n+count)%count
@@ -258,6 +285,7 @@ export function mountWalkthrough(root,booking){
    $('#story').textContent=frame?.note||(project?story:example[4])
    $('#action').textContent='Your part · '+action
    all('.traces span').forEach((el,i)=>el.textContent=project?tags[i]:example[5+i])
+   drawLines()
    $('.traces').getAnimations({subtree:true}).forEach(a=>{if(a.animationName==='traceIn'){a.cancel();a.play()}})
  }
  function move(phase){pause();show(frames.findIndex(item=>item[0]===phase))}
@@ -342,5 +370,5 @@ export function mountWalkthrough(root,booking){
  const leave=()=>{clear();if(project)present(null);pause()}
  window.addEventListener('pagehide',leave)
  show(0);update()
- return ()=>{window.removeEventListener('pagehide',leave);leave();root.replaceChildren()}
+ return ()=>{observer.disconnect();window.removeEventListener('pagehide',leave);leave();root.replaceChildren()}
 }

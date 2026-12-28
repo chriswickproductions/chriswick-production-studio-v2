@@ -113,3 +113,5 @@
  .cw-web .guideNav{font-size:14px}
  .cw-web #continue{padding:11px}
 }
+.cw-web .leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1px 2px #000)}
+.cw-web .orbit:not(.private) ~ .traces span:before,.cw-web .orbit:not(.private) ~ .traces span:after{display:none}
