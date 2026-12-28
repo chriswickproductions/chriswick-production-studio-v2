@@ -132,7 +132,7 @@
 .cw-web .plans button{min-width:0;padding:clamp(18px,1.6vw,28px)}
 .cw-web .plans b{font:600 14px monospace;color:var(--honey);letter-spacing:.1em;text-transform:uppercase}
 .cw-web .plans strong{font-size:clamp(18px,1.55vw,24px);line-height:1.18;letter-spacing:-.03em}
-.cw-web .plans span,.cw-web output{font-size:clamp(26px,2.35vw,36px);line-height:1.25}
+.cw-web .plans span,.cw-web output{font-size:clamp(19px,2.1vw,30px);line-height:1.25;overflow-wrap:anywhere}
 .cw-web .plans small{line-height:1.42}
 .cw-web .plans small:first-of-type{border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:4px;min-height:4.2em}
 .cw-web .plans button:hover{border-color:var(--honey);color:white}
@@ -148,3 +148,5 @@
  .cw-web .plans small:first-of-type{min-height:0}
  .cw-web .quote label{font-size:15px;gap:8px}
 }
+
+@media(max-width:900px){.cw-web .plans span,.cw-web output{font-size:clamp(18px,5.6vw,30px)}}

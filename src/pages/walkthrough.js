@@ -95,12 +95,13 @@ const guides = [
     money:'The proposal sets the defect correction period. Monthly care is optional and starts at $43.95* per month. New features can be quoted separately.'
   }
 ]
+// Store build prices and extras in cents for exact estimates.
 const plans = [
- {name:'Essential',low:199,high:399,goal:'Get found and contacted',lead:'Give referrals a place to see your work and reach you.',features:['Up to 4 sections using a studio layout','Your colors, logo and supplied content','Up to 6 photos and a testimonial','Inquiry form, direct call and social links','Search title and description','1 round of revisions'],included:[]},
- {name:'Growth',low:599,high:999,goal:'Turn visits into bookings',lead:'Let customers compare services, see proof and reserve a time.',features:['Everything in Essential, up to 6 sections','Custom layout and a gallery of up to 15 photos','Copywriting for 3 key sections','Connect your existing booking calendar','Track inquiries and booking clicks','2 rounds of revisions'],included:[0,1,2,3,4]},
- {name:'Signature',low:1499,high:2499,goal:'Launch a premium campaign',lead:'Give a high value offer its own story and a measurable sales path.',features:['Everything in Growth, up to 8 sections','Brand strategy workshop and full page copy','A featured case study and supplied video','Connect one CRM and an inquiry follow-up email','Campaign tracking and a 30 day results review','3 rounds of revisions'],included:[0,1,2,3,4,5,6]}
+ {name:'Essential',low:23999,high:43999,goal:'Get found and contacted',lead:'Give referrals a place to see your work and reach you.',features:['Up to 4 sections using a studio layout','Your colors, logo and supplied content','Up to 6 photos and a testimonial','Inquiry form, direct call and social links','Search title and description','1 round of revisions'],included:[]},
+ {name:'Growth',low:63999,high:98999,goal:'Turn visits into bookings',lead:'Let customers compare services, see proof and reserve a time.',features:['Everything in Essential, up to 6 sections','Custom layout and a gallery of up to 15 photos','Copywriting for 3 key sections','Connect your existing booking calendar','Track inquiries and booking clicks','2 rounds of revisions'],included:[0,1,2,3,4]},
+ {name:'Signature',low:153999,high:248999,goal:'Launch a premium campaign',lead:'Give a high value offer its own story and a measurable sales path.',features:['Everything in Growth, up to 8 sections','Brand strategy workshop and full page copy','A featured case study and supplied video','Connect one CRM and an inquiry follow-up email','Campaign tracking and a 30 day results review','3 rounds of revisions'],included:[0,1,2,3,4,5,6]}
 ]
-const extras=[['Expanded photo gallery',99],['Booking integration',149],['Copywriting for 3 sections',199],['Inquiry and booking analytics',99],['Custom section layout',149],['CRM connection and follow-up email',299],['Campaign tracking and 30 day review',249],['One extra section',79]]
+const extras=[['Expanded photo gallery',8999],['Booking integration',14999],['Copywriting for 3 sections',18999],['Inquiry and booking analytics',8999],['Custom section layout',14999],['CRM connection and follow-up email',28999],['Campaign tracking and 30 day review',24999],['One extra section',7999]]
 const goals=[
  ['My story','about','Introduce the person behind the business. Lead with a portrait, your story and a personal invitation to connect.'],
  ['My work','photo','Let the work speak first. Open with a featured project, showcase your range and offer a clear booking action.'],
@@ -119,7 +120,7 @@ const meetings=[
 ]
 const range=(plan,add=0)=>money(plan.low+add)+'–'+money(plan.high+add)
 const pad=n=>String(n).padStart(2,'0')
-const money=n=>'$'+n.toLocaleString('en-US')
+const money=cents=>(cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'})
 // Each public frame has one phase, page, teaching point and three callouts.
 // Private reviews keep the existing eight-frame file format.
 const examples = [
@@ -132,7 +133,7 @@ const examples = [
  [3,'photo','Photography','/service/photography','The portrait anchors the photography page while the surrounding work shows the range of the portfolio. We review image crops and make sure the booking button stands out.','Gallery','Booking','Portrait'],
  [3,'design','Graphic Design','/service/graphic-design','The graphic design page uses angled posters, a central portrait and bold type. We choose which elements should draw attention first and check that the artwork stays readable on phones.','Typography','Explore work','Artwork'],
  [4,'film','Videography','/service/videography','The film page brings widescreen playback and film selection together. We build and connect the interactions in your scope, then test how they behave on different screens.','Film selection','Controls','Film title'],
- [5,'web','Web Design pricing','/service/web-design#packages','Try the calculator below. Add booking to Essential and watch the estimate rise by $149. Switch to Growth and the booking charge disappears because scheduling is included. This is the kind of customer journey we test.','Signature','Growth','Essential'],
+ [5,'web','Web Design pricing','/service/web-design#packages','Try the calculator below. Add booking to Essential and watch the estimate rise by $149.99. Switch to Growth and the booking charge disappears because scheduling is included. This is the kind of customer journey we test.','Signature','Growth','Essential'],
  [6,'entry','Landing page','/','The first public screen invites visitors to enter the portfolio. At launch we open the live address, follow the main button and confirm that the next page and its images load.','Brand','Entry button','First impression'],
  [7,'gallery','Destiny XVI gallery','/destiny-xvi/index.html','This gallery gives a client a dedicated link to share. At handoff we walk through the finished experience, confirm access and explain how to request updates.','Gallery menu','Photo controls','Story link']
 ]
@@ -178,7 +179,7 @@ export function mountWalkthrough(root,booking){
  root.innerHTML=`
  <div class="theatre">
  <div class="webrow"><span class="eyeline" id="view">ChrisWick　/　Public preview</span><button id="client">Client access ↗</button></div>
- <div class="webrow intro"><span class="eyeline">Website design &amp; development</span><button id="jump">Compare packages from $199* ↓</button></div>
+ <div class="webrow intro"><span class="eyeline">Website design &amp; development</span><button id="jump">Compare packages from ${money(plans[0].low)}* ↓</button></div>
  <h1>What do you want to <i>showcase?</i></h1>
  <p>Choose what customers should notice first. See a ChrisWick example below.</p>
  <div id="directions" role="group" aria-label="What would you like to showcase?">${goals.map(([label],i)=>`<button data-goal="${i}" aria-pressed="false">${label}</button>`).join('')}</div>
@@ -210,7 +211,7 @@ export function mountWalkthrough(root,booking){
  <p id="recurring"></p><a id="email">Request a written quote ↗</a><a id="book" target="_blank" rel="noopener">Schedule a consultation ↗</a>
  <p>Need original photography, video production or an online store? Ask for a separate quote.</p></div></div>
  <p class="terms">* All prices are in USD and negotiable. The final quote depends on the number of sections, content readiness and integration complexity. Selected extras increase both ends of the range. Domain registration, hosting and third party subscriptions are separate.</p>
- <details><summary>Optional monthly care from $43.95* per month</summary><p>Essential starts at $43.95* per month for hosting oversight, backup checks, routine updates and up to 30 minutes of edits. Growth at $249* adds monthly reporting and search monitoring with 2 hours of edits. Executive at $499* includes 4 hours of edits, priority support and a monthly planning call. Care is billed separately only after you approve a plan.</p></details>
+ <details><summary>Optional monthly care from $43.95* per month</summary><p>Essential starts at $43.95* per month for hosting oversight, backup checks, routine updates and up to 30 minutes of edits. Growth at $249.99* adds monthly reporting and search monitoring with 2 hours of edits. Executive at $489.99* includes 4 hours of edits, priority support and a monthly planning call. Care is billed separately only after you approve a plan.</p></details>
  </section>
  <dialog><button id="dismiss">Close ×</button><h2>Client access</h2><p>Open the encrypted review file from ChrisWick. Your file and key stay in this browser tab.</p>
  <form id="open"><label>Review file<input type="file" required accept=".cwreview" /></label><label>Separate access key<input type="password" autocomplete="off" required /></label><button>Open review</button></form>
