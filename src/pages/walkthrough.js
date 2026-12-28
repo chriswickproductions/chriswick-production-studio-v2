@@ -1,9 +1,9 @@
 const steps = [
-  ['Discovery','Who should your page reach?', 'We start with your audience and the action you want them to take. We choose a result you can measure, such as appointment requests in the first month.', 'Tell us who you serve, what you offer and what a good inquiry looks like.', 'Audience','Primary action','Creative brief'],
-  ['Scope','What belongs on the page?', 'We agree on sections, features, delivery dates and costs. Your proposal identifies who supplies the text, photographs and account access.', 'Approve the scope, payment schedule and any recurring fees before work starts.', 'Deliverables','Optional work','Written estimate'],
-  ['Structure','Follow the visitor’s path.', 'We sketch where the headline, services, examples and contact details will go. The layout shows how a visitor can reach you from a phone.', 'Review the section order and the route to your main action.', 'Navigation','Contact path','Page outline'],
-  ['Design','Give the page a visual voice.', 'We pair type, color and photography with your message. You see how the key section looks before we build the rest.', 'Confirm the visual direction and send one consolidated round of feedback.', 'Brand palette','Hero image','Design preview'],
-  ['Development','Make the page work.', 'We build the approved sections for desktop and mobile. Selected upgrades such as forms or scheduling are connected to your accounts.', 'Open the private preview and try the main action on your phone.', 'Mobile layout','Booking action','Working preview'],
+  ['Discovery','Who should your website reach?', 'We start with your audience and the action you want them to take. We choose a result you can measure, such as appointment requests in the first month.', 'Tell us who you serve, what you offer and what a good inquiry looks like.', 'Audience','Primary action','Creative brief'],
+  ['Scope','What belongs on your website?', 'We agree on pages, sections, features, delivery dates and costs. Your proposal identifies who supplies the text, photographs and account access.', 'Approve the scope, payment schedule and any recurring fees before work starts.', 'Deliverables','Optional work','Written estimate'],
+  ['Structure','Follow the visitor’s path.', 'We sketch where the headline, services, examples and contact details will go. The layout shows how a visitor can reach you from a phone.', 'Review the menu, section order and the route to your main action.', 'Navigation','Contact path','Page outline'],
+  ['Design','Give your site a visual voice.', 'We pair type, color and photography with your message. You see how the key section looks before we build the rest.', 'Confirm the visual direction and send one consolidated round of feedback.', 'Brand palette','Hero image','Design preview'],
+  ['Development','Make the site work.', 'We build the approved pages and menus for desktop and mobile. Selected upgrades such as forms or scheduling are connected to your accounts.', 'Open the private preview and try the main action on your phone.', 'Mobile layout','Booking action','Working preview'],
   ['Testing','Try it as a customer.', 'We review screen sizes, keyboard navigation, contrast, links and loading speed. We test any forms through to the destination inbox.', 'Verify names, hours and contact details. Confirm the site is ready to publish.', 'Device checks','Lead delivery','Launch checklist'],
   ['Launch','Go live on your domain.', 'We publish the approved site, confirm HTTPS and repeat the main customer journey on the live address. For replacements we plan a rollback.', 'Confirm domain access and the launch window. Check the live page with us.', 'Domain setup','Live check','Published site'],
   ['Handoff','Take ownership.', 'We give you access, a guide to the site and a list of renewals. We explain how to request changes and measure inquiries after launch.', 'Confirm access and choose whether you want ongoing support.', 'Site access','Next steps','Owner guide']
@@ -24,7 +24,7 @@ const guides = [
   {
     time:'2 to 3 days',result:'An itemized proposal and schedule',
     heading:'What your estimate covers',
-    items:['Choose a starting package and list the sections in order of priority.',
+    items:['Choose a package. For Signature, choose up to five separate pages or one page with up to eight sections.',
       'Separate included work from optional integrations, creative services and recurring fees.',
       'Name the person supplying each asset and set deadlines for content and feedback.',
       'Agree on revision rounds, launch criteria and the metric we will track.'],
@@ -32,14 +32,14 @@ const guides = [
     money:'Essential is payable in full upfront. For Growth and Signature, the proposed schedule is 50% to reserve your project and 50% after final approval, before launch. Your signed proposal sets the terms.'
   },
   {
-    time:'2 to 4 days',result:'A section map and mobile wireframe',
+    time:'2 to 4 days',result:'A site map and mobile wireframe',
     heading:'Trace the path to an inquiry',
     items:['Identify the first message a visitor should see and place the main action beside it.',
-      'Arrange the offer, examples and contact options in reading order.',
+      'Map the menu and page addresses. Arrange the offer, examples and contact options in reading order.',
       'Mark where photographs, testimonials and buttons belong on a small screen.',
       'Walk through a visit together, from the first headline to the final tap.'],
     sign:'Confirm the section order, navigation labels and destination of each button in writing. Flag any missing content before visual design.',
-    money:'If the outline needs more sections than your plan includes, we price those separately before adding them.'
+    money:'We quote pages or sections beyond your selected scope before adding them.'
   },
   {
     time:'3 to 5 days',result:'Desktop and phone design previews',
@@ -65,7 +65,7 @@ const guides = [
     time:'2 to 4 days',result:'A test report and correction list',
     heading:'Before you approve launch',
     items:['Verify names, pricing, hours, spelling, image permissions and contact details.',
-      'Try navigation, links, call buttons and booking from a phone and a computer.',
+      'Open each page and check its title and address. Try navigation, links, call buttons and booking from a phone and a computer.',
       'Submit a test inquiry where included. Confirm required fields, errors, confirmation and inbox delivery.',
       'Check keyboard navigation, visible focus, image descriptions, contrast and form labels.',
       'Check browser layouts, zoom, image loading, broken links and page speed.',
@@ -97,10 +97,11 @@ const guides = [
 ]
 // Store build prices and extras in cents for exact estimates.
 const plans = [
- {name:'Essential',price:19900,reference:23999,upfront:true,weeks:'2–3',goal:'Get found and contacted',lead:'For solo founders who need a first website and a simple way to receive inquiries.',features:['Up to 4 sections using a studio layout','Your colors, logo and supplied content','Up to 6 photos and a testimonial','Inquiry form, direct call and social links','Search title and description','1 round of revisions'],included:[]},
- {name:'Growth',price:43900,reference:63999,upfront:false,weeks:'4–6',goal:'Turn visits into bookings',lead:'For service businesses ready to turn interest into scheduled appointments.',features:['Everything in Essential, up to 6 sections','Custom layout and a gallery of up to 15 photos','Copywriting for 3 key sections','Connect your existing booking calendar','Track inquiries and booking clicks','2 rounds of revisions'],included:[0,1,2,3,4]},
- {name:'Signature',price:74000,reference:153999,upfront:false,weeks:'6–8',goal:'Launch a premium campaign',lead:'For teams launching an offer that needs lead follow-up and a results review.',features:['Everything in Growth, up to 8 sections','Brand strategy workshop and full page copy','A featured case study and supplied video','Connect one CRM and an inquiry follow-up email','Campaign tracking and a 30 day results review','3 rounds of revisions'],included:[0,1,2,3,4,5,6]}
+ {name:'Essential',price:19900,reference:23999,upfront:true,weeks:'2–3',goal:'Get found and contacted',lead:'For solo founders who need a first website and a simple way to receive inquiries.',features:['One page with up to 4 sections using a studio layout','Your colors, logo and supplied content','Up to 6 photos and a testimonial','Inquiry form, direct call and social links','Search title and description','1 round of revisions'],included:[]},
+ {name:'Growth',price:43900,reference:63999,upfront:false,weeks:'4–6',goal:'Turn visits into bookings',lead:'For service businesses ready to turn interest into scheduled appointments.',features:['Essential features on one page with up to 6 sections','Custom layout and a gallery of up to 15 photos','Copywriting for 3 key sections','Connect your existing booking calendar','Track inquiries and booking clicks','2 rounds of revisions'],included:[0,1,2,3,4]},
+ {name:'Signature',price:74000,reference:153999,upfront:false,weeks:'6–8',goal:'Launch a complete website',lead:'Choose up to 5 separate pages or one scrolling page with up to 8 sections. Both cost $740.',features:['Growth features, including booking and analytics','Site navigation and search titles for each page','Brand strategy workshop and website copy','A featured case study and supplied video','Connect one CRM and an inquiry follow-up email','Campaign tracking and a 30 day results review','3 rounds of revisions'],included:[0,1,2,3,4,5,6]}
 ]
+const formats=['Full website · Up to 5 pages','Single page · Up to 8 sections']
 const extras=[['Expanded photo gallery',8999],['Booking integration',14999],['Copywriting for 3 sections',18999],['Inquiry and booking analytics',8999],['Custom section layout',14999],['CRM connection and follow-up email',28999],['Campaign tracking and 30 day review',24999],['One extra section',7999]]
 const growthBundle=plans[1].included.reduce((sum,i)=>sum+extras[i][1],plans[0].price)
 const goals=[
@@ -112,7 +113,7 @@ const goals=[
 const meetings=[
  ['Who should see themselves in your story?','A creative brief naming your audience, first impression and primary action.'],
  ['What must be ready on launch day?','An itemized scope with costs, responsibilities and dates.'],
- ['What should a visitor see first, second and third?','A mobile page outline with the path to your main action marked.'],
+ ['What should a visitor see first, second and third?','A site map and mobile outline showing how visitors reach your main action.'],
  ['Which images and words feel most like you?','A visual preview and a list of the revisions we agreed on.'],
  ['Can a customer complete the action you chose?','A working preview and the status of each integration.'],
  ['What still needs attention before we publish?','A test report showing fixes, open items and the approval decision.'],
@@ -135,7 +136,7 @@ const agendas = [
  ['Which features you need at launch','Who supplies text, photos and access','Budget, deadlines and revisions','Itemized proposal'],
  ['What visitors see first','Where to place services and proof','How customers reach you on mobile','Page outline'],
  ['The mood, colors and typography','Which images tell your story','What to change before we build','Design preview'],
- ['How the page adapts to each screen','How forms and booking tools connect','Where customer inquiries arrive','Working preview'],
+ ['How the site adapts to each screen','How forms and booking tools connect','Where customer inquiries arrive','Working preview'],
  ['Mobile layout, speed and accessibility','Test inquiries from click to inbox','Final edits and approval to publish','Test report'],
  ['Domain access and launch timing','How to restore the previous site','Live checks of links and forms','Live website link'],
  ['Your logins and editing tools','Renewal dates and optional support','How to track inquiries after launch','Owner guide']
@@ -194,22 +195,28 @@ export function mountWalkthrough(root,booking){
  <div class="guideNav"><button id="fold">Close details ↑</button><button id="continue"></button></div>
  </details>
  </div>
- <section id="packages"><span class="eyeline">One page websites　/　Launch sale</span><h2>What should your page do?</h2>
- <p>Choose Essential for inquiries, Growth for online bookings or Signature for a campaign with follow-up. All three include eight guided steps, mobile design, testing, launch and an owner guide.</p>
+ <section id="packages"><span class="eyeline">Website packages　/　Launch sale</span><h2>What should your website do?</h2>
+ <p>Choose Essential for inquiries, Growth for bookings or Signature for a complete business website. All three include eight guided steps, mobile design, testing, launch and an owner guide.</p>
  <div class="plans">${plans.map((plan,i)=>`<button aria-pressed="false" data-plan="${i}"><b>${plan.name}</b>${i===1?'<mark>Recommended for bookings</mark>':''}<strong>${plan.goal}</strong><span class="salePrice"><s>${money(plan.reference)}</s><i>${percentOff(plan)}</i></span><span class="offerAmount">${buildPrice(plan)}* <i>Sale price</i></span><span class="payRule">${plan.upfront?'Pay in full upfront':'50% upfront · 50% before launch'}</span><small>${plan.lead}</small>${plan.features.map(r=>`<small>✓　${r}</small>`).join('')}<small>Estimated launch in ${plan.weeks} weeks</small><em></em></button>`).join('')}</div>
+ <div id="siteFormat" hidden>
+ <h3>Choose your Signature layout</h3>
+ <p>Both options are included at the same $740 price. Choose one for your quote.</p>
+ <div role="group" aria-label="Signature layout">${formats.map((label,i)=>`<button type="button" data-format="${i}" aria-pressed="false">${label}</button>`).join('')}</div>
+ <p id="formatNote" aria-live="polite"></p>
+ </div>
  <div class="bundle"><strong>Why choose Growth?</strong> Adding the expanded gallery, booking, copywriting, analytics and custom layout to Essential costs ${money(growthBundle)}* in total. Growth includes all five for ${money(plans[1].price)}*. <b>Save ${money(growthBundle-plans[1].price)} compared with buying them separately.</b></div>
- <div class="quote"><div><h3>Make the page yours</h3><p>Add a feature or compare what’s included in the next package.</p>
+ <div class="quote"><div><h3>Make the site yours</h3><p>Add a feature or compare what’s included in the next package.</p>
  ${extras.map(([label],i)=>`<label><input type="checkbox" value="${i}">${label}<span></span></label>`).join('')}</div>
  <div class="total"><span class="eyeline">One-time sale estimate</span><output aria-live="polite"></output><p id="detail" tabindex="-1"></p><p id="payment" aria-live="polite"></p><button id="switchPlan" hidden></button>
  <label class="careOffer"><input type="checkbox" id="care">Request monthly care from $43.95*</label>
  <p id="recurring"></p><a id="email">Request a written quote ↗</a><a id="book" target="_blank" rel="noopener">Schedule a consultation ↗</a>
  <p>Need original photography, video production or an online store? Ask for a separate quote.</p></div></div>
- <p class="terms">* Discounts compare the sale price with the starting price of each negotiable package, rounded to two decimal places. Sale prices cover one page with the listed features. Prices are in USD and negotiable. Optional extras increase the estimate. Monthly care, domain registration, hosting and third party fees are separate.</p>
+ <p class="terms">* Discounts compare the sale price with the starting price of each negotiable package, rounded to two decimal places. Essential and Growth cover one page. Signature covers either one page with up to eight sections or up to five separate pages. Prices are in USD and negotiable. Optional extras increase the estimate. Monthly care, domain registration, hosting and third party fees are separate.</p>
  <details><summary>Scope, timing and payment</summary>
- <p><strong>Content.</strong> You supply your logo, approved facts, photos and any video. Essential uses your finished text. Growth includes writing for three sections. Signature includes the full page and one case study based on your materials.</p>
+ <p><strong>Content.</strong> You supply your logo, approved facts, photos and any video. Essential uses your finished text. Growth includes writing for three sections. Signature includes copy for all agreed pages and one case study based on your materials.</p>
  <p><strong>Timing.</strong> Estimates begin once we have your initial payment, materials and access. Stages can overlap. We confirm dates in the proposal. Each revision round covers one consolidated feedback list within the agreed scope.</p>
  <p><strong>Payment.</strong> Essential requires full payment upfront. Growth and Signature require 50% to reserve your project and 50% after approval, before launch. Work outside the agreement requires a written estimate and your approval. Your signed proposal sets the final terms.</p>
- <p><strong>Custom requests.</strong> Ask for a quote for branding, local search setup, animation, additional pages, online stores or custom software connections.</p></details>
+ <p><strong>Custom requests.</strong> Ask for a quote for branding, local search setup, animation, pages beyond your package, online stores or custom software connections.</p></details>
  <details><summary>Optional monthly care from $43.95* per month</summary><p>Essential starts at $43.95* per month for hosting oversight, backup checks, routine updates and up to 30 minutes of edits. Growth at $249.99* adds monthly reporting and search monitoring with 2 hours of edits. Executive at $489.99* includes 4 hours of edits, priority support and a monthly planning call. Care is billed separately only after you approve a plan.</p></details>
  </section>
  <dialog><button id="dismiss">Close ×</button><h2>Client access</h2><p>Open the encrypted review file from ChrisWick. Your file and key stay in this browser tab.</p>
@@ -356,8 +363,18 @@ export function mountWalkthrough(root,booking){
  $('#tour').ontouchend=e=>{let delta=start-e.changedTouches[0].clientX;if(Math.abs(delta)>45)shift(Math.sign(delta))}
  $('#jump').onclick=()=>{pause();$('#packages').scrollIntoView({behavior:reduce.matches?'instant':'smooth'})}
  $('#book').href=booking
+ let format=0
+ const layoutButtons=all('[data-format]')
+ layoutButtons.forEach((el,i)=>el.onclick=()=>{format=i;update()})
  function update(){
    const plan=plans[selected]
+   const signature=selected===2
+   const layout=signature?formats[format]:(selected===0?'One page · Up to 4 sections':'One page · Up to 6 sections')
+   $('#siteFormat').hidden=!signature
+   layoutButtons.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===format)))
+   $('#formatNote').textContent=format===0
+     ?'Home, About, Services, Portfolio and Contact can each have a separate address and a place in your menu. We’ll choose the page names together.'
+     :'Visitors scroll through one page. Your menu jumps to sections such as services, testimonials and booking.'
    let add=0,chosen=[]
    all('[data-plan]').forEach((el,i)=>{
      el.setAttribute('aria-pressed',String(i===selected))
@@ -383,12 +400,12 @@ export function mountWalkthrough(root,booking){
    }
    const care=$('#care').checked?'Requested separately from $43.95 per month':'No monthly care selected'
    $('output').textContent=estimate+'*'
-   $('#detail').textContent=[plan.name,...chosen].join(' · ')
+   $('#detail').textContent=[plan.name,layout,...chosen].join(' · ')
    const terms=paymentTerms(plan,add)
    $('#payment').textContent=terms
    $('#recurring').textContent=care
-   $('#email').href='mailto:chriswickproductions@gmail.com?subject=One%20page%20website%20inquiry&body='+encodeURIComponent([
-    'Hi Christopher,','','I’m interested in '+plan.name+'.','I want to showcase: '+(goal===null?'Let’s discuss':goals[goal][0]),
+   $('#email').href='mailto:chriswickproductions@gmail.com?subject=Website%20project%20inquiry&body='+encodeURIComponent([
+    'Hi Christopher,','','I’m interested in '+plan.name+'.','Website layout: '+layout,'I want to showcase: '+(goal===null?'Let’s discuss':goals[goal][0]),
     'Optional additions: '+(chosen.join(', ')||'None'),'Sale estimate: '+estimate+' (negotiable)','Payment: '+terms,'Care: '+care,
     '','Business name: ','Target launch: ','Other requests: '
    ].join('\n'))
