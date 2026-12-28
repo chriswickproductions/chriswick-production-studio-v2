@@ -1,4 +1,6 @@
 import portal from "./studio.html";
+import analyticsPortal from "./analytics.html";
+import { analyticsData, saveCampaignLink } from "./analytics.mjs";
 
 const root = "/studio-upload";
 const publicRoot = "/studio-images";
@@ -57,6 +59,17 @@ export async function studio(request, env) {
   if (!await authorized(request, env)) return json("Sign in with the studio owner account.", 403);
   if (method !== "GET" && method !== "HEAD" && request.headers.get("Origin") !== url.origin) return json("Origin rejected", 403);
   const route = path.slice(root.length);
+  if ((route === "/analytics" || route === "/analytics/") && method === "GET") {
+    return new Response(analyticsPortal, { headers: {
+      "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store",
+      "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY", "X-Content-Type-Options": "nosniff",
+      "X-Robots-Tag": "noindex, nofollow",
+      "Content-Security-Policy": "default-src 'none'; script-src 'sha256-hwP9oP2IiLN/KWKV4jK3wex2SDqbxQVvWwwrjz/q8Mw='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+    } });
+  }
+  if (route === "/analytics/data") return analyticsData(request, env);
+  if (route === "/analytics/links") return saveCampaignLink(request, env);
+
   if ((!route || route === "/") && method === "GET") {
     return new Response(portal, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY" } });
   }

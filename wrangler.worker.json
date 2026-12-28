@@ -15,7 +15,8 @@
       "/studio-upload/*",
       "/studio-images/*",
       "/media/social-reels/*",
-      "/media/videography-films/*"
+      "/media/videography-films/*",
+      "/api/analytics/collect"
     ]
   },
   "r2_buckets": [
@@ -29,5 +30,17 @@
     "STUDIO_OWNER": "chriswickproductions@gmail.com",
     "STUDIO_ISSUER": "https://wandering-unit-3677.cloudflareaccess.com",
     "STUDIO_AUDIENCE": "394f6277701bb5225dc8600e19dcff38b6ce3343a6f47c7be782cbdd5f188724"
+  },
+  "d1_databases": [
+    {
+      "binding": "ANALYTICS",
+      "database_name": "chriswick-analytics",
+      "database_id": "7af96896-409a-4869-b456-37a1f2375d13"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "0 5 * * *"
+    ]
   }
 }
