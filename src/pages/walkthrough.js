@@ -98,10 +98,11 @@ const guides = [
 // Store build prices and extras in cents for exact estimates.
 const plans = [
  {name:'Essential',low:23999,high:43999,goal:'Get found and contacted',lead:'Give referrals a place to see your work and reach you.',features:['Up to 4 sections using a studio layout','Your colors, logo and supplied content','Up to 6 photos and a testimonial','Inquiry form, direct call and social links','Search title and description','1 round of revisions'],included:[]},
- {name:'Growth',low:63999,high:98999,goal:'Turn visits into bookings',lead:'Let customers compare services, see proof and reserve a time.',features:['Everything in Essential, up to 6 sections','Custom layout and a gallery of up to 15 photos','Copywriting for 3 key sections','Connect your existing booking calendar','Track inquiries and booking clicks','2 rounds of revisions'],included:[0,1,2,3,4]},
+ {name:'Growth',low:63999,high:98999,goal:'Turn visits into bookings',lead:'Let visitors see your work, choose a service and book a time in one visit.',features:['Everything in Essential, up to 6 sections','Custom layout and a gallery of up to 15 photos','Copywriting for 3 key sections','Connect your existing booking calendar','Track inquiries and booking clicks','2 rounds of revisions'],included:[0,1,2,3,4]},
  {name:'Signature',low:153999,high:248999,goal:'Launch a premium campaign',lead:'Give a high value offer its own story and a measurable sales path.',features:['Everything in Growth, up to 8 sections','Brand strategy workshop and full page copy','A featured case study and supplied video','Connect one CRM and an inquiry follow-up email','Campaign tracking and a 30 day results review','3 rounds of revisions'],included:[0,1,2,3,4,5,6]}
 ]
 const extras=[['Expanded photo gallery',8999],['Booking integration',14999],['Copywriting for 3 sections',18999],['Inquiry and booking analytics',8999],['Custom section layout',14999],['CRM connection and follow-up email',28999],['Campaign tracking and 30 day review',24999],['One extra section',7999]]
+const growthBundle=plans[1].included.reduce((sum,i)=>sum+extras[i][1],plans[0].low)
 const goals=[
  ['My story','about','Introduce the person behind the business. Lead with a portrait, your story and a personal invitation to connect.'],
  ['My work','photo','Let the work speak first. Open with a featured project, showcase your range and offer a clear booking action.'],
@@ -201,12 +202,13 @@ export function mountWalkthrough(root,booking){
  <div class="guideNav"><button id="fold">Close details ↑</button><button id="continue"></button></div>
  </details>
  </div>
- <section id="packages"><span class="eyeline">One page websites　/　Negotiable pricing</span><h2>Choose your starting point.</h2>
- <p>Every package includes the same eight guided steps, mobile design, testing, launch and an owner guide. Choose how much creative and technical support you need.</p>
- <div class="plans">${plans.map((plan,i)=>`<button aria-pressed="false" data-plan="${i}"><b>${plan.name}</b><strong>${plan.goal}</strong><span>${range(plan)}*</span><small>${plan.lead}</small>${plan.features.map(r=>`<small>✓　${r}</small>`).join('')}<em></em></button>`).join('')}</div>
+ <section id="packages"><span class="eyeline">One page websites　/　Negotiable pricing</span><h2>What should your page do?</h2>
+ <p>Choose Essential for inquiries, Growth for online bookings or Signature for a campaign with follow-up. All three include eight guided steps, mobile design, testing, launch and an owner guide.</p>
+ <div class="plans">${plans.map((plan,i)=>`<button aria-pressed="false" data-plan="${i}"><b>${plan.name}</b>${i===1?'<mark>Recommended for bookings</mark>':''}<strong>${plan.goal}</strong><span>${range(plan)}*</span><small>${plan.lead}</small>${plan.features.map(r=>`<small>✓　${r}</small>`).join('')}<em></em></button>`).join('')}</div>
+ <div class="bundle"><strong>Why choose Growth?</strong> Adding the expanded gallery, booking, copywriting, analytics and custom layout to Essential starts at ${money(growthBundle)}*. Growth includes all five for ${money(plans[1].low)}* to start. <b>That’s ${money(growthBundle-plans[1].low)} less at starting prices.</b></div>
  <div class="quote"><div><h3>Make the page yours</h3><p>Add a feature or compare what’s included in the next package.</p>
  ${extras.map(([label],i)=>`<label><input type="checkbox" value="${i}">${label}<span></span></label>`).join('')}</div>
- <div class="total"><span class="eyeline">Estimated one-time build</span><output aria-live="polite"></output><p id="detail"></p>
+ <div class="total"><span class="eyeline">Estimated one-time build</span><output aria-live="polite"></output><p id="detail" tabindex="-1"></p><button id="switchGrowth" hidden></button>
  <label class="careOffer"><input type="checkbox" id="care">Request monthly care from $43.95*</label>
  <p id="recurring"></p><a id="email">Request a written quote ↗</a><a id="book" target="_blank" rel="noopener">Schedule a consultation ↗</a>
  <p>Need original photography, video production or an online store? Ask for a separate quote.</p></div></div>
@@ -363,6 +365,11 @@ export function mountWalkthrough(root,booking){
      if(el.checked&&!el.disabled){add+=extras[i][1];chosen.push(extras[i][0])}
    })
    const estimate=range(plan,add)
+   const offer=$('#switchGrowth')
+   const saving=plans[0].low+add-plans[1].low
+   const eligible=selected===0&&saving>0&&all('.quote input[value]').every((el,i)=>!el.checked||plans[1].included.includes(i))
+   offer.hidden=!eligible
+   offer.textContent=eligible?'Growth includes your selections and starts '+money(saving)+' lower. Switch to Growth →':''
    const care=$('#care').checked?'Requested separately from $43.95 per month':'No monthly care selected'
    $('output').textContent=estimate+'*'
    $('#detail').textContent=[plan.name,...chosen].join(' · ')
@@ -373,6 +380,7 @@ export function mountWalkthrough(root,booking){
     '','Business name: ','Target launch: ','Other requests: '
    ].join('\n'))
  }
+ $('#switchGrowth').onclick=()=>{selected=1;update();$('#detail').focus({preventScroll:true})}
  all('[data-plan]').forEach((el,i)=>el.onclick=()=>{selected=i;update()})
  all('.quote input').forEach(el=>el.onchange=update)
  const dialog=$('dialog')
