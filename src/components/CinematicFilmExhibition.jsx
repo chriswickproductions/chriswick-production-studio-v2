@@ -33,7 +33,8 @@ export default function CinematicFilmExhibition({ booking }) {
   const fullVideo = useRef(null), dialog = useRef(null), expandButton = useRef(null)
   const activeRef = useRef(0), requested = useRef(null), timer = useRef(null), frame = useRef(null)
   const film = projects[active]
-  const shouldLoad = visible && pageVisible && !expanded
+  const [driveActive, setDriveActive] = useState(false)
+  const shouldLoad = !driveActive && visible && pageVisible && !expanded
 
   const scrollToFilm = useCallback((index, immediate = false) => {
     const node = deck.current, card = cards.current[index]
@@ -254,6 +255,7 @@ export default function CinematicFilmExhibition({ booking }) {
         <a className="cw-cinema-skip" href="#videography-services">Services & booking ↓</a>
         {failed && <p className="cw-cinema-error" role="status">Preview unavailable. Try Watch film.</p>}
       </div>
+      <DriveIn active={driveActive && pageVisible && !expanded} onVisible={setDriveActive} reduced={reduced} />
       <dialog ref={dialog} aria-label={film.title + ' full film'} className="cw-cinema-dialog" onClose={closeFilm}
         onClick={e => { if (e.target === e.currentTarget) dialog.current.close() }}>
         <div className="cw-cinema-player">
@@ -268,6 +270,70 @@ export default function CinematicFilmExhibition({ booking }) {
             controls playsInline autoPlay preload="metadata" aria-label={film.title + ' full film'} />}
         </div>
       </dialog>
+    </section>
+  )
+}
+
+function DriveIn({ active, onVisible, reduced }) {
+  const scene = useRef(null)
+  const player = useRef(null)
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(reduced)
+  const [muted, setMuted] = useState(true)
+  const [error, setError] = useState(false)
+  const film = projects[index]
+
+  useLayoutEffect(() => {
+    const node = scene.current
+    const scale = () => node.style.setProperty('--scale', node.getBoundingClientRect().width / 646)
+    scale()
+    const resize = new ResizeObserver(scale)
+    resize.observe(node)
+    const observer = new IntersectionObserver(([entry]) => onVisible(entry.intersectionRatio >= .35), {threshold: .35})
+    observer.observe(node)
+    return () => { observer.disconnect(); resize.disconnect() }
+  }, [onVisible])
+
+  useEffect(() => { if (reduced) setPaused(true) }, [reduced])
+  useEffect(() => {
+    const video = player.current
+    if (!video) return
+    if (!active || paused) video.pause()
+    else video.play().catch(e => { if (e.name !== 'AbortError' && video === player.current) setPaused(true) })
+  }, [active, paused, index])
+
+  function change(delta) {
+    setIndex(i => (i + delta + projects.length) % projects.length)
+    setError(false)
+    setPaused(false)
+  }
+
+  return (
+    <section id="drive-in" className="cw-drive" aria-label="Drive-in cinema">
+      <div className="cw-drive-scene" ref={scene}>
+        <img loading="lazy" src="/drive-in.jpg" alt="Outdoor cinema framed by parked cars" />
+        <button type="button" className="cw-drive-screen" onClick={() => setPaused(!paused)}
+          aria-label={(paused ? 'Play ' : 'Pause ') + film.title} disabled={error || !active}>
+          <video key={film.id} ref={player} muted={muted} playsInline preload="none"
+            src={active ? src(film, 'mp4') : undefined} poster={src(film, 'jpg')}
+            onEnded={() => change(1)} onError={() => { if (active) setError(true) }} />
+          {paused && !error && <span aria-hidden="true">▶</span>}
+        </button>
+      </div>
+      <div className="cw-drive-info">
+        <strong>DRIVE-IN CINEMA</strong>
+        <div aria-live="polite" aria-atomic="true">
+          <h2>{film.title}</h2>
+          <p>{film.category} · {film.duration}</p>
+          {error && <p>Film unavailable. Choose another film.</p>}
+        </div>
+        <div className="cw-drive-controls">
+          <button type="button" aria-label="Previous drive-in film" onClick={() => change(-1)}>←</button>
+          <span>{String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
+          <button type="button" aria-label="Next drive-in film" onClick={() => change(1)}>→</button>
+          <button type="button" onClick={() => setMuted(!muted)} aria-label={muted ? 'Unmute drive-in' : 'Mute drive-in'}>{muted ? 'Sound off' : 'Sound on'}</button>
+        </div>
+      </div>
     </section>
   )
 }
