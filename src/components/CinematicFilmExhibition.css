@@ -129,3 +129,34 @@
   .cw-cinema *, .cw-cinema *::before, .cw-cinema *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .cw-cinema-deck { scroll-snap-type: y proximity; }
 }
+
+.cw-drive {
+  width:min(1160px,94%); margin:clamp(32px,6vw,90px) auto;
+  display:grid; grid-template-columns: 1.65fr 1fr; gap:5%; align-items:center;
+  scroll-margin-top:100px;
+}
+.cw-drive-scene {position:relative; aspect-ratio:646/518; overflow:hidden; background:#08090a}
+.cw-drive-scene img, .cw-drive-screen video {display:block; width:100%; height:100%; object-fit:contain}
+.cw-drive button {cursor:pointer; color:white; font:inherit}
+.cw-drive button:focus-visible {outline:3px solid white; outline-offset:3px}
+/* Project a 440 by 247.5 frame onto the four corners of the 646px scene.
+   Scale the entire projection uniformly as the scene resizes. */
+.cw-drive .cw-drive-screen {
+  position:absolute; left:17.64706%; top:19.69112%; width:440px; height:247.5px;
+  padding:0; border:0; border-radius:0; background:#070809; transform-origin:0 0;
+  transform:scale(var(--scale)) matrix3d(1.0822565,.05683082,0,.000198178,0,1.05075666,0,-.00002988245,0,0,1,0,0,0,0,1);
+}
+.cw-drive-screen span {position:absolute; inset:0; display:grid; place-items:center; background:#0004; font-size:42px}
+.cw-drive-info strong {font-size:12px; letter-spacing:.18em; color:#ff6580}
+.cw-drive-info h2 {margin:18px 0 10px; font:800 clamp(28px,4vw,56px)/1.04 Inter,Arial,sans-serif; letter-spacing:-.045em}
+.cw-drive-info p {color:var(--cinema-muted); margin:0 0 24px; font-size:15px}
+.cw-drive-controls {display:flex; align-items:center; gap:12px; font-size:13px; font-variant-numeric:tabular-nums}
+.cw-drive-controls button {border:1px solid #ffffff55; background:transparent; min-width:46px; height:46px; border-radius:25px; font-size:22px}
+.cw-drive-controls button:last-child {font-size:13px; padding:0 15px}
+.cw-drive-controls button:hover {background:#ffffff22}
+@media(max-width:820px) {
+  .cw-drive {grid-template-columns:1fr; gap:22px; max-width:646px}
+  .cw-drive-info {text-align:center}
+  .cw-drive-controls {justify-content:center; gap:9px}
+  .cw-drive-info h2 {margin-top:10px}
+}
