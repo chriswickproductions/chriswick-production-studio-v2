@@ -80,7 +80,7 @@
     const safeId = slug((region?.id || '').toLowerCase());
     let target = el.tagName.toLowerCase();
     if (el instanceof HTMLAnchorElement) {
-      try { const url = new URL(el.href); const p = normalized(url.pathname); target = url.origin === location.origin && pages.has(p) ? 'link:' + p : url.protocol === 'mailto:' ? 'contact-email' : url.protocol === 'tel:' ? 'contact-phone' : 'external-link'; } catch {}
+      try { const url = new URL(el.href); const p = normalized(url.pathname); target = url.origin === location.origin && pages.has(p) ? 'link:' + p : url.protocol === 'mailto:' ? 'contact-email' : url.protocol === 'tel:' ? 'contact-phone' : url.origin === 'https://cal.com' ? 'consultation-scheduler' : 'external-link'; } catch {}
     } else { const id = slug((el.id || '').toLowerCase()); if(id) target += ':' + id; }
     const h = Math.max(document.documentElement.scrollHeight,innerHeight), w = Math.max(document.documentElement.scrollWidth,innerWidth);
     const coord = (v,max) => Math.max(0,Math.min(11,Math.floor(v/max*12)));

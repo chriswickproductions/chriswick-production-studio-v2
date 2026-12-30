@@ -278,7 +278,8 @@ export default function ServicePage() {
           </button>
         ))}</div>
       </section>
-      <section className="booking-band"><div><span>PROJECT INQUIRY</span><h2>Discuss a project</h2><p>Share the audience, deadline and intended use so the studio can recommend a scope.</p></div><a href={profile.booking} target="_blank" rel="noreferrer" className="primary-button">Schedule a conversation</a></section>
+      <section className="booking-band"><div><span>PROJECT INQUIRY</span><h2>Discuss a project</h2><p>Share the audience, deadline and intended use so the studio can recommend a scope.</p>
+        <p>Finish scheduling on Cal.com and check your inbox for confirmation. If you don’t receive it or need another time, email <a style={{color: 'inherit', textDecoration: 'underline', overflowWrap: 'anywhere'}} href={'mailto:' + profile.email + '?subject=ChrisWick%20consultation%20request%20%7C%20' + encodeURIComponent(service.title)}>{profile.email}</a> with your preferred times and time zone.</p></div><a href={profile.booking} target="_blank" rel="noreferrer" className="primary-button">Schedule a conversation</a></section>
     </main>
   )
 }
