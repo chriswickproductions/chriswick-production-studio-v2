@@ -40,6 +40,12 @@ const publications = [
 ]
 
 const aboutStyles = `
+.cw-about-editorial .cw-grants{border-top:1px solid #ffffff35;padding-top:16px}
+.cw-about-editorial .cw-grants summary{cursor:pointer;font-weight:700;color:#8bdee4;line-height:1.5;padding:10px 0}
+.cw-about-editorial .cw-grants summary:focus-visible{outline:2px solid #8bdee4;outline-offset:4px}
+.cw-about-editorial .cw-grants ol{padding-left:1.5em;margin-top:12px}
+.cw-about-editorial .cw-grants li{margin-bottom:14px}
+.cw-about-editorial .cw-grants strong{color:#fff}
 .cw-about-editorial .cw-writing{scroll-margin-top:100px;padding-bottom:clamp(38px,6vw,84px)}
 .cw-about-editorial .cw-writing article{border-top:1px solid #ffffff35;padding:30px 0;display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center}
 .cw-about-editorial .cw-writing h3{font-size:clamp(23px,2.4vw,38px);letter-spacing:-.03em;line-height:1.14;margin:0;color:#fff}
@@ -153,6 +159,20 @@ export default function About() {
           <div>
             <p className="cw-about-body">I start by asking what someone needs to understand before they can make a decision. A parent choosing a school and a donor deciding whether to support it can read the same story and look for different things.</p>
             <p className="cw-about-body">That changes how I work. Before I set up a camera, I want to know whose voice is missing and what detail will help the audience see the story for themselves.</p>
+            <p className="cw-about-body">In <em>A Mother’s Reflection</em>, the question I care about is one only a parent could answer. What did you notice at home that told you your child was becoming more independent?</p>
+            <p className="cw-about-body">Philanthropy and social impact work depend on relationships. When we let AI answer complex questions before we’ve listened to the people involved, we risk losing the very voices that give our work meaning. I can use AI to organize a draft. The deeper work takes conversation, reflection and the judgment that comes from experience.</p>
+            <details className="cw-grants" id="grant-writing">
+              <summary>Seven ways to strengthen a grant application in 2026</summary>
+              <ol className="cw-about-body">
+                <li><strong>Check the fit first.</strong> Compare the funder’s current priorities, geographic limits and recent awards with what residents say they need. Can you explain the overlap in one sentence?</li>
+                <li><strong>Make the change easy to picture.</strong> In plain language, describe what someone wants to change, what you’ll do together and how you’ll measure progress by a specific date. Ask permission before sharing anyone’s story.</li>
+                <li><strong>Check every requirement.</strong> Turn the instructions into a checklist covering each question, word limit, attachment, deadline and AI disclosure rule. Ask a colleague to review the final application against it.</li>
+                <li><strong>Show how the budget works.</strong> Match each cost to a promised activity. For tutoring, show the number of tutors, paid hours and hourly rate. Check that the totals match the request.</li>
+                <li><strong>Ask partners for specifics.</strong> When letters are welcome, ask each partner to describe their role in their own words. A library offering space twice a week tells a reviewer how the program will run.</li>
+                <li><strong>Follow up thoughtfully.</strong> Save the submission receipt, share the decision timeline with partners and follow the funder’s contact guidelines before reaching out.</li>
+                <li><strong>Revisit the plan before reapplying.</strong> Request feedback when available. Ask participants what has changed, revise the proposal with them and confirm the funder accepts another submission.</li>
+              </ol>
+            </details>
           </div>
         </section>
         <section className="cw-about-values" aria-label="Our principles">
